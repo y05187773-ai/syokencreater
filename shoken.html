@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="gate.js"></script>
+<title>所見を書く｜荏田西小専用所見クリエイター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDMincho&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ── 色：白地に若草色と空色（明るく親しみやすく） ── */
+:root{
+  --desk:#f2f8f3;        /* 背景：ごく淡い若草 */
+  --panel:#ffffff;
+  --panel-2:#f6faf7;
+  --ink:#2b3a33;         /* 文字：やわらかい墨 */
+  --ink-2:#4d5e56;
+  --muted:#7a8a82;
+  --line:#dbe8df;
+  --ai:#3c9a5f;          /* 若草（主色） */
+  --ai-ink:#ffffff;
+  --ai-soft:#e3f4e8;
+  --sky:#3d9bd8;         /* 空色（マス目・道徳） */
+  --sky-soft:#e6f3fb;
+  --rule:#bfe0f3;        /* マス目の罫 */
+  --moral:#e2f1fb;       /* 道徳のマス */
+  --shu:#e0534a;         /* 赤ペン */
+  --shu-soft:#fdeceb;
+  --kin:#b77d00; --kin-soft:#fff5d6;
+  --ok:#2f8a4f; --ok-soft:#e5f5ea;
+  --k-chi:#3d9bd8; --k-shi:#e8853a; --k-tai:#3c9a5f; --k-zen:#8a96a3;
+  --sans:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --maru:"Zen Maru Gothic","BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --mincho:"BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --r-s:10px; --r-m:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --desk:#141b17; --panel:#1c2420; --panel-2:#222c27; --ink:#e6efe9; --ink-2:#c4d2ca; --muted:#8fa197; --line:#2f3b35;
+    --ai:#7fcf97; --ai-ink:#10261a; --ai-soft:#21362a; --sky:#7cc1ee; --sky-soft:#1d2f3c; --rule:#2d4a5c; --moral:#1f3443;
+    --shu:#ff8a80; --shu-soft:#3a2224; --kin:#f2cd6b; --kin-soft:#352d15; --ok:#8fdba5; --ok-soft:#1a3022;
+    --k-chi:#7cc1ee; --k-shi:#f5ad72; --k-tai:#7fcf97; --k-zen:#a4adb5;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.hidden{display:none!important}
+
+/* ── ヘッダー ── */
+header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.04em}
+.seal{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--shu);color:var(--shu);border-radius:5px;font-family:var(--mincho);font-size:17px;transform:rotate(-4deg)}
+.beta{font-size:11px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:4px;padding:1px 6px;letter-spacing:0}
+.ctx{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
+.f{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+select,input[type=text],input[type=number],textarea{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:6px 9px;min-height:34px}
+select:hover,input:hover,textarea:hover{border-color:#b6c2cf}
+.stu{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--panel)}
+.stu button{border:0;background:none;width:32px;height:34px;cursor:pointer;font-size:18px;color:var(--ink-2)}
+.stu button:hover{background:var(--panel-2)}
+.stu button:disabled{opacity:.3;cursor:default}
+.stu select{border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;font-weight:700;min-width:5.5em;text-align:center}
+.prog{font-size:12px;color:var(--muted);white-space:nowrap}
+.prog b{color:var(--ink);font-variant-numeric:tabular-nums}
+.save-state{font-size:12px;color:var(--muted);min-width:6em}
+
+nav.tabs{max-width:1360px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto}
+nav.tabs button{position:relative;border:0;background:none;padding:10px 14px 11px;color:var(--muted);font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected=true]{color:var(--ai)}
+nav.tabs button[aria-selected=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ai)}
+.mk{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mk.ok{background:var(--ok)} .mk.warn{background:var(--kin)} .mk.err{background:var(--shu)} .mk.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+main{max-width:1360px;margin:0 auto;padding:20px}
+
+/* ── 2列：組み立て｜あゆみの欄 ── */
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px;align-items:start}
+@media (max-width:1020px){.work{grid-template-columns:1fr}}
+.sheet-col{position:sticky;top:112px;max-height:calc(100vh - 128px);overflow:auto;padding-bottom:4px;scrollbar-width:thin}
+@media (max-width:1020px){.sheet-col{position:static;max-height:none}}
+
+/* 組み立て：工程のレール */
+.build{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
+.stp{position:relative;padding:18px 20px 18px 62px;border-bottom:1px solid var(--line)}
+.stp:last-child{border-bottom:0}
+.stp::before{content:"";position:absolute;left:34px;top:46px;bottom:-18px;width:2px;background:var(--line)}
+.stp:last-child::before{display:none}
+.num{position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);border:2px solid var(--ai);color:var(--ai)}
+.stp.done .num{background:var(--ai);color:var(--ai-ink)}
+.stp h2{margin:2px 0 2px;font-size:15.5px}
+.stp .lead{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.row > select,.row > input[type=text]{flex:1;min-width:150px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 8px}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:6px 13px;min-height:34px;cursor:pointer;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--panel-2);border-color:#b6c2cf}
+.btn.primary{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.quiet{border-color:transparent;background:none;color:var(--ink-2)}
+.btn.quiet:hover{background:var(--panel-2)}
+.btn.danger{color:var(--shu)}
+.btn.sm{min-height:26px;padding:2px 9px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+
+/* 観点チップと指導事項リスト */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer;background:var(--panel);font-weight:700;color:var(--ink-2)}
+.chip[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.search{position:relative;margin-bottom:8px}
+.search input{width:100%;padding-left:30px}
+.search::before{content:"";position:absolute;left:11px;top:50%;width:10px;height:10px;border:2px solid var(--muted);border-radius:50%;transform:translateY(-62%)}
+.search::after{content:"";position:absolute;left:21px;top:58%;width:6px;height:2px;background:var(--muted);transform:rotate(45deg)}
+.items{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel-2)}
+.item{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 12px 9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;line-height:1.6;border-left:3px solid transparent}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--panel)}
+.item[aria-selected=true]{background:var(--ai-soft);border-left-color:var(--ai)}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.kt{font-size:11px;font-weight:700;width:20px;height:20px;display:grid;place-items:center;border-radius:4px;border:1.5px solid currentColor;margin-top:1px}
+.k-知{color:var(--k-chi)} .k-思{color:var(--k-shi)} .k-態{color:var(--k-tai)} .k-全{color:var(--k-zen)}
+.empty{color:var(--muted);font-size:13px;padding:16px;text-align:center}
+.compose{border:1px dashed var(--rule);border-radius:var(--r-s);background:var(--panel);padding:2px}
+.preview{width:100%;min-height:70px;resize:vertical;border:0;font-family:var(--mincho);font-size:15.5px;line-height:1.9;padding:8px 10px;background:transparent}
+.preview:focus{outline:none}
+.compose:focus-within{border-style:solid;border-color:var(--ai)}
+.compose-foot{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 6px;gap:8px}
+.cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+details.src{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+details.src summary{cursor:pointer}
+
+/* ── あゆみの欄（主役） ── */
+.sheet{background:var(--panel);border-radius:var(--r-m);box-shadow:0 1px 0 var(--line),0 10px 30px -12px rgba(29,37,51,.28);padding:18px 20px 16px}
+.sheet-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sheet-head h2{margin:0;font-family:var(--mincho);font-weight:400;font-size:20px;letter-spacing:.12em}
+.sheet-head .who{font-size:12px;color:var(--muted)}
+.sheet-head .rt{margin-left:auto;font-size:12px;color:var(--muted)}
+.grid-sheet{display:grid;grid-template-columns:repeat(var(--cols),1fr);container-type:inline-size;border:1.5px solid var(--ai);border-radius:2px;background:var(--panel)}
+.cell{aspect-ratio:1;display:grid;place-items:center;font-family:var(--mincho);font-size:calc(100cqi / var(--cols) * .66);line-height:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative;color:var(--ink)}
+.cell.eol{border-right:0} .cell.lr{border-bottom:0}
+.cell.moral{background:var(--moral)}
+.cell.over{background:var(--shu-soft);color:var(--shu)}
+.cell.pen::after{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:3px;background:
+  radial-gradient(circle at 25% 0, transparent 1.4px, var(--shu) 1.6px, var(--shu) 2.2px, transparent 2.4px) 0 0/6px 3px repeat-x}
+.cell.pen{color:var(--shu)}
+.cell.fresh{animation:ink .9s ease-out both}
+@keyframes ink{from{background:var(--ai-soft)} to{background:transparent}}
+.cell.moral.fresh{animation:none}
+@media (prefers-reduced-motion: reduce){.cell.fresh{animation:none}}
+.sheet-note{font-size:11.5px;color:var(--muted);margin-top:6px}
+
+/* 字数バー */
+.mbar{margin-top:12px}
+.mbar-track{position:relative;height:10px;border-radius:5px;background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.mbar-seg{position:absolute;top:0;bottom:0}
+.mbar-seg.a{background:var(--ai)} .mbar-seg.b{background:var(--sky)} .mbar-seg.x{background:var(--shu)}
+.mbar-tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink-2);opacity:.6}
+.mbar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.mbar-legend b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.mbar-legend .over b{color:var(--shu)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
+
+/* 赤ペン（指摘） */
+.pen-box{margin-top:16px}
+.pen-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:0 0 6px}
+.pen-title .sum{font-weight:400;color:var(--muted);font-size:12px}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.issue{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:7px 10px;border-radius:var(--r-s);font-size:13px;background:var(--panel-2)}
+.issue .lv{font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:2px;white-space:nowrap}
+.issue.error{border-left:3px solid var(--shu)} .issue.error .lv{color:var(--shu);background:var(--shu-soft)}
+.issue.warn{border-left:3px solid var(--kin)} .issue.warn .lv{color:var(--kin);background:var(--kin-soft)}
+.issue.info{border-left:3px solid var(--line)} .issue.info .lv{color:var(--muted);background:var(--panel)}
+.issue.ok{display:block;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.issue .sub{color:var(--muted);font-size:12px;margin-top:1px}
+.issue mark{background:none;color:var(--shu);font-weight:700;text-decoration:underline wavy var(--shu);text-underline-offset:3px}
+
+/* 組み立て／直接編集 */
+.seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-s);padding:2px;margin:18px 0 8px}
+.seg button{border:0;background:none;padding:4px 14px;border-radius:4px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.badge{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--kin-soft);color:var(--kin);margin-left:6px}
+.slots{display:flex;flex-direction:column;gap:6px}
+.slot{display:grid;grid-template-columns:5.5em 1fr auto;gap:6px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:6px 6px 6px 8px}
+.slot .tag{font-size:11.5px;font-weight:700;color:var(--ai);padding-top:5px;line-height:1.3}
+.slot textarea{border:0;background:transparent;resize:none;padding:3px 4px;min-height:0;font-family:var(--mincho);font-size:14.5px;line-height:1.75}
+.slot textarea:focus{outline:1px solid var(--ai);border-radius:3px}
+.slot .ops{display:flex;gap:2px}
+.final{width:100%;min-height:160px;resize:vertical;font-family:var(--mincho);font-size:16px;line-height:1.95;padding:10px 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.actions .sp{flex:1}
+
+/* 文の出どころの切り替え */
+.src-seg{margin:0 0 10px}
+.ref{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.shushi{font-size:12.5px;line-height:1.7;margin-top:6px}
+.shushi dt{font-weight:700;margin-top:6px}
+.shushi dt .kt{display:inline-grid;width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+.shushi dd{margin:0 0 0 24px;color:var(--ink-2)}
+/* 参考資料 */
+footer.refs{max-width:1360px;margin:8px auto 40px;padding:16px 20px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+footer.refs h2{font-size:12.5px;margin:0 0 6px;color:var(--ink-2)}
+footer.refs ol{margin:0;padding-left:1.4em}
+footer.refs li{margin:2px 0}
+footer.refs a{color:var(--ai)}
+/* 汎用パネル（他タブ） */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 20px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:15.5px}
+.panel .lead{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.callout{border-left:3px solid var(--kin);background:var(--kin-soft);border-radius:var(--r-s);padding:10px 14px;font-size:13px;margin-bottom:18px}
+.rulebox{font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.rulebox b{color:var(--ink)}
+.inline-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-right:16px}
+
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--panel-2);position:sticky;top:0}
+tr.clickable{cursor:pointer} tr.clickable:hover td{background:var(--ai-soft)}
+tr.current td{background:var(--ai-soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.excerpt{color:var(--ink-2);max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mincho)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--panel);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
+.toast.show{opacity:.95;transform:translate(-50%,0)}
+@media (max-width:640px){
+  .top-inner,main,nav.tabs{padding-left:16px;padding-right:16px}
+  .stp{padding-left:54px;padding-right:14px} .num{left:14px} .stp::before{left:28px}
+  .ctx{margin-left:0}
+}
+
+.brand .sub{display:block;font-size:11px;letter-spacing:.12em;color:var(--ai);line-height:1.1;font-family:var(--sans);font-weight:700}
+.brand .nm{display:block;line-height:1.2}
+/* ── 明るく親しみやすいテーマの形 ── */
+header.top{border-bottom:0;box-shadow:0 1px 0 var(--line),0 6px 18px -14px rgba(60,154,95,.45)}
+.brand{font-family:var(--maru);font-size:19px;letter-spacing:.06em}
+.seal{border:0;background:var(--ai);color:var(--ai-ink);border-radius:50% 50% 50% 12px;transform:none;font-family:var(--maru);font-weight:700;width:34px;height:34px;font-size:17px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.beta{background:var(--kin-soft);color:var(--kin);border-radius:99px;padding:1px 9px}
+select,input[type=text],input[type=number],textarea{border-radius:var(--r-s);border-color:var(--line)}
+nav.tabs{gap:6px;padding-top:2px;padding-bottom:10px}
+nav.tabs button{border-radius:99px;padding:7px 16px;background:transparent}
+nav.tabs button:hover{background:var(--panel-2)}
+nav.tabs button[aria-selected=true]{background:var(--ai-soft);color:var(--ai)}
+nav.tabs button[aria-selected=true]::after{display:none}
+.build,.panel{border-radius:var(--r-m);border-color:var(--line);box-shadow:0 2px 0 var(--line)}
+.stp{border-bottom:2px dashed var(--line)}
+.stp::before{background:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 8px)}
+.num{border:0;background:var(--ai-soft);color:var(--ai);font-family:var(--maru)}
+#stp2 .num{background:var(--sky-soft);color:var(--sky)}
+#stp3 .num{background:var(--kin-soft);color:var(--kin)}
+#stp4 .num{background:#fde8ef;color:#d2557f}
+.stp.done .num{background:var(--ai);color:var(--ai-ink)}
+#stp2.done .num{background:var(--sky);color:#fff}
+#stp3.done .num{background:#e7a920;color:#fff}
+#stp4.done .num{background:#d2557f;color:#fff}
+.stp h2,.panel h2,.sheet-head h2,.pen-title{font-family:var(--maru);font-weight:700}
+.btn{border-radius:99px;padding:6px 16px}
+.btn.primary{box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.btn.primary:active{box-shadow:none;transform:translateY(1px)}
+.chip{border-radius:99px}
+.items{border-radius:var(--r-s)}
+.item[aria-selected=true]{border-left-color:var(--ai)}
+.kt{border-radius:50%;border-width:0;color:#fff!important}
+.kt.k-知{background:var(--k-chi)} .kt.k-思{background:var(--k-shi)} .kt.k-態{background:var(--k-tai)} .kt.k-全{background:var(--k-zen)}
+.compose{border-radius:var(--r-s);border-color:var(--rule)}
+.sheet{border-radius:var(--r-m);box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(61,155,216,.45)}
+.sheet-head h2{font-size:19px;letter-spacing:.08em}
+.grid-sheet{border:2px solid var(--sky);border-radius:12px;overflow:hidden}
+.cell{border-color:var(--rule)}
+.cell.fresh{animation-name:sprout}
+@keyframes sprout{from{background:var(--ai-soft)} to{background:transparent}}
+.mbar-track{height:12px;border-radius:99px}
+.mbar-seg.a{background:var(--ai)} .mbar-seg.b{background:var(--sky)}
+.issue{border-radius:var(--r-s)}
+.seg{border-radius:99px;padding:3px}
+.seg button{border-radius:99px}
+.callout{border-left:0;border-radius:var(--r-s);background:var(--kin-soft)}
+.rulebox{border-top:2px dashed var(--line)}
+footer.refs{border-top:2px dashed var(--line)}
+.toast{background:var(--ai);color:var(--ai-ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html" title="トップページへ" style="color:inherit;text-decoration:none"><span class="seal" aria-hidden="true">所</span><span><span class="sub">荏田西小専用</span><span class="nm">所見クリエイター</span></span><span class="beta">β版</span></a>
+    <div class="ctx">
+      <label class="f">学年 <select id="grade"></select></label>
+      <label class="f">時期 <select id="term"><option>前期</option><option>学年末</option></select></label>
+      <button class="btn" id="newAll" title="3つの欄の文をすべて消して、次の児童を書き始めます">次の児童を書く</button>
+      <span class="save-state" id="saveState" aria-live="polite"></span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="sougou" aria-selected="true"><span class="mk none" data-mk="sougou"></span>総合所見</button>
+    <button role="tab" data-tab="doutoku" aria-selected="false"><span class="mk none" data-mk="doutoku"></span>道徳</button>
+    <button role="tab" data-tab="gaikoku" aria-selected="false"><span class="mk none" data-mk="gaikoku"></span>外国語活動</button>
+    <button role="tab" data-tab="tankyu" aria-selected="false"><span class="mk none" data-mk="tankyu"></span>総合的な学習の時間</button>
+    <button role="tab" data-tab="ai" aria-selected="false">AIに相談</button>
+    <button role="tab" data-tab="check" aria-selected="false">表記チェック</button>
+    <button role="tab" data-tab="list" aria-selected="false">設定</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ 総合所見 ============ -->
+<section id="tab-sougou" class="tab">
+  <div class="work">
+    <div class="build">
+      <section class="stp" id="stp1">
+        <span class="num">1</span>
+        <h2>学習全体の様子</h2>
+        <p class="lead">書き出しの1〜2文。行動面を入れるかどうかは自由です。</p>
+        <div class="row"><select id="openSel" aria-label="書き出しの文例"></select><button class="btn" id="openAdd">追加</button></div>
+        <div class="row"><input type="text" id="openFree" placeholder="自分で書いて追加する"><button class="btn" id="openFreeAdd">追加</button></div>
+      </section>
+
+      <section class="stp" id="stp2">
+        <span class="num">2</span>
+        <h2>教科の学習の様子</h2>
+        <p class="lead">2〜3教科が目安。あゆみの教科順に自動で並びます。AやCのある観点は、なるべく書きます。</p>
+        <div class="row">
+          <select id="subjSel" aria-label="教科"></select>
+          <select id="evalSel" aria-label="評価" style="flex:0 0 auto">
+            <option value="">評価の指定なし</option><option value="A">A がある</option><option value="B">B</option><option value="C">C がある</option>
+          </select>
+        </div>
+        <div class="seg src-seg" role="group" aria-label="文のもと" id="srcSeg"><button data-s="cs" aria-pressed="true">学習指導要領の指導事項</button><button data-s="nier" aria-pressed="false">評価規準の例（国研）</button></div>
+        <div class="row"><select id="areaSel" aria-label="領域・単元"></select></div>
+        <div class="chips" id="kChips"></div>
+        <div class="search"><input type="text" id="itemSearch" placeholder="指導事項を検索（例：要約、九九、てこ）" aria-label="指導事項を検索"></div>
+        <div class="items" id="itemList" role="listbox" aria-label="学習指導要領の指導事項"></div>
+        <p class="hint" id="srcHint">学習指導要領の指導事項から文をつくります。具体的な学習場面に合わせて、短く書き換えてください。</p>
+        <details class="src" id="shushiBox"><summary>この学年の「評価の観点及びその趣旨」を見る</summary><dl class="shushi" id="shushiBody"></dl></details>
+        <div class="row">
+          <input type="text" id="unitIn" placeholder="単元名・教材名（例：ごんぎつね）">
+          <select id="prefixSel" aria-label="書き出し"></select>
+        </div>
+        <div class="row"><select id="endSel" aria-label="語尾"></select></div>
+        <div class="compose">
+          <textarea id="subjPreview" class="preview" placeholder="指導事項を選ぶと、ここに文ができます。直接書き換えられます。"></textarea>
+          <div class="compose-foot"><span class="cnt" id="subjPrevCount"></span><span class="cnt"><kbd>⌘</kbd>/<kbd>Ctrl</kbd>＋<kbd>Enter</kbd> で追加</span><button class="btn primary" id="subjAdd">この文を追加</button></div>
+        </div>
+      </section>
+
+      <section class="stp" id="stp3">
+        <span class="num">3</span>
+        <h2>今後の期待</h2>
+        <p class="lead">締めくくりの1文。</p>
+        <div class="row"><select id="closeSel" aria-label="締めくくりの文例"></select><button class="btn" id="closeAdd">追加</button></div>
+      </section>
+
+    </div>
+
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>総合所見</h2><span class="who" id="sgWho"></span><span class="rt">210字以内</span></div>
+        <div class="grid-sheet" id="sgSheet" style="--cols:30"></div>
+        <div class="mbar" id="sgMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="sgSum"></span></p><ul class="issues" id="sgIssues"></ul></div>
+        <div class="seg" role="group" aria-label="表示の切り替え" data-seg="sg"><button data-pane="build" aria-pressed="true">組み立て</button><button data-pane="edit" aria-pressed="false">直接編集</button></div><span id="sgManual" class="badge hidden">手入力で編集中</span>
+        <div data-pane-of="sg" data-pane="build"><div class="slots" id="sgSlots"></div></div>
+        <div data-pane-of="sg" data-pane="edit" class="hidden"><textarea id="sgFinal" class="final" spellcheck="false" aria-label="あゆみに書く文"></textarea></div>
+        <div class="actions">
+          <button class="btn primary" id="sgFix">表記を自動修正</button>
+          <button class="btn" id="sgCopy">コピー</button>
+          <button class="btn" data-ai="sougou">AIに相談</button>
+          <span class="sp"></span>
+          <button class="btn quiet" id="sgRebuild" title="直接編集をやめて、組み立ての文から作り直します">組み立てから作り直す</button>
+          <button class="btn quiet danger" id="sgClear">消去</button>
+        </div>
+        <div class="rulebox"><b>本校のきまり</b>　総合所見は210字以内（道徳60字と同じ欄に入れ、合計270字以内）。道徳は「道徳」のページで書きます。学習全体の様子 → 学習面の順に。2〜3教科をあゆみの教科順に。資質・能力ベースで。児童名は入れない。主観的な語尾（素晴らしかった、感心した など）は使わない。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+
+<!-- ============ 道徳 ============ -->
+<section id="tab-doutoku" class="tab hidden">
+  <div class="work">
+    <div class="build">
+      <section class="stp">
+        <span class="num">1</span>
+        <h2>内容項目を選ぶ</h2>
+        <p class="lead">学年段階の内容項目から、所見で取り上げる授業のものを選びます。</p>
+        <div class="row"><select id="moralSel" aria-label="内容項目"></select></div>
+        <details class="src"><summary>学習指導要領の内容項目を見る</summary><div id="moralSrc"></div></details>
+      </section>
+      <section class="stp">
+        <span class="num">2</span>
+        <h2>教材と文型を選ぶ</h2>
+        <p class="lead">数値で評価せず、多面的・多角的な見方への発展や、自分との関わりで考えを深めた姿を書きます。</p>
+        <div class="row"><input type="text" id="moralUnit" placeholder="教材名（省略可。例：はしの上のおおかみ）"><select id="moralTpl" aria-label="文型"></select></div>
+        <div class="compose">
+          <textarea id="moralPreview" class="preview"></textarea>
+          <div class="compose-foot"><span class="cnt" id="moralPrevCount"></span><button class="btn primary" id="moralSet">この文にする</button></div>
+        </div>
+      </section>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>道徳</h2><span class="who" id="mrWho"></span><span class="rt">60字以内</span></div>
+        <div class="grid-sheet" id="mrSheet" style="--cols:20"></div>
+        <div class="mbar" id="mrMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="mrSum"></span></p><ul class="issues" id="mrIssues"></ul></div>
+        <p class="pen-title" style="margin-top:18px">あゆみに書く文</p>
+        <textarea id="mrFinal" class="final" spellcheck="false" style="min-height:100px" aria-label="道徳の所見"></textarea>
+        <div class="callout" id="mrAll" style="margin:12px 0 0"></div>
+        <div class="actions">
+          <button class="btn primary" id="mrFix">表記を自動修正</button>
+          <button class="btn" id="mrCopy">コピー</button>
+          <button class="btn" id="mrCopyAll" title="あゆみでは総合所見と道徳を同じ欄に書くため、続けてコピーします">総合所見と合わせてコピー</button>
+          <button class="btn" data-ai="doutoku">AIに相談</button>
+          <span class="sp"></span>
+          <button class="btn quiet danger" id="mrClear">消去</button>
+        </div>
+        <div class="rulebox"><b>きまり</b>　道徳は60字以内。総合所見（210字）と同じ欄に、総合所見のあとに続けて入れます（合計270字以内）。人格そのものを評価する書き方はしない。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 外国語活動 ============ -->
+<section id="tab-gaikoku" class="tab hidden">
+  <div id="gkNA" class="callout hidden"><b>5・6年は「外国語」が教科です。</b>外国語の学習の様子は「総合所見」の教科の欄で書きます。</div>
+  <div class="work" id="gkMain">
+    <div class="build">
+      <section class="stp" id="gk12">
+        <span class="num">1</span>
+        <h2>外国語活動・国際理解活動の様子</h2>
+        <p class="lead">1・2年の文例です。</p>
+        <div class="row"><select id="gk12Sel"></select><button class="btn" id="gk12Add">追加</button></div>
+      </section>
+      <section class="stp" id="gk34">
+        <span class="num">1</span>
+        <h2>領域別の目標から書く</h2>
+        <p class="lead">3・4年の外国語活動の目標（聞くこと、話すこと［やり取り］、話すこと［発表］）をもとにします。</p>
+        <div class="row"><select id="gkAreaSel" aria-label="領域"></select></div>
+        <div class="items" id="gkItems" role="listbox"></div>
+        <div class="row" style="margin-top:8px"><select id="gkEndSel" aria-label="語尾"></select></div>
+        <div class="compose">
+          <textarea id="gkPreview" class="preview"></textarea>
+          <div class="compose-foot"><span></span><button class="btn primary" id="gkAdd">この文を追加</button></div>
+        </div>
+        <h2 style="margin-top:16px">態度・活動の様子</h2>
+        <div class="row" style="margin-top:6px"><select id="gkTaiSel"></select><button class="btn" id="gkTaiAdd">追加</button></div>
+      </section>
+      <section class="stp">
+        <span class="num">2</span>
+        <h2>自分で書いて追加</h2>
+        <div class="row" style="margin-top:8px"><input type="text" id="gkFree" placeholder="自由に入力"><button class="btn" id="gkFreeAdd">追加</button></div>
+      </section>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>外国語活動</h2><span class="who" id="gkWho"></span></div>
+        <div class="grid-sheet" id="gkSheet" style="--cols:20"></div>
+        <p class="sheet-note">マス目は字数の目安です。実際のあゆみでは135字の枠に中央揃えで3行に収めます。</p>
+        <div class="mbar" id="gkMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="gkSum"></span></p><ul class="issues" id="gkIssues"></ul></div>
+        <div class="seg" role="group" data-seg="gk"><button data-pane="build" aria-pressed="true">組み立て</button><button data-pane="edit" aria-pressed="false">直接編集</button></div><span id="gkManual" class="badge hidden">手入力で編集中</span>
+        <div data-pane-of="gk" data-pane="build"><div class="slots" id="gkSlots"></div></div>
+        <div data-pane-of="gk" data-pane="edit" class="hidden"><textarea id="gkFinal" class="final" spellcheck="false" style="min-height:110px"></textarea></div>
+        <div class="actions">
+          <button class="btn primary" id="gkFix">表記を自動修正</button>
+          <button class="btn" id="gkCopy">コピー</button>
+          <button class="btn" data-ai="gaikoku">AIに相談</button>
+          <span class="sp"></span>
+          <button class="btn quiet" id="gkRebuild">組み立てから作り直す</button>
+          <button class="btn quiet danger" id="gkClear">消去</button>
+        </div>
+        <div class="rulebox"><b>きまり</b>　1字空ける。改行しない。80字以内。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 総合的な学習の時間 ============ -->
+<section id="tab-tankyu" class="tab hidden">
+  <div class="work">
+    <div class="build">
+      <section class="stp">
+        <span class="num">1</span>
+        <h2>学習活動（単元名）</h2>
+        <p class="lead">あゆみには「」をつけて記入します。</p>
+        <div class="row"><input type="text" id="tkUnit" placeholder="例：まちの魅力を伝えよう"></div>
+      </section>
+      <section class="stp">
+        <span class="num">2</span>
+        <h2>言葉を入れる</h2>
+        <p class="lead">文例の {テーマ} {方法} {成果物} に入ります。</p>
+        <div class="row"><input type="text" id="tkTheme" placeholder="テーマ　例：地域の商店街の魅力"></div>
+        <div class="row"><input type="text" id="tkMethod" placeholder="方法　例：店の人へのインタビュー"></div>
+        <div class="row"><input type="text" id="tkProduct" placeholder="成果物　例：パンフレット"></div>
+      </section>
+      <section class="stp">
+        <span class="num">3</span>
+        <h2>探究の過程に沿って選ぶ</h2>
+        <p class="lead">課題の設定 → 情報の収集 → 整理・分析 → まとめ・表現 → 取組・成長</p>
+        <div id="tkSteps"></div>
+      </section>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>総合的な学習の時間</h2><span class="who" id="tkWho"></span></div>
+        <p class="sheet-note" id="tkUnitShow" style="margin:0 0 8px;font-size:13px;color:var(--ink-2)"></p>
+        <div class="grid-sheet" id="tkSheet" style="--cols:18"></div>
+        <div class="mbar" id="tkMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="tkSum"></span></p><ul class="issues" id="tkIssues"></ul></div>
+        <p class="pen-title" style="margin-top:18px">あゆみに書く文 <span id="tkManual" class="badge hidden">手入力で編集中</span></p>
+        <textarea id="tkFinal" class="final" spellcheck="false" style="min-height:120px" aria-label="総合的な学習の時間の所見"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="tkFix">表記を自動修正</button>
+          <button class="btn" id="tkCopy">コピー</button>
+          <button class="btn" data-ai="tankyu">AIに相談</button>
+          <span class="sp"></span>
+          <button class="btn quiet" id="tkRebuild">組み立てから作り直す</button>
+          <button class="btn quiet danger" id="tkClear">消去</button>
+        </div>
+        <div class="rulebox"><b>きまり</b>　1字空ける。課題・取り組み・活動の様子・成長の様子を具体的に。改行しない。108字以内。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ AIに相談 ============ -->
+<section id="tab-ai" class="tab hidden">
+  <div class="callout"><b>個人情報に注意</b>　AIチャットには、児童名・学級名・家庭の事情など、個人が特定できる情報を入力しないでください。作成されるプロンプトには児童を特定する情報は入りません。学校・自治体の生成AI利用のルールに従って使ってください。</div>
+  <div class="work">
+    <div class="build">
+      <section class="stp">
+        <span class="num">1</span>
+        <h2>何を頼むか</h2>
+        <div class="row" style="margin-top:10px">
+          <select id="aiField" aria-label="欄">
+            <option value="sougou">総合所見（210字）</option>
+            <option value="doutoku">道徳（60字）</option>
+            <option value="gaikoku">外国語活動（80字）</option>
+            <option value="tankyu">総合的な学習の時間（108字）</option>
+          </select>
+          <select id="aiPurpose" aria-label="依頼内容">
+            <option value="draft">メモから所見の案をつくる</option>
+            <option value="refine">下書きを推敲する</option>
+            <option value="shorten">下書きを字数内に縮める</option>
+            <option value="variants">下書きの言い換え案を3つ出す</option>
+          </select>
+        </div>
+      </section>
+      <section class="stp">
+        <span class="num">2</span>
+        <h2>児童の様子（事実のメモ）</h2>
+        <p class="lead">何の学習で、どんな姿だったか。AやCのある教科・観点も書くと具体的になります。</p>
+        <textarea id="aiMemo" class="final" style="min-height:120px;font-family:var(--sans);font-size:14px;line-height:1.7" placeholder="例：国語「ごんぎつね」で、ごんの気持ちの変化を叙述をもとにノートにまとめた（思考A）。算数のわり算の筆算はまだ手順を間違えることがある（知識C）。係の仕事を毎日続けている。道徳「ないた赤おに」で友達を信じることについて自分の経験を書いた。"></textarea>
+        <ul class="issues" id="aiMemoIssues" style="margin-top:6px"></ul>
+        <div style="margin-top:8px">
+          <label class="inline-check"><input type="checkbox" id="aiIncDraft" checked> 今の下書きを入れる</label>
+          <label class="inline-check"><input type="checkbox" id="aiIncRules" checked> 本校の表記ルールを入れる</label>
+        </div>
+      </section>
+      <section class="stp">
+        <span class="num">3</span>
+        <h2>プロンプトをコピーしてAIに貼る</h2>
+        <p class="lead">直接書き換えることもできます。リンク先の入力欄に貼り付けて（⌘V／Ctrl＋V）送信してください。</p>
+        <textarea id="aiPrompt" class="final" style="font-family:var(--sans);font-size:13px;line-height:1.7;min-height:260px" spellcheck="false" aria-label="プロンプト"></textarea>
+        <div class="actions">
+          <button class="btn primary" id="aiCopy">プロンプトをコピー</button>
+          <a class="btn" id="aiCopilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">コピーして Copilot を開く</a>
+          <a class="btn" id="aiGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">コピーして Gemini を開く</a>
+          <span class="sp"></span>
+          <span class="cnt" id="aiPromptCount"></span>
+          <button class="btn quiet" id="aiReset">作り直す</button>
+        </div>
+      </section>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>AIの回答を確かめる</h2></div>
+        <p class="sheet-note" style="margin:0 0 8px">AIが作った文を1つだけ貼り付けると、本校のきまりで赤ペンを入れます。</p>
+        <textarea id="aiAnswer" class="final" placeholder="ここにAIの回答を貼り付け"></textarea>
+        <div class="grid-sheet" id="aiSheet" style="--cols:30;margin-top:12px"></div>
+        <div class="mbar" id="aiMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="aiSum"></span></p><ul class="issues" id="aiIssues"></ul></div>
+        <div class="actions">
+          <button class="btn primary" id="aiAdopt">所見の欄に入れる</button>
+          <button class="btn" id="aiFix">表記を自動修正</button>
+        </div>
+        <div class="rulebox"><b>使い方のコツ</b>　AIの文には、事実と違う内容や大げさな表現が入ることがあります。児童の実際の姿と合っているか、必ず読み直してから使ってください。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 表記チェック ============ -->
+<section id="tab-check" class="tab hidden">
+  <div class="work">
+    <div class="panel" style="margin:0">
+      <h2>文章を貼り付けてチェック</h2>
+      <p class="lead">ほかで書いた所見も、本校のきまりで確かめられます。</p>
+      <div class="row">
+        <select id="ckField" aria-label="欄">
+          <option value="sougou">総合所見（210字）</option>
+            <option value="doutoku">道徳（60字）</option>
+          <option value="gaikoku">外国語活動（80字）</option>
+          <option value="tankyu">総合的な学習の時間（108字）</option>
+          <option value="free">字数制限なし</option>
+        </select>
+      </div>
+      <textarea id="ckText" class="final" placeholder="ここに所見を貼り付けてください"></textarea>
+      <div class="actions"><button class="btn primary" id="ckFix">表記を自動修正</button><button class="btn" id="ckCopy">コピー</button></div>
+      <details class="src" style="margin-top:14px"><summary>自動修正する表記の一覧</summary><div id="ruleList"></div></details>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head"><h2>チェック結果</h2></div>
+        <div class="grid-sheet" id="ckSheet" style="--cols:30"></div>
+        <div class="mbar" id="ckMeters"></div>
+        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="ckSum"></span></p><ul class="issues" id="ckIssues"></ul></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 一覧・書き出し ============ -->
+<section id="tab-list" class="tab hidden">
+  <div class="panel">
+    <h2>設定</h2>
+    <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「コピー」で校務システムに貼り付け、「次の児童を書く」で消してください。</p>
+    <label class="inline-check"><input type="checkbox" id="indentSougou"> 総合所見の冒頭を1字空ける</label>
+  </div>
+  <div class="panel">
+    <h2>パスワード</h2>
+    <p class="lead">「次回から入力を省く」にしたパソコンで、もう一度パスワードを求めるようにします。共用のパソコンで使い終わったときに押してください。</p>
+    <button class="btn" type="button" onclick="window.ShokenGate && ShokenGate.lock()">ロックする（パスワードを再入力）</button>
+  </div>
+</section>
+</main>
+<footer class="refs">
+  <h2>参考資料</h2>
+  <ol>
+    <li>文部科学省「<a href="https://www.mext.go.jp/content/1413522_001.pdf" target="_blank" rel="noopener">小学校学習指導要領（平成29年告示）</a>」平成29年3月</li>
+    <li>文部科学省 国立教育政策研究所 教育課程研究センター「<a href="https://www.nier.go.jp/kaihatsu/shidousiryou.html" target="_blank" rel="noopener">「指導と評価の一体化」のための学習評価に関する参考資料（小学校）</a>」令和2年3月（巻末資料「内容のまとまりごとの評価規準（例）」「評価の観点及びその趣旨」）</li>
+    <li>文部科学省「<a href="https://www.mext.go.jp/b_menu/hakusho/nc/1415169.htm" target="_blank" rel="noopener">小学校，中学校，高等学校及び特別支援学校等における児童生徒の学習評価及び指導要録の改善等について（通知）</a>」平成31年3月29日（30文科初第1845号）</li>
+    <li>本校 評価委員会「令和8年度『あゆみ』について」「あゆみ表記についての注意点」令和8年6月</li>
+    <li>本校「表記の約束 第三版」令和4年9月（「新表記辞典」準拠）</li>
+  </ol>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="curriculum.js"></script>
+<script src="rules.js"></script>
+<script src="phrases.js"></script>
+<script src="nier.js"></script>
+<script>
+
+'use strict';
+const C = window.CURRICULUM, R = window.RULES, P = window.PHRASES, N = window.NIER;
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const len = s => [...String(s).replace(/\r?\n/g,'')].length;
+
+/* ---------------- 保存 ---------------- */
+const STORE_KEY = 'shoken-creator-v1';
+let DB;
+function loadDB(){
+  try { DB = JSON.parse(localStorage.getItem(STORE_KEY)) || null; } catch(e){ DB = null; }
+  if(!DB || DB.students) DB = { settings:{grade:DB?.settings?.grade||3, term:DB?.settings?.term||'前期', indentSougou:!!DB?.settings?.indentSougou}, draft:{} };
+}
+let saveTimer;
+function saveDB(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); $('#saveState').textContent = '自動保存しました'; }
+    catch(e){ $('#saveState').textContent = '保存できません（ブラウザの設定を確認）'; }
+  }, 250);
+}
+function rec(){
+  if(!DB.draft) DB.draft = {};
+  const r = DB.draft;
+  r.sougou ??= {slots:[], text:'', manual:false};
+  r.gaikoku ??= {slots:[], text:'', manual:false};
+  r.tankyu ??= {unit:'', theme:'', method:'', product:'', picks:{}, text:'', manual:false};
+  r.doutoku ??= {text:''};
+  const mo = r.sougou.slots.find(x=>x.type==='moral');   // 以前の版のデータを移す
+  if(mo){ if(!r.doutoku.text) r.doutoku.text = mo.text; r.sougou.slots = r.sougou.slots.filter(x=>x.type!=='moral'); r.sougou.manual=false; }
+  return r;
+}
+const S = () => DB.settings;
+
+/* ---------------- 学年・教科 ---------------- */
+function subjectsFor(g){
+  if(g<=2) return ['国語','算数','生活','音楽','図画工作','体育'];
+  if(g<=4) return ['国語','社会','算数','理科','音楽','図画工作','体育'];
+  return ['国語','社会','算数','理科','音楽','図画工作','家庭','体育','外国語'];
+}
+function currKey(subj, g){
+  if(['社会','算数','理科'].includes(subj)) return String(g);
+  if(['家庭','外国語'].includes(subj)) return '56';
+  if(subj==='生活') return '12';
+  return g<=2 ? '12' : g<=4 ? '34' : '56';
+}
+const band = g => g<=2 ? '12' : g<=4 ? '34' : '56';
+
+/* ---------------- 表記チェック ---------------- */
+function autoFix(text){
+  let t = text; const changes = [];
+  for(const r of R.notation){
+    t = t.replace(r.re, (m)=>{ changes.push(r.note); return r.to; });
+  }
+  return { text:t, changes };
+}
+const FIELDS = {
+  sougou:{ label:'総合所見', limit:210 },
+  doutoku:{ label:'道徳', limit:60 },
+  gaikoku:{ label:'外国語活動', limit:80, indent:true, noBreak:true },
+  tankyu:{ label:'総合的な学習の時間', limit:108, indent:true, noBreak:true },
+  free:{ label:'', limit:0 },
+};
+function snippet(text, idx, mlen){
+  const a = Math.max(0, idx-8), b = Math.min(text.length, idx+mlen+8);
+  return (a>0?'…':'') + esc(text.slice(a, idx)) + '<mark>' + esc(text.slice(idx, idx+mlen)) + '</mark>' + esc(text.slice(idx+mlen, b)) + (b<text.length?'…':'');
+}
+function checkText(text, field){
+  const F = FIELDS[field]; const out = [];
+  const add = (lv, msg, sub='', fix=null, rg=null) => out.push({lv, msg, sub, fix, rg});
+  if(!text.trim()) return out;
+  const n = len(text);
+  if(F.limit && n > F.limit) add('error', `字数が${n - F.limit}字多いです（${n}／${F.limit}字）`);
+  if(field==='doutoku' && !/^[ 　]*道徳/.test(text)) add('info', '「道徳では、」などで始めると、総合所見の文と区別しやすくなります。');
+  if(field==='sougou'){
+    if(/道徳(では|の「)/.test(text)) add('info', '道徳の文は「道徳」のページで書きます。', '総合所見の欄は210字以内です。');
+    if(S().indentSougou && !text.startsWith('　')) add('warn', '冒頭の1字空けがありません。', '学級の設定で「1字空ける」にしています。', t=>'　'+t.replace(/^[ 　]+/,''));
+    if(!S().indentSougou && /^[ 　]/.test(text)) add('info', '冒頭が空白で始まっています。', '学級の設定では「1字空けない」にしています。', t=>t.replace(/^[ 　]+/,''));
+  }
+  if(F.indent && !text.startsWith('　')) add('error', '冒頭を1字（全角スペース）空けてください。', '', t=>'　'+t.replace(/^[ 　]+/,''));
+  if(/\r?\n/.test(text)) add(F.noBreak ? 'error' : 'warn', '改行が入っています。', F.noBreak ? 'この欄は改行しません。' : '', t=>t.replace(/\r?\n/g,''));
+  if(/ /.test(text.replace(/^ +/,''))) add('warn', '半角スペースが入っています。', '', t=>t.replace(/(?!^) /g,''));
+  if(/[A-Za-z0-9]/.test(text)) add('info', '半角英数字が入っています。', '全角にそろえる場合は修正してください（ALTなどはそのままで可）。');
+  // 児童名
+  for(const m of text.matchAll(/(さん|くん|君|ちゃん)(?=[はがのにをもと、。]|$)/g))
+    add('warn', '児童名が入っていませんか？（所見に児童名は入れません）', snippet(text, m.index, m[0].length), null, [[m.index, m[0].length]]);
+  for(const r of R.banned) for(const m of text.matchAll(r.re)) add('error', r.msg, snippet(text,m.index,m[0].length)+'　'+esc(r.hint), null, [[m.index,m[0].length]]);
+  for(const r of R.soft) for(const m of text.matchAll(r.re)) add('warn', r.msg+' やわらかい表現の例：「'+esc(r.hint)+'」', snippet(text,m.index,m[0].length), null, [[m.index,m[0].length]]);
+  for(const r of R.caution){ const m = [...text.matchAll(r.re)][0]; if(m) add('info', esc(r.msg), snippet(text,m.index,m[0].length)); }
+  for(const r of R.notation){
+    const ms = [...text.matchAll(r.re)];
+    if(ms.length) add('warn', `表記：${esc(r.note)}（${esc(r.src)}）`, ms.slice(0,3).map(m=>snippet(text,m.index,m[0].length)).join('　'), t=>t.replace(r.re, r.to), ms.map(m=>[m.index,m[0].length]));
+  }
+  const tail = text.trim().slice(-1);
+  if(tail && tail!=='。') add('warn', '文末が「。」で終わっていません。');
+  const ends = text.split('。').filter(s=>s.trim()).map(s=>s.slice(-4));
+  for(let i=2;i<ends.length;i++) if(ends[i]===ends[i-1] && ends[i]===ends[i-2]){ add('info', `同じ語尾（〜${esc(ends[i])}。）が3回続いています。語尾に変化をつけると読みやすくなります。`); break; }
+  return out;
+}
+function fixAll(text, field){
+  let t = autoFix(text).text;
+  const F = FIELDS[field];
+  if(F.noBreak) t = t.replace(/\r?\n/g,'');
+  if(F.indent) t = '　' + t.replace(/^[ 　]+/,'');
+  if(field==='sougou') t = S().indentSougou ? '　'+t.replace(/^[ 　]+/,'') : t.replace(/^[ 　]+/,'');
+  return t.replace(/(?!^) /g,'');
+}
+function renderIssues(ul, text, field, onFix){
+  const list = checkText(text, field);
+  const sum = document.getElementById(ul.id.replace('Issues','Sum'));
+  if(sum){ const e=list.filter(x=>x.lv==='error').length, w=list.filter(x=>x.lv==='warn').length; sum.textContent = !text.trim() ? '' : (e||w) ? `要修正 ${e}　注意 ${w}` : ''; }
+  if(!text.trim()){ ul.innerHTML = ''; return list; }
+  if(!list.length){ ul.innerHTML = '<li class="issue ok">赤ペンを入れるところはありません。</li>'; return list; }
+  const order = {error:0, warn:1, info:2};
+  list.sort((a,b)=>order[a.lv]-order[b.lv]);
+  const lvName = {error:'要修正', warn:'注意', info:'確認'};
+  ul.innerHTML = list.map((x,i)=>`<li class="issue ${x.lv}"><span class="lv">${lvName[x.lv]}</span><div class="body">${x.msg}${x.sub?`<div class="sub">${x.sub}</div>`:''}</div>${x.fix?`<button class="btn small" data-fix="${i}">直す</button>`:''}</li>`).join('');
+  ul.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>onFix(list[+b.dataset.fix].fix));
+  return list;
+}
+function meters(el, parts){
+  if(!parts.length){ el.innerHTML=''; return; }
+  const p = parts[0], max = Math.max(p.limit, p.n), over = p.n > p.limit;
+  const w = v => (v / max * 100) + '%';
+  el.innerHTML = `<div class="mbar-track"><span class="mbar-seg a" style="left:0;width:${w(Math.min(p.n,p.limit))}"></span>${over?`<span class="mbar-seg x" style="left:${w(p.limit)};width:${w(p.n-p.limit)}"></span>`:''}${over?`<span class="mbar-tick" style="left:${w(p.limit)}"></span>`:''}</div>
+  <div class="mbar-legend"><span class="${over?'over':''}"><b>${p.n}</b>／${p.limit}字</span>${over?`<span class="over"><b>${p.n-p.limit}</b>字オーバー</span>`:`<span>あと${p.limit-p.n}字</span>`}</div>`;
+}
+// 総合所見：総合と道徳を1本のバーに
+function sgMeter(el, sgN, moN){
+  const total = sgN + moN, max = Math.max(270, total), w = v => (v / max * 100) + '%';
+  const overAll = total > 270;
+  el.innerHTML = `<div class="mbar-track">
+      <span class="mbar-seg a" style="left:0;width:${w(Math.min(sgN,270))}"></span>
+      <span class="mbar-seg b" style="left:${w(sgN)};width:${w(Math.max(0,Math.min(moN,270-sgN)))}"></span>
+      ${overAll?`<span class="mbar-seg x" style="left:${w(270)};width:${w(total-270)}"></span>`:''}
+      <span class="mbar-tick" style="left:${w(210)}" title="総合所見の目安 210字"></span>
+      ${overAll?`<span class="mbar-tick" style="left:${w(270)}"></span>`:''}
+    </div>
+    <div class="mbar-legend">
+      <span class="${sgN>210?'over':''}"><i class="sw" style="background:var(--ai)"></i>総合 <b>${sgN}</b>／210</span>
+      <span class="${moN>60?'over':''}"><i class="sw" style="background:var(--sky)"></i>道徳 <b>${moN}</b>／60</span>
+      <span class="${overAll?'over':''}">合計 <b>${total}</b>／270字</span>
+    </div>`;
+}
+// あゆみの欄のマス目（赤ペン付き）
+const LAST = {};
+function renderSheet(el, text, field, list, limit){
+  const cols = +getComputedStyle(el).getPropertyValue('--cols') || 30;
+  const pen = new Map();
+  for(const x of list||[]) for(const [i,l] of (x.rg||[])) for(let k=i;k<i+l;k++) if(!pen.has(k)) pen.set(k, x.msg.replace(/<[^>]+>/g,''));
+  const chars = []; let idx = 0;
+  for(const ch of text){ if(ch!=='\n' && ch!=='\r') chars.push({ch, i:idx}); idx += ch.length; }
+  const mi = field==='sougou' ? text.search(/道徳(では|の「)/) : -1;
+  const lim = limit || FIELDS[field]?.limit || 0;
+  const n = Math.max(lim, chars.length), rows = Math.ceil(Math.max(n,cols)/cols), total = rows*cols;
+  const prev = LAST[el.id] ?? chars.length; LAST[el.id] = chars.length;
+  let h = '';
+  for(let k=0;k<total;k++){
+    const c = chars[k]; const cls = ['cell'];
+    if((k+1)%cols===0) cls.push('eol');
+    if(k >= total-cols) cls.push('lr');
+    let title = '';
+    if(c){
+      if(mi>=0 && c.i>=mi) cls.push('moral');
+      if(lim && k>=lim) cls.push('over');
+      if(pen.has(c.i)){ cls.push('pen'); title = pen.get(c.i); }
+      if(k>=prev && chars.length>prev) cls.push('fresh');
+    } else if(lim && k>=lim) cls.push('over');
+    const ch = c ? (c.ch==='　' || c.ch===' ' ? '' : esc(c.ch)) : '';
+    h += `<span class="${cls.join(' ')}"${title?` title="${esc(title)}"`:''}>${ch}</span>`;
+  }
+  el.innerHTML = h;
+}
+
+/* ---------------- 文の生成 ---------------- */
+function toStem(t){
+  t = t.replace(/。$/,'');
+  if(/技能$/.test(t)) return t + 'を身に付ける';
+  t = t.replace(/ことができるようにする$/,'').replace(/ようにする$/,'');
+  return t.replace(/こと$/,'');
+}
+const ENDINGS = [
+  {id:'dekita', label:'〜ことができました', pos:true},
+  {id:'naru',   label:'〜ことができるようになっています', pos:true},
+  {id:'chikara',label:'〜力を伸ばしています', pos:true},
+  {id:'sugata', label:'〜姿が見られます', pos:true},
+  {id:'c2',     label:'〜ことが、少しずつできるようになってきています（Cがある場合）', pos:false},
+  {id:'c1',     label:'〜ことに、自分なりに取り組もうとしています（Cがある場合）', pos:false},
+];
+function applyEnding(stem, id){
+  if(/ようとする$/.test(stem)){
+    return id==='sugata' ? stem+'姿が見られます。' : stem.replace(/ようとする$/,'ようとしています。');
+  }
+  let s = ({ dekita: stem+'ことができました。', naru: stem+'ことができるようになっています。', chikara: stem+'力を伸ばしています。',
+    sugata: stem+'姿が見られます。', c2: stem+'ことが、少しずつできるようになってきています。', c1: stem+'ことに、自分なりに取り組もうとしています。' })[id];
+  return s.replace(/理解することができるようになっています/,'理解しています')
+          .replace(/身に付けることができるようになっています/,'身に付けています')
+          .replace(/できることができるようになっています/,'できるようになっています')
+          .replace(/できることができました/,'できるようになりました')
+          .replace(/できることが、少しずつできるようになってきています/,'できるようになってきています')
+          .replace(/わかることができるようになっています/,'わかるようになっています')
+          .replace(/わかることができました/,'わかるようになりました')
+          .replace(/わかることが、少しずつできるようになってきています/,'わかるようになってきています');
+}
+const PREFIXES = [
+  {id:'subj', label:'〇〇（教科）では、', f:(s,u)=>`${s}では、`},
+  {id:'subjUnit', label:'〇〇（教科）の「単元」の学習では、', f:(s,u)=>u?`${s}の「${u}」の学習では、`:`${s}では、`},
+  {id:'unit', label:'「単元」の学習では、', f:(s,u)=>u?`「${u}」の学習では、`:''},
+  {id:'none', label:'書き出しなし', f:()=>''},
+];
+
+/* 国研「評価規準（例）」（〜している。）から所見の文へ */
+const NIER_ENDINGS = [
+  {id:'teimashita', label:'〜していました'},
+  {id:'teimasu',    label:'〜しています'},
+  {id:'sugata',     label:'〜している姿が見られます'},
+  {id:'c',          label:'〜少しずつできるようになってきています（Cがある場合）'},
+];
+function nierBase(t){
+  return autoFix(t).text.replace(/^「[^」]+」において、/,'').replace(/^［知識］.*?［技能］/,'').replace(/^\((第.学年の場合)\)|^（第.学年の場合）/,'').trim();
+}
+function nierSentence(t, id){
+  let s = nierBase(t).replace(/。$/,'');
+  const R2 = {
+    teimasu:    [[/しようとしている$/,'しようとしています'],[/([てで])いる$/,'$1います'],[/ことができる$/,'ことができるようになっています'],[/できる$/,'できるようになっています']],
+    teimashita: [[/しようとしている$/,'しようとしていました'],[/([てで])いる$/,'$1いました'],[/できる$/,'できました']],
+    sugata:     [[/([てで]いる|できる)$/,'$1姿が見られます']],
+    c:          [[/しようとしている$/,'しようとする姿が見られるようになってきています'],[/ことができる$/,'ことが、少しずつできるようになってきています'],[/できる$/,'できるようになってきています'],[/([てで])いる$/,'$1いくことが、少しずつできるようになってきています']],
+  }[id] || [];
+  if(id==='teimasu') s = s.replace(/([てで])いる。/g,'$1います。');
+  if(id==='teimashita') s = s.replace(/([てで])いる。/g,'$1いました。');
+  for(const [re,to] of R2){ if(re.test(s)){ s = s.replace(re,to); break; } }
+  return autoFix(s + '。').text;
+}
+const nierKey = (subj, g) => currKey(subj, g);
+function nierGroup(subj, c){
+  if(c.ctx) return c.ctx;
+  if(subj==='国語'){
+    if(/^Ａ/.test(c.ref)) return '話すこと・聞くこと';
+    if(/^Ｂ/.test(c.ref)) return '書くこと';
+    if(/^Ｃ/.test(c.ref)) return '読むこと';
+    if(/^\(/.test(c.ref)) return '知識及び技能';
+  }
+  return '';
+}
+function nierItems(subj, g){ return (((N.subjects[subj]||{}).crit||{})[nierKey(subj,g)] || []).map(c=>({...c, grp:nierGroup(subj,c)})); }
+
+/* ---------------- UI共通 ---------------- */
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1600); }
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('コピーしました');
+}
+function fillSelect(sel, opts, keep=true){
+  const cur = sel.value;
+  sel.innerHTML = opts.map(o => o.group ? `<optgroup label="${esc(o.group)}">${o.items.map(i=>`<option value="${esc(i.v)}">${esc(i.t)}</option>`).join('')}</optgroup>` : `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+  if(keep && [...sel.options].some(o=>o.value===cur)) sel.value = cur;
+}
+function autosize(ta){ ta.style.height='auto'; ta.style.height = ta.scrollHeight+'px'; }
+
+/* スロット（組み立て中の文） */
+const TYPE_LABEL = {open:'学習全体', subj:'', close:'今後の期待', moral:'道徳', g:'外国語'};
+function renderSlots(el, slots, onChange){
+  if(!slots.length){ el.innerHTML = '<div class="empty">左の手順に沿って文を追加すると、ここに並びます。</div>'; return; }
+  el.innerHTML = slots.map((s,i)=>`<div class="slot"><span class="tag">${esc(s.type==='subj'?s.subj:TYPE_LABEL[s.type])}</span><textarea rows="1" data-i="${i}">${esc(s.text)}</textarea><div class="ops"><button class="btn sm quiet" data-up="${i}" title="上へ" aria-label="上へ">↑</button><button class="btn sm quiet" data-del="${i}" title="削除" aria-label="削除">×</button></div></div>`).join('');
+  el.querySelectorAll('textarea').forEach(ta=>{ autosize(ta); ta.oninput=()=>{ slots[+ta.dataset.i].text = ta.value; autosize(ta); onChange(false); }; });
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ slots.splice(+b.dataset.del,1); onChange(true); });
+  el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.up; if(i>0){ [slots[i-1],slots[i]]=[slots[i],slots[i-1]]; onChange(true);} });
+}
+
+/* ================= 総合所見＋道徳 ================= */
+const SG = { k:'all', item:null, src:'cs' };
+function sgSort(slots){
+  const subjOrder = subjectsFor(S().grade);
+  const rank = s => s.type==='open'?0 : s.type==='subj'? 10+subjOrder.indexOf(s.subj) : s.type==='close'?100 : 200;
+  return slots.map((s,i)=>({s,i})).sort((a,b)=>rank(a.s)-rank(b.s) || a.i-b.i).map(x=>x.s);
+}
+function sgCompose(r){
+  const body = r.sougou.slots.map(s=>s.text.trim()).join('');
+  return (S().indentSougou && body ? '　' : '') + body;
+}
+function sgAddSlot(slot){
+  const r = rec(); slot.text = autoFix(slot.text).text;
+  if(slot.type==='moral') r.sougou.slots = r.sougou.slots.filter(s=>s.type!=='moral');
+  r.sougou.slots.push(slot); r.sougou.slots = sgSort(r.sougou.slots);
+  if(r.sougou.manual) toast('直接編集中のため、あゆみの文には反映していません（「組み立てから作り直す」で反映）');
+  sgRefresh(true);
+}
+function sgRefresh(rebuild){
+  const r = rec();
+  renderSlots($('#sgSlots'), r.sougou.slots, (structural)=>{ if(structural) r.sougou.slots = sgSort(r.sougou.slots); sgRefresh(structural); });
+  if(!r.sougou.manual){ r.sougou.text = sgCompose(r); $('#sgFinal').value = r.sougou.text; }
+  $('#sgManual').classList.toggle('hidden', !r.sougou.manual);
+  const t = $('#sgFinal').value;
+  meters($('#sgMeters'), [{label:'総合所見', n:len(t), limit:210}]);
+  const list = renderIssues($('#sgIssues'), t, 'sougou', fix=>{ sgSetManual(fix($('#sgFinal').value)); });
+  renderSheet($('#sgSheet'), t, 'sougou', list);
+  setPane('sg', r.sougou.manual ? 'edit' : PANE.sg);
+  stepMarks(r);
+  saveDB(); afterChange(rebuild);
+}
+function sgSetManual(text){ const r=rec(); r.sougou.text=text; r.sougou.manual=true; $('#sgFinal').value=text; sgRefresh(false); }
+
+function sgInitControls(){
+  fillSelect($('#openSel'), P.openings.map(g=>({group:g.group, items:g.items.map(t=>({v:t,t}))})));
+  fillSelect($('#closeSel'), P.closings.map(t=>({v:t,t})));
+  fillSelect($('#prefixSel'), PREFIXES.map(p=>({v:p.id,t:'書き出し：'+p.label})));
+  $('#openAdd').onclick = ()=>sgAddSlot({type:'open', text:$('#openSel').value});
+  $('#openFreeAdd').onclick = ()=>{ const v=$('#openFree').value.trim(); if(v){ sgAddSlot({type:'open', text:v.endsWith('。')?v:v+'。'}); $('#openFree').value=''; } };
+  $('#closeAdd').onclick = ()=>sgAddSlot({type:'close', text:$('#closeSel').value});
+  $('#subjSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; $('#unitIn').value=''; delete $('#prefixSel').dataset.touched; sgAreas(); sgPreview(); };
+  $('#areaSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; sgItems(); };
+  $('#itemSearch').oninput = ()=>sgItems();
+  $('#srcSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.disabled) return; SG.src=b.dataset.s; SG.item=null; SG.k='all'; $('#itemSearch').value=''; sgAreas(); sgPreview(); });
+  $('#subjPreview').addEventListener('keydown', e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); $('#subjAdd').click(); } });
+  $('#evalSel').onchange = ()=>{ sgEndings(); sgPreview(); };
+  $('#unitIn').oninput = sgPreview; $('#prefixSel').onchange = ()=>{ $('#prefixSel').dataset.touched='1'; sgPreview(); }; $('#endSel').onchange = sgPreview;
+  $('#subjPreview').oninput = ()=>{ $('#subjPrevCount').textContent = len($('#subjPreview').value)+'字'; };
+  $('#subjAdd').onclick = ()=>{ const v=$('#subjPreview').value.trim(); if(!v) return toast('指導事項を選んでください'); sgAddSlot({type:'subj', subj:$('#subjSel').value, text:v}); };
+  $('#sgFinal').oninput = ()=>{ const r=rec(); r.sougou.text=$('#sgFinal').value; r.sougou.manual=true; sgRefresh(false); };
+  $('#sgFix').onclick = ()=>{ const before=$('#sgFinal').value; const after=fixAll(before,'sougou'); if(after===before) return toast('修正する表記はありませんでした'); sgSetManual(after); toast('表記を修正しました'); };
+  $('#sgCopy').onclick = ()=>copyText($('#sgFinal').value);
+  $('#sgRebuild').onclick = ()=>{ const r=rec(); r.sougou.manual=false; sgRefresh(false); toast('組み立て欄から作り直しました'); };
+  $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; sgRefresh(true); };
+  // 道徳
+  $('#moralSel').onchange = moralPreview; $('#moralUnit').oninput = moralPreview; $('#moralTpl').onchange = moralPreview;
+  $('#moralPreview').oninput = ()=>{ $('#moralPrevCount').textContent = len($('#moralPreview').value)+'字／60字'; };
+  fillSelect($('#moralTpl'), P.moralTemplates.map((t,i)=>({v:i, t:'文型：'+t.label})));
+  $('#moralSet').onclick = ()=>{ const v=$('#moralPreview').value.trim(); if(v){ const r=rec(); r.doutoku.text=autoFix(v).text; mrRefresh(); toast('道徳の文にしました'); } };
+  $('#mrFinal').oninput = ()=>{ rec().doutoku.text = $('#mrFinal').value; mrRefresh(); };
+  $('#mrFix').onclick = ()=>{ const r=rec(); const b=r.doutoku.text, a=fixAll(b,'doutoku'); if(a===b) return toast('修正する表記はありませんでした'); r.doutoku.text=a; mrRefresh(); toast('表記を修正しました'); };
+  $('#mrCopy').onclick = ()=>copyText(rec().doutoku.text);
+  $('#mrCopyAll').onclick = ()=>{ const r=rec(); const all=(r.sougou.text||'')+(r.doutoku.text||''); copyText(all); if(len(all)>270) toast(`合計${len(all)}字です（270字を超えています）`); };
+  $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; mrRefresh(); };
+}
+// 2回押しで確定する簡易確認（ダイアログを使わない）
+function confirmInline(sel){
+  const b=$(sel); if(b.dataset.armed){ delete b.dataset.armed; b.textContent=b.dataset.label; return true; }
+  b.dataset.label=b.textContent; b.dataset.armed='1'; b.textContent='もう一度押すと消去します';
+  setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent=b.dataset.label; } }, 3000);
+  return false;
+}
+function sgOnGrade(){
+  const g = S().grade;
+  fillSelect($('#subjSel'), subjectsFor(g).map(s=>({v:s,t:s})));
+  const isFirst = g===1 && S().term==='前期';
+  [...$('#evalSel').options].forEach(o=>{ if(o.value==='A') o.disabled = isFirst; });
+  if(isFirst && $('#evalSel').value==='A') $('#evalSel').value='';
+  sgAreas();
+  const b = band(g);
+  const items = C.moral.filter(m=>m[b]);
+  const cats = [...new Set(items.map(m=>m.cat))];
+  fillSelect($('#moralSel'), cats.map(c=>({group:c.replace('主として',''), items:items.filter(m=>m.cat===c).map(m=>({v:m.key, t:m.key}))})));
+  moralPreview();
+}
+function sgAreas(){
+  const subj = $('#subjSel').value, g = S().grade;
+  renderShushi(subj, g);
+  const hasN = nierItems(subj,g).length>0;
+  $('#srcSeg').querySelector('[data-s="nier"]').disabled = !hasN;
+  if(!hasN && SG.src==='nier') SG.src='cs';
+  $('#srcSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===SG.src));
+  $('#srcHint').textContent = SG.src==='nier'
+    ? '国立教育政策研究所の参考資料にある「評価規準（例）」から文をつくります。具体的な学習場面に合わせて書き換えてください。'
+    : '学習指導要領の指導事項から文をつくります。具体的な学習場面に合わせて、短く書き換えてください。';
+  if(SG.src==='nier'){
+    const ctxs = [...new Set(nierItems(subj,g).map(c=>c.grp||''))];
+    const opts = [{v:'all', t:'すべての評価規準（例）'}].concat(ctxs.filter(c=>c).map(c=>({v:'c:'+c, t:c.replace(/，/g,'、')})));
+    fillSelect($('#areaSel'), opts, false);
+    sgItems(); return;
+  }
+  const areas = (C.subjects[subj]||{})[currKey(subj,g)] || [];
+  const opts = areas.map((a,i)=>({v:i, t:a.name.replace(/，/g,'、')}));
+  if(P.tai[subj]) opts.push({v:'tai', t:'主体的に学習に取り組む態度（文例）'});
+  fillSelect($('#areaSel'), opts, false);
+  sgItems();
+}
+function renderShushi(subj, g){
+  const sh = ((N.subjects[subj]||{}).shushi||{})[nierKey(subj,g)];
+  $('#shushiBox').classList.toggle('hidden', !sh);
+  if(!sh) return;
+  const names = {'知':'知識・技能','思':'思考・判断・表現','態':'主体的に学習に取り組む態度'};
+  const gl = nierKey(subj,g).length===2 ? `第${nierKey(subj,g)[0]}・${nierKey(subj,g)[1]}学年` : `第${nierKey(subj,g)}学年`;
+  $('#shushiBox').querySelector('summary').textContent = `${subj}（${gl}）の「評価の観点及びその趣旨」を見る`;
+  $('#shushiBody').innerHTML = ['知','思','態'].filter(k=>sh[k]).map(k=>`<dt><span class="kt k-${k}">${k}</span>${names[k]}</dt><dd>${esc(sh[k].replace(/，/g,'、'))}</dd>`).join('')
+    + '<dd style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">出典：国立教育政策研究所「「指導と評価の一体化」のための学習評価に関する参考資料（小学校）」（改善等通知 別紙４）</dd>';
+}
+function sgCurItems(){
+  const subj = $('#subjSel').value, g = S().grade, v = $('#areaSel').value;
+  if(SG.src==='nier'){
+    return nierItems(subj,g).filter(c=> v==='all' || v==null || ('c:'+(c.grp||''))===v)
+      .map(c=>({k:c.k, t:autoFix(c.t).text, ref:c.ref, raw:c.t, nier:true, stem:nierBase(c.t)}));
+  }
+  if(v==='tai') return (P.tai[subj]||[]).map(t=>({k:'態', t, stem:t}));
+  const a = ((C.subjects[subj]||{})[currKey(subj,g)]||[])[+v];
+  return a ? a.items.map(it=>({k:it.k, t:autoFix(it.t).text, stem:toStem(autoFix(it.t).text)})) : [];
+}
+function sgItems(){
+  const items = sgCurItems();
+  const ks = [...new Set(items.map(i=>i.k))];
+  const names = {'知':'知識・技能','思':'思考・判断・表現','態':'主体的に学習に取り組む態度','全':'総合'};
+  if(!ks.includes(SG.k) && SG.k!=='all') SG.k='all';
+  $('#kChips').innerHTML = ks.length>1 ? [`<button class="chip" data-k="all" aria-pressed="${SG.k==='all'}">すべて</button>`, ...ks.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${SG.k===k}">${names[k]}</button>`)].join('') : '';
+  $('#kChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ SG.k=c.dataset.k; sgItems(); });
+  const q = ($('#itemSearch').value||'').trim();
+  const shown = items.map((it,i)=>({...it,i})).filter(it=>(SG.k==='all'||it.k===SG.k) && (!q || it.t.includes(q)));
+  $('#itemList').innerHTML = shown.length ? shown.map(it=>`<label class="item" role="option" aria-selected="${SG.item===it.i}" title="${esc(names[it.k])}"><input type="radio" name="sgItem" value="${it.i}" ${SG.item===it.i?'checked':''}><span class="kt k-${it.k}">${it.k}</span><span>${esc(it.t)}${it.ref?`<span class="ref">学習指導要領 ${esc(it.ref)}</span>`:''}</span></label>`).join('') : `<div class="empty">${q?'「'+esc(q)+'」を含む指導事項はありません。':'項目がありません。'}</div>`;
+  $('#itemList').querySelectorAll('input').forEach(r=>r.onchange=()=>{ SG.item=+r.value; sgItems(); sgEndings(true); sgPreview(); });
+  sgEndings();
+}
+function sgEndings(resetDefault){
+  const ev = $('#evalSel').value;
+  const item = SG.item!=null ? sgCurItems()[SG.item] : null;
+  let list = SG.src==='nier' ? NIER_ENDINGS : ENDINGS;
+  if(SG.src!=='nier' && item && /ようとする$/.test(item.stem)) list = [{id:'sugata',label:'〜しようとする姿が見られます'},{id:'teimasu',label:'〜しようとしています'}];
+  const cur = $('#endSel').value;
+  fillSelect($('#endSel'), list.map(e=>({v:e.id, t:'語尾：'+e.label})), false);
+  let def = SG.src==='nier'
+    ? (ev==='C' ? 'c' : ev==='A' ? 'teimasu' : item && item.k==='態' ? 'sugata' : 'teimashita')
+    : (ev==='C' ? 'c2' : ev==='A' ? 'chikara' : item && item.k==='態' ? 'sugata' : 'dekita');
+  const isC = id => id==='c1'||id==='c2'||id==='c';
+  if(!resetDefault && [...$('#endSel').options].some(o=>o.value===cur) && (ev==='C') === isC(cur)) def = cur;
+  if([...$('#endSel').options].some(o=>o.value===def)) $('#endSel').value = def;
+}
+function sgPreview(){
+  const items = sgCurItems(); const it = SG.item!=null ? items[SG.item] : null;
+  if(!it){ $('#subjPreview').value=''; $('#subjPrevCount').textContent=''; return; }
+  const subj = $('#subjSel').value, unit = $('#unitIn').value.trim();
+  if(!$('#prefixSel').dataset.touched){ $('#prefixSel').value = unit ? 'unit' : 'subj'; }
+  const pre = PREFIXES.find(p=>p.id===$('#prefixSel').value).f(subj, unit);
+  const body = it.nier ? nierSentence(it.raw, $('#endSel').value) : applyEnding(it.stem, $('#endSel').value);
+  const text = autoFix(pre + body).text;
+  $('#subjPreview').value = text; $('#subjPrevCount').textContent = len(text)+'字';
+}
+function mrRefresh(){
+  const r = rec(); const t = r.doutoku.text||'';
+  if($('#mrFinal').value !== t) $('#mrFinal').value = t;
+  meters($('#mrMeters'), [{label:'道徳', n:len(t), limit:60}]);
+  const list = renderIssues($('#mrIssues'), t, 'doutoku', fix=>{ r.doutoku.text = fix(r.doutoku.text); mrRefresh(); });
+  renderSheet($('#mrSheet'), t, 'doutoku', list);
+  const a = len(r.sougou.text||''), b = len(t), all = a+b;
+  $('#mrAll').innerHTML = `あゆみの欄では <b>総合所見 ${a}字</b> ＋ <b>道徳 ${b}字</b> ＝ <b style="color:${all>270?'var(--shu)':'inherit'}">合計 ${all}／270字</b>${all>270?'（超えています）':''}`;
+  saveDB(); afterChange();
+}
+function moralPreview(){
+  const key = $('#moralSel').value; const m = C.moral.find(x=>x.key===key);
+  if(!m){ $('#moralPreview').value=''; return; }
+  const b = band(S().grade);
+  $('#moralSrc').innerHTML = `<p><strong>［${esc(m.key)}］</strong>（${b[0]}・${b[1]}年）${esc(m[b]||'')}</p>`;
+  const tpl = P.moralTemplates[+$('#moralTpl').value || 0].t;
+  const unit = $('#moralUnit').value.trim();
+  const text = autoFix(tpl.replace('{前置き}', unit ? `道徳の「${unit.replace(/^「|」$/g,'')}」では、` : '道徳では、').replace('{価値}', P.moralValues[m.key] || m.key)).text;
+  $('#moralPreview').value = text; $('#moralPrevCount').textContent = len(text)+'字／60字';
+}
+
+/* ================= 外国語活動 ================= */
+const GK = { item:null };
+function gkCompose(r){ const b = r.gaikoku.slots.map(s=>s.text.trim()).join(''); return b ? '　'+b : ''; }
+function gkAdd(text){ const r=rec(); r.gaikoku.slots.push({type:'g', text:autoFix(text).text}); gkRefresh(true); }
+function gkRefresh(rebuild){
+  const r = rec(), g = S().grade;
+  $('#gkNA').classList.toggle('hidden', g<=4); $('#gkMain').classList.toggle('hidden', g>4);
+  $('#gk12').classList.toggle('hidden', g>2); $('#gk34').classList.toggle('hidden', g<=2);
+  renderSlots($('#gkSlots'), r.gaikoku.slots, (st)=>gkRefresh(st));
+  if(!r.gaikoku.manual){ r.gaikoku.text = gkCompose(r); $('#gkFinal').value = r.gaikoku.text; }
+  $('#gkManual').classList.toggle('hidden', !r.gaikoku.manual);
+  const t = $('#gkFinal').value;
+  meters($('#gkMeters'), [{label:'外国語活動', n:len(t), limit:80}]);
+  const list = renderIssues($('#gkIssues'), t, 'gaikoku', fix=>gkSetManual(fix($('#gkFinal').value)));
+  renderSheet($('#gkSheet'), t, 'gaikoku', list);
+  setPane('gk', r.gaikoku.manual ? 'edit' : PANE.gk);
+  saveDB(); afterChange(rebuild);
+}
+function gkSetManual(text){ const r=rec(); r.gaikoku.text=text; r.gaikoku.manual=true; $('#gkFinal').value=text; gkRefresh(false); }
+function gkInit(){
+  fillSelect($('#gk12Sel'), P.gaikoku12.map(t=>({v:t,t})));
+  fillSelect($('#gkTaiSel'), P.gaikoku34tai.map(t=>({v:t,t})));
+  const gkN = ((N.subjects['外国語活動']||{}).crit||{})['34']||[];
+  fillSelect($('#gkAreaSel'), [{group:'学習指導要領の領域別目標', items:C.gaikokugoKatsudo.map((a,i)=>({v:String(i),t:a.name}))},
+    {group:'評価規準の例（国研）', items:[...new Set(gkN.map(c=>c.ctx))].map(c=>({v:'n:'+c, t:c}))}]);
+  fillSelect($('#gkEndSel'), ENDINGS.map(e=>({v:e.id,t:'語尾：'+e.label})));
+  $('#gk12Add').onclick = ()=>gkAdd($('#gk12Sel').value);
+  $('#gkTaiAdd').onclick = ()=>gkAdd($('#gkTaiSel').value);
+  $('#gkFreeAdd').onclick = ()=>{ const v=$('#gkFree').value.trim(); if(v){ gkAdd(v.endsWith('。')?v:v+'。'); $('#gkFree').value=''; } };
+  $('#gkAreaSel').onchange = ()=>{ GK.item=null; gkItems(); };
+  $('#gkEndSel').onchange = gkPreview;
+  $('#gkAdd').onclick = ()=>{ const v=$('#gkPreview').value.trim(); if(v) gkAdd(v); };
+  $('#gkFinal').oninput = ()=>{ const r=rec(); r.gaikoku.text=$('#gkFinal').value; r.gaikoku.manual=true; gkRefresh(false); };
+  $('#gkFix').onclick = ()=>{ const b=$('#gkFinal').value, a=fixAll(b,'gaikoku'); if(a===b) return toast('修正する表記はありませんでした'); gkSetManual(a); toast('修正しました'); };
+  $('#gkCopy').onclick = ()=>copyText($('#gkFinal').value);
+  $('#gkRebuild').onclick = ()=>{ const r=rec(); r.gaikoku.manual=false; gkRefresh(false); };
+  $('#gkClear').onclick = ()=>{ if(!confirmInline('#gkClear')) return; const r=rec(); r.gaikoku={slots:[],text:'',manual:false}; gkRefresh(true); };
+  gkItems();
+}
+function gkCur(){
+  const v = $('#gkAreaSel').value || '0';
+  if(v.startsWith('n:')) return ((N.subjects['外国語活動']||{}).crit||{})['34'].filter(c=>c.ctx===v.slice(2)).map(c=>({k:c.k, t:c.t, nier:true}));
+  return C.gaikokugoKatsudo[+v].items.map(it=>({k:'全', t:it.t}));
+}
+function gkItems(){
+  const a = { items: gkCur() };
+  $('#gkItems').innerHTML = a.items.map((it,i)=>`<label class="item" aria-selected="${GK.item===i}"><input type="radio" name="gkItem" value="${i}" ${GK.item===i?'checked':''}><span class="kt k-${it.k}">${it.nier ? it.k : 'アイウ'[i]}</span><span>${esc(autoFix(it.t).text)}</span></label>`).join('');
+  $('#gkItems').querySelectorAll('input').forEach(r=>r.onchange=()=>{ GK.item=+r.value; gkItems(); gkPreview(); });
+}
+function gkPreview(){
+  const it = gkCur()[GK.item];
+  if(!it) return;
+  const e = $('#gkEndSel').value;
+  $('#gkPreview').value = it.nier
+    ? nierSentence(it.t, {dekita:'teimashita', naru:'teimasu', chikara:'teimasu', sugata:'sugata', c1:'c', c2:'c'}[e] || 'teimashita')
+    : autoFix(applyEnding(toStem(autoFix(it.t).text), e)).text;
+}
+
+/* ================= 総合的な学習の時間 ================= */
+function tkCompose(r){
+  const vars = {'{テーマ}':r.tankyu.theme||'〇〇', '{方法}':r.tankyu.method||'〇〇', '{成果物}':r.tankyu.product||'〇〇'};
+  const body = P.tankyu.map((st,i)=>{ const j = r.tankyu.picks[i]; return j==null||j==='' ? '' : st.items[+j]; }).join('')
+    .replace(/\{テーマ\}|\{方法\}|\{成果物\}/g, m=>vars[m]);
+  return body ? autoFix('　'+body).text : '';
+}
+function tkRefresh(rebuild){
+  const r = rec();
+  if(!r.tankyu.manual){ r.tankyu.text = tkCompose(r); $('#tkFinal').value = r.tankyu.text; }
+  $('#tkManual').classList.toggle('hidden', !r.tankyu.manual);
+  $('#tkUnitShow').textContent = r.tankyu.unit ? `学習活動：「${r.tankyu.unit.replace(/^「|」$/g,'')}」` : '';
+  const t = $('#tkFinal').value;
+  meters($('#tkMeters'), [{label:'総合的な学習の時間', n:len(t), limit:108}]);
+  const list = renderIssues($('#tkIssues'), t, 'tankyu', fix=>tkSetManual(fix($('#tkFinal').value)));
+  renderSheet($('#tkSheet'), t, 'tankyu', list);
+  saveDB(); afterChange(rebuild);
+}
+function tkSetManual(text){ const r=rec(); r.tankyu.text=text; r.tankyu.manual=true; $('#tkFinal').value=text; tkRefresh(false); }
+function tkInit(){
+  $('#tkSteps').innerHTML = P.tankyu.map((st,i)=>`<div class="row"><select data-step="${i}" aria-label="${esc(st.step)}"><option value="">${esc(st.step)}：使わない</option>${st.items.map((t,j)=>`<option value="${j}">${esc(st.step)}：${esc(t)}</option>`).join('')}</select></div>`).join('');
+  $('#tkSteps').querySelectorAll('select').forEach(s=>s.onchange=()=>{ const r=rec(); r.tankyu.picks[s.dataset.step]=s.value; r.tankyu.manual=false; tkRefresh(true); });
+  [['#tkUnit','unit'],['#tkTheme','theme'],['#tkMethod','method'],['#tkProduct','product']].forEach(([sel,k])=>{
+    $(sel).oninput = ()=>{ const r=rec(); r.tankyu[k]=$(sel).value; tkRefresh(true); };
+  });
+  $('#tkFinal').oninput = ()=>{ const r=rec(); r.tankyu.text=$('#tkFinal').value; r.tankyu.manual=true; tkRefresh(false); };
+  $('#tkFix').onclick = ()=>{ const b=$('#tkFinal').value, a=fixAll(b,'tankyu'); if(a===b) return toast('修正する表記はありませんでした'); tkSetManual(a); toast('修正しました'); };
+  $('#tkCopy').onclick = ()=>copyText($('#tkFinal').value);
+  $('#tkRebuild').onclick = ()=>{ const r=rec(); r.tankyu.manual=false; tkRefresh(false); };
+  $('#tkClear').onclick = ()=>{ if(!confirmInline('#tkClear')) return; const r=rec(); r.tankyu={unit:'',theme:'',method:'',product:'',picks:{},text:'',manual:false}; tkLoad(); tkRefresh(true); };
+}
+function tkLoad(){
+  const r = rec();
+  $('#tkUnit').value=r.tankyu.unit; $('#tkTheme').value=r.tankyu.theme; $('#tkMethod').value=r.tankyu.method; $('#tkProduct').value=r.tankyu.product;
+  $('#tkSteps').querySelectorAll('select').forEach(s=>s.value = r.tankyu.picks[s.dataset.step] ?? '');
+}
+
+/* ================= AIに相談 ================= */
+const AI = { dirty:false };
+const FIELD_SPEC = {
+  sougou: g => [
+    `欄：総合所見（210字以内。あゆみでは道徳60字と同じ欄に入れる。道徳の文はここでは書かない）`,
+    `構成：①学習全体の様子 → ②学習面（2〜3教科を目安に、次の教科順で具体的に：${subjectsFor(g).join('、')}）→ ③今後の期待。`,
+    `行動面を入れるかどうかは任意。学習状況にAやCがある教科・観点は、なるべくその内容に触れる。`,
+    S().indentSougou ? `冒頭を全角スペースで1字空ける。` : `冒頭は空けない。`,
+  ],
+  doutoku: g => [
+    `欄：道徳の所見（60字以内。あゆみでは総合所見のあとに続けて同じ欄に入れる）`,
+    `「道徳では、」または「道徳の「教材名」では、」で始める。`,
+    `道徳は数値で評価しない。「一面的な見方から多面的・多角的な見方へ発展しているか」「道徳的価値の理解を自分自身との関わりの中で深めているか」の視点で書き、人格そのものを評価しない。`,
+  ],
+  gaikoku: g => [
+    `欄：外国語活動（80字以内）`,
+    g<=2 ? `1・2年なので、外国語活動や国際理解活動の様子を書く。` : `聞くこと・話すこと［やり取り］・話すこと［発表］の様子や、コミュニケーションへの態度を書く。`,
+    `冒頭を全角スペースで1字空ける。改行しない。`,
+  ],
+  tankyu: g => [
+    `欄：総合的な学習の時間の所見（108字以内）`,
+    `観点をもとに、課題・取り組み・活動の様子・成長の様子を具体的に書く（探究の過程：課題の設定→情報の収集→整理・分析→まとめ・表現）。`,
+    `冒頭を全角スペースで1字空ける。改行しない。`,
+  ],
+};
+function currentDraft(field){
+  const r = rec();
+  if(field==='sougou') return r.sougou.text||'';
+  if(field==='doutoku') return r.doutoku.text||'';
+  if(field==='gaikoku') return r.gaikoku.text||'';
+  return r.tankyu.text||'';
+}
+function buildPrompt(){
+  const field = $('#aiField').value, purpose = $('#aiPurpose').value, g = S().grade;
+  const memo = $('#aiMemo').value.trim();
+  const draft = $('#aiIncDraft').checked ? currentDraft(field).trim() : '';
+  const limit = FIELDS[field].limit;
+  const unit = field==='tankyu' && rec().tankyu.unit ? `\n単元名（学習活動）：「${rec().tankyu.unit.replace(/^「|」$/g,'')}」` : '';
+  const task = {
+    draft: `次の「児童の様子」をもとに、小学校の通知表（あゆみ）の所見の文案を1つ作ってください。`,
+    refine: `次の「下書き」を、下の決まりに合うように推敲してください。事実は変えず、足りない点があれば補ってください。`,
+    shorten: `次の「下書き」を、意味を変えずに${limit}字以内に縮めてください。`,
+    variants: `次の「下書き」について、下の決まりに合う言い換え案を3つ作ってください。`,
+  }[purpose];
+  const L = [];
+  L.push('あなたは小学校の教員の所見作成を手伝うアシスタントです。');
+  L.push(task, '');
+  L.push('## 条件');
+  L.push(`- 学年：小学校${g}年／時期：${S().term}`);
+  FIELD_SPEC[field](g).forEach(x=>L.push('- '+x));
+  L.push(`- 字数：${limit}字以内（句読点・空白を含む）。改行しない。`);
+  L.push('');
+  L.push('## 書き方の決まり（本校）');
+  L.push('- 所見は「事実＋評価」を簡潔に伝える。資質・能力（知識・技能／思考・判断・表現／主体的に学習に取り組む態度）をもとに書く。');
+  L.push('- 児童名は書かない。メモにない事実を作らない。');
+  L.push('- 使わない表現：「〜が素晴らしかった」「〜に感心した」「〜が立派でした」「〜が光っていた」「〜と思います」「〜するとよいでしょう」などの感想・主観表現。');
+  L.push('- 使う語尾：「〜できました」「〜取り組んでいました」「〜しています」「〜する姿が見られます」「〜する力を伸ばしています」「〜できるようになっています」など。同じ語尾を続けない。');
+  L.push('- 課題のある内容はやわらかく書く：' + R.soft.slice(0,5).map(x=>`「${x.re.source.split('|')[0]}」→「${x.hint}」`).join('、'));
+  L.push('- 文の組み立て：取組・成長 → 具体的な姿 → 今後の期待');
+  L.push('- 学習面は、学習指導要領と、国立教育政策研究所「「指導と評価の一体化」のための学習評価に関する参考資料（小学校）」の評価の観点の趣旨・評価規準（例）に沿った言葉で書く。');
+  if($('#aiIncRules').checked){
+    const items = [...new Set(R.notation.filter(r=>r.src!=='句読点').map(r=>r.note.replace(/^→\s*/,'')))];
+    L.push('- 表記：読点は「、」、句点は「。」。次の表記に統一する：' + items.join('／'));
+    L.push('- 補助動詞はひらがな（〜していく／〜してみる）。');
+  }
+  L.push('');
+  if(memo){ L.push('## 児童の様子（事実のメモ）'); L.push(memo + unit); L.push(''); }
+  else if(unit){ L.push('## 補足' + unit); L.push(''); }
+  if(draft){ L.push('## 下書き'); L.push(draft); L.push(''); }
+  if(purpose==='draft' && !memo) L.push('（※児童の様子のメモが空です。メモを書いてからコピーしてください）', '');
+  L.push('## 出力');
+  L.push(purpose==='variants' ? '案を3つ、番号をつけて出力し、それぞれの字数を（ ）で添えてください。説明は不要です。' : '所見の文だけを出力し、最後に字数を（ ）で添えてください。説明は不要です。');
+  return L.join('\n');
+}
+function aiRefresh(force){
+  if(force || !AI.dirty){ $('#aiPrompt').value = buildPrompt(); AI.dirty = false; }
+  $('#aiPromptCount').textContent = len($('#aiPrompt').value) + '字';
+  // メモの個人情報チェック
+  const memo = $('#aiMemo').value; const warns = [];
+  for(const m of memo.matchAll(/(さん|くん|君|ちゃん)(?=[はがのにをもと、。\s]|$)/g)) warns.push(`<li class="issue warn"><span class="lv">注意</span><div class="body">児童名が入っていませんか？AIには名前を入力しないでください。<div class="sub">${snippet(memo,m.index,m[0].length)}</div></div></li>`);
+  $('#aiMemoIssues').innerHTML = warns.join('');
+  const t = $('#aiAnswer').value.replace(/[（(]\s*\d+\s*字\s*[）)]\s*$/,''), f = $('#aiField').value;
+  meters($('#aiMeters'), t.trim() ? [{label:FIELDS[f].label, n:len(t), limit:FIELDS[f].limit}] : []);
+  const list = renderIssues($('#aiIssues'), t, f, fix=>{ $('#aiAnswer').value = fix($('#aiAnswer').value); aiRefresh(); });
+  $('#aiSheet').style.setProperty('--cols', {sougou:30,doutoku:20,gaikoku:20,tankyu:18}[f]);
+  $('#aiSheet').classList.toggle('hidden', !t.trim());
+  if(t.trim()) renderSheet($('#aiSheet'), t, f, list);
+}
+function aiInit(){
+  ['#aiField','#aiPurpose','#aiIncDraft','#aiIncRules'].forEach(s=>$(s).onchange=()=>aiRefresh(true));
+  $('#aiMemo').oninput = ()=>aiRefresh(true);
+  $('#aiPrompt').oninput = ()=>{ AI.dirty = true; aiRefresh(); };
+  $('#aiReset').onclick = ()=>aiRefresh(true);
+  $('#aiAnswer').oninput = ()=>aiRefresh();
+  $('#aiCopy').onclick = ()=>copyText($('#aiPrompt').value);
+  // リンクはクリックでプロンプトをコピーしてから開く（遷移は既定の動作に任せる）
+  ['#aiCopilot','#aiGemini'].forEach(s=>$(s).addEventListener('click', ()=>copyText($('#aiPrompt').value)));
+  $('#aiFix').onclick = ()=>{ const f=$('#aiField').value; $('#aiAnswer').value = fixAll($('#aiAnswer').value.replace(/[（(]\s*\d+\s*字\s*[）)]\s*$/,'').trim(), f); aiRefresh(); };
+  $('#aiAdopt').onclick = ()=>{
+    const f = $('#aiField').value; let t = $('#aiAnswer').value.replace(/[（(]\s*\d+\s*字\s*[）)]\s*$/,'').trim();
+    if(!t) return toast('AIの回答を貼り付けてください');
+    t = fixAll(t, f);
+    if(f==='sougou'){ sgSetManual(t); switchTab('sougou'); }
+    else if(f==='doutoku'){ rec().doutoku.text=t; mrRefresh(); switchTab('doutoku'); }
+    else if(f==='gaikoku'){ gkSetManual(t); switchTab('gaikoku'); }
+    else { tkSetManual(t); switchTab('tankyu'); }
+    toast('所見の欄に入れました（表記も修正済み）');
+  };
+  document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{ $('#aiField').value=b.dataset.ai; switchTab('ai'); });
+}
+
+/* ================= 表記チェック ================= */
+function ckRefresh(){
+  const t = $('#ckText').value, f = $('#ckField').value;
+  meters($('#ckMeters'), f==='free' ? [] : [{label:FIELDS[f].label, n:len(t), limit:FIELDS[f].limit}]);
+  const list = renderIssues($('#ckIssues'), t, f, fix=>{ $('#ckText').value = fix($('#ckText').value); ckRefresh(); });
+  $('#ckSheet').style.setProperty('--cols', {sougou:30,doutoku:20,gaikoku:20,tankyu:18,free:30}[f]);
+  renderSheet($('#ckSheet'), t, f, list, f==='free' ? 0 : undefined);
+}
+function ckInit(){
+  $('#ckText').oninput = ckRefresh; $('#ckField').onchange = ckRefresh;
+  $('#ckFix').onclick = ()=>{ const f=$('#ckField').value; const b=$('#ckText').value; const a = f==='free' ? autoFix(b).text : fixAll(b,f); $('#ckText').value=a; ckRefresh(); toast(a===b?'修正する表記はありませんでした':'修正しました'); };
+  $('#ckCopy').onclick = ()=>copyText($('#ckText').value);
+  $('#ruleList').innerHTML = '<ul>'+R.notation.map(r=>`<li>${esc(r.note)}（${esc(r.src)}）</li>`).join('')+'</ul><p>要確認（自動修正しない）：</p><ul>'+R.caution.map(r=>`<li>${esc(r.msg)}</li>`).join('')+'</ul>';
+}
+
+/* ================= 状態・設定 ================= */
+function status(text, field){
+  if(!text || !text.trim()) return 'none';
+  const l = checkText(text, field);
+  return l.some(x=>x.lv==='error') ? 'err' : l.some(x=>x.lv==='warn') ? 'warn' : 'ok';
+}
+function settingsInit(){
+  $('#indentSougou').checked = S().indentSougou;
+  $('#indentSougou').onchange = ()=>{ S().indentSougou = $('#indentSougou').checked; saveDB(); sgRefresh(true); };
+  $('#newAll').onclick = ()=>{
+    if(!confirmInline('#newAll')) return;
+    DB.draft = {}; saveDB(); loadStudent(); switchTab('sougou'); toast('文を消しました。次の児童を書けます');
+  };
+}
+
+/* ================= 共通 ================= */
+const PANE = { sg:'build', gk:'build' };
+function setPane(key, pane){
+  document.querySelectorAll(`[data-seg="${key}"] button`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.pane===pane));
+  document.querySelectorAll(`[data-pane-of="${key}"]`).forEach(p=>p.classList.toggle('hidden', p.dataset.pane!==pane));
+}
+function initPanes(){
+  document.querySelectorAll('[data-seg]').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ PANE[seg.dataset.seg]=b.dataset.pane; setPane(seg.dataset.seg, b.dataset.pane); if(b.dataset.pane==='edit'){ const ta=document.querySelector(`[data-pane-of="${seg.dataset.seg}"][data-pane="edit"] textarea`); ta&&ta.focus(); } }));
+}
+function stepMarks(r){
+  const has = t => r.sougou.slots.some(s=>s.type===t);
+  $('#stp1').classList.toggle('done', has('open')); $('#stp2').classList.toggle('done', has('subj'));
+  $('#stp3').classList.toggle('done', has('close'));
+}
+function tabMarks(){
+  const r = rec();
+  const set = (k, text, field) => { const el = document.querySelector(`[data-mk="${k}"]`); if(el) el.className = 'mk ' + status(text, field); };
+  set('sougou', r.sougou.text, 'sougou'); set('doutoku', r.doutoku.text, 'doutoku'); set('gaikoku', r.gaikoku.text, 'gaikoku'); set('tankyu', r.tankyu.text, 'tankyu');
+  const who = `${S().grade}年　${S().term}`;
+  ['#sgWho','#mrWho','#gkWho','#tkWho'].forEach(s=>$(s).textContent = who);
+}
+function afterChange(){ tabMarks(); }
+function switchTab(name){
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name));
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+name));
+  if(name==='ai') aiRefresh(true);
+  window.scrollTo({top:0});
+}
+function loadStudent(){
+  rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
+  PANE.sg = rec().sougou.manual ? 'edit' : 'build'; PANE.gk = rec().gaikoku.manual ? 'edit' : 'build';
+  $('#aiMemo').value=''; $('#aiAnswer').value=''; AI.dirty=false;
+  sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false);
+  $('#saveState').textContent = '';
+}
+function boot(){
+  fillSelect($('#grade'), [1,2,3,4,5,6].map(g=>({v:g,t:g+'年'})));
+  $('#grade').value = S().grade; $('#term').value = S().term;
+  $('#indentSougou').checked = S().indentSougou;
+  sgOnGrade(); loadStudent();
+}
+function init(){
+  loadDB();
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  $('#grade').onchange = ()=>{ S().grade = +$('#grade').value; saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); };
+  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); };
+  initPanes();
+  sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit();
+  boot();
+  const h = location.hash.slice(1);
+  if(['sougou','doutoku','gaikoku','tankyu','ai','check','list'].includes(h)) switchTab(h);
+}
+init();
+</script>
+</body>
+</html>
