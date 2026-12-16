@@ -81,7 +81,7 @@ main{max-width:1360px;margin:0 auto;padding:20px}
 
 /* ── 2列：組み立て｜あゆみの欄 ── */
 .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:24px;align-items:start}
-@media (max-width:1020px){.work{grid-template-columns:1fr}}
+@media (max-width:1020px){.work{grid-template-columns:minmax(0,1fr)}}
 .sheet-col{position:sticky;top:112px;max-height:calc(100vh - 128px);overflow:auto;padding-bottom:4px;scrollbar-width:thin}
 @media (max-width:1020px){.sheet-col{position:static;max-height:none}}
 
@@ -282,6 +282,58 @@ nav.tabs button[aria-selected=true]::after{display:none}
 .rulebox{border-top:2px dashed var(--line)}
 footer.refs{border-top:2px dashed var(--line)}
 .toast{background:var(--ai);color:var(--ai-ink)}
+
+/* ── Excel に貼る ── */
+.xl-box{border:2px solid var(--line);border-radius:var(--r-s);padding:10px 14px;margin-top:14px}
+.xl-h{margin:0;font-weight:700;font-size:14px}
+.xl-note{margin:4px 0 0;font-size:12.5px;color:var(--ink-2)}
+.xl{list-style:none;margin:6px 0 0;padding:0}
+.xl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.xl li:first-child{border-top:0}
+.xl-to{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px}
+.xl-to>b{min-width:5.5em}
+.xl .btn{min-height:34px;padding:4px 14px}
+.xl li.now .btn{border-color:var(--ai);color:var(--ai)}
+
+/* ── 教科担任 ── */
+.k-jump{display:none}
+@media (max-width:1020px){.k-jump{display:inline-flex}}
+#kList{scroll-margin-top:150px}
+.k-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.k-bar .sp,.pat .sp{flex:1}
+.k-bar .pick{gap:6px}
+#kFilter button{min-height:36px;padding:4px 12px;font-size:13px}
+#kPats{margin-top:10px}
+.pat{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-bottom:8px;background:var(--panel)}
+.pat.on{display:block;border-color:var(--ai);background:var(--panel-2);padding:12px}
+.pat.copied{border-color:var(--ai)}
+.pat>.btn{flex:none;min-height:44px}
+.mark{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;font-weight:700;font-size:13px;background:var(--ai-soft);color:var(--ai);flex:none}
+.pat.on .mark{background:var(--ai);color:var(--ai-ink)}
+.pat-t{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;padding:2px 0;cursor:pointer;font:inherit}
+.pat-t:hover .pat-x{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.pat-c{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.pat-x{display:block;font-family:var(--mincho);font-size:15px;line-height:1.7}
+.pat-w{color:var(--shu);font-weight:700}
+.pat-h,.pat-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.pat-g{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.pat-g>div{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13.5px}
+.pat-g span{margin-right:4px}
+.pat-g button{min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:var(--r-s);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+.pat-g button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.pat textarea{width:100%;margin:10px 0 6px;min-height:64px;resize:vertical;font-family:var(--mincho);font-size:16px;line-height:1.8}
+.cnt.long{color:var(--kin);font-weight:700}
+.pat .issues{margin-top:8px}
+.pick-h{margin:12px 0 6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:2px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.pick button:hover:not(:disabled){border-color:var(--ai)}
+.pick button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.pick button:disabled{opacity:.4;cursor:default}
+#kItems .item{border-width:0 0 1px;background:none;grid-template-columns:auto 1fr;align-items:start;cursor:default}
+#kItems .item-b{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+#kItems .item-b .btn{min-height:36px;padding:4px 14px}
+@media (max-width:640px){.pat:not(.on){flex-wrap:wrap}.pat-t{flex-basis:calc(100% - 40px)}.pat>.btn{margin-left:36px}}
 </style>
 </head>
 <body>
@@ -300,6 +352,7 @@ footer.refs{border-top:2px dashed var(--line)}
     <button role="tab" data-tab="doutoku" aria-selected="false"><span class="mk none" data-mk="doutoku"></span>道徳</button>
     <button role="tab" data-tab="gaikoku" aria-selected="false"><span class="mk none" data-mk="gaikoku"></span>外国語活動</button>
     <button role="tab" data-tab="tankyu" aria-selected="false"><span class="mk none" data-mk="tankyu"></span>総合的な学習の時間</button>
+    <button role="tab" data-tab="kyouka" aria-selected="false">教科担任</button>
     <button role="tab" data-tab="ai" aria-selected="false">AIに相談</button>
     <button role="tab" data-tab="check" aria-selected="false">表記チェック</button>
     <button role="tab" data-tab="list" aria-selected="false">設定</button>
@@ -373,6 +426,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet" id="sgRebuild" title="直接編集をやめて、組み立ての文から作り直します">組み立てから作り直す</button>
           <button class="btn quiet danger" id="sgClear">消去</button>
         </div>
+        <div class="xl-box" id="sgExcel"></div>
         <div class="rulebox"><b>本校のきまり</b>　総合所見は210字以内（道徳60字と同じ欄に入れ、合計270字以内）。道徳は「道徳」のページで書きます。学習全体の様子 → 学習面の順に。2〜3教科をあゆみの教科順に。資質・能力ベースで。児童名は入れない。主観的な語尾（素晴らしかった、感心した など）は使わない。</div>
       </div>
     </aside>
@@ -419,6 +473,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <span class="sp"></span>
           <button class="btn quiet danger" id="mrClear">消去</button>
         </div>
+        <div class="xl-box" id="mrExcel"></div>
         <div class="rulebox"><b>きまり</b>　道徳は60字以内。総合所見（210字）と同じ欄に、総合所見のあとに続けて入れます（合計270字以内）。人格そのものを評価する書き方はしない。</div>
       </div>
     </aside>
@@ -474,6 +529,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet" id="gkRebuild">組み立てから作り直す</button>
           <button class="btn quiet danger" id="gkClear">消去</button>
         </div>
+        <div class="xl-box" id="gkExcel"></div>
         <div class="rulebox"><b>きまり</b>　1字空ける。改行しない。80字以内。</div>
       </div>
     </aside>
@@ -522,7 +578,56 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet" id="tkRebuild">組み立てから作り直す</button>
           <button class="btn quiet danger" id="tkClear">消去</button>
         </div>
+        <div class="xl-box" id="tkExcel"></div>
         <div class="rulebox"><b>きまり</b>　1字空ける。課題・取り組み・活動の様子・成長の様子を具体的に。改行しない。108字以内。</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 教科担任 ============ -->
+<section id="tab-kyouka" class="tab hidden">
+  <div class="work">
+    <div class="build">
+      <section class="stp">
+        <span class="num">1</span>
+        <h2>担当教科を選ぶ</h2>
+        <p class="lead">学年と時期は、画面の上で選びます。パターンは学年・時期・教科ごとに残ります。</p>
+        <div class="pick" id="kSubj" role="group" aria-label="担当教科"></div>
+        <div class="row" style="margin-top:12px"><input type="text" id="kUnit" placeholder="単元名（省略可）。文の書き出しに入ります" aria-label="単元名"></div>
+        <button class="btn sm hidden" id="kUnitAll" type="button"></button>
+        <button class="btn sm k-jump" id="kJump" type="button">つくったパターンを見る ↓</button>
+      </section>
+      <section class="stp">
+        <span class="num">2</span>
+        <h2>基本のパターンをつくる</h2>
+        <p class="lead">観点ごとに、A・B・Cに合わせた文例をまとめてつくります。</p>
+        <div class="row"><button class="btn primary" id="kStart" type="button">基本のパターンをつくる</button><button class="btn" id="kAdd" type="button">空のパターンを追加</button></div>
+      </section>
+      <section class="stp">
+        <span class="num">3</span>
+        <h2>単元に合わせた文を加える</h2>
+        <p class="lead">パターンを開いているときは、そのパターンに文を足すこともできます。</p>
+        <p class="pick-h">文のもと</p>
+        <div class="pick" id="kSrc" role="group" aria-label="文のもと"><button type="button" data-s="cs" aria-pressed="true">学習指導要領の指導事項</button><button type="button" data-s="nier" aria-pressed="false">評価規準の例（国研）</button><button type="button" data-s="ex" aria-pressed="false">基本の文例</button></div>
+        <p class="pick-h" id="kUnitsH">単元・領域</p>
+        <div class="pick" id="kUnits" role="group" aria-label="単元・領域"></div>
+        <div id="kAfter" class="hidden">
+          <p class="pick-h" id="kViewsH">観点</p>
+          <div class="pick" id="kViews" role="group" aria-label="観点"></div>
+          <p class="pick-h">評価（文の終わり方が変わります）</p>
+          <div class="pick" id="kGrade" role="group" aria-label="評価"></div>
+          <div class="items" id="kItems" style="max-height:460px;margin-top:14px"></div>
+        </div>
+      </section>
+    </div>
+    <aside class="sheet-col">
+      <div class="sheet">
+        <div class="sheet-head" id="kList"><h2>所見パターン</h2><span class="who" id="kWho"></span><span class="rt">1教科40〜60字が目安</span></div>
+        <div class="k-bar"><div class="pick" id="kFilter" role="group" aria-label="評価でしぼる"></div><span class="sp"></span><button class="btn sm" id="kUndo" type="button" disabled>元に戻す</button></div>
+        <p class="xl-note" id="kExcel"></p>
+        <div id="kPats"></div>
+        <div class="actions"><button class="btn" id="kCopyAll" type="button" title="評価と文を2列でコピーします。Excel や Word に控えを残すときに使います">すべてコピー（控え用）</button></div>
       </div>
     </aside>
   </div>
@@ -629,8 +734,9 @@ footer.refs{border-top:2px dashed var(--line)}
 <section id="tab-list" class="tab hidden">
   <div class="panel">
     <h2>設定</h2>
-    <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「コピー」で校務システムに貼り付け、「次の児童を書く」で消してください。</p>
+    <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「Excel に貼る」のボタンか「コピー」で貼り付け、「次の児童を書く」で消してください。「教科担任」の所見パターンは、削除するまでこのブラウザに残ります。</p>
     <label class="inline-check"><input type="checkbox" id="indentSougou"> 総合所見の冒頭を1字空ける</label>
+    <label class="inline-check"><input type="checkbox" id="excelCheck"> 成績所見入力の Excel のチェッカーで赤くなる語も、赤ペンで知らせる</label>
   </div>
   <div class="panel">
     <h2>パスワード</h2>
@@ -654,6 +760,8 @@ footer.refs{border-top:2px dashed var(--line)}
 <script src="curriculum.js"></script>
 <script src="rules.js"></script>
 <script src="phrases.js"></script>
+<script src="excel-words.js"></script>
+<script src="excel.js"></script>
 <script src="nier.js"></script>
 <script>
 
@@ -750,11 +858,24 @@ function checkText(text, field){
     const ms = [...text.matchAll(r.re)];
     if(ms.length) add('warn', `表記：${esc(r.note)}（${esc(r.src)}）`, ms.slice(0,3).map(m=>snippet(text,m.index,m[0].length)).join('　'), t=>t.replace(r.re, r.to), ms.map(m=>[m.index,m[0].length]));
   }
+  if(S().excelCheck!==false) excelIssues(text, field, out, add);
   const tail = text.trim().slice(-1);
   if(tail && tail!=='。') add('warn', '文末が「。」で終わっていません。');
   const ends = text.split('。').filter(s=>s.trim()).map(s=>s.slice(-4));
   for(let i=2;i<ends.length;i++) if(ends[i]===ends[i-1] && ends[i]===ends[i-2]){ add('info', `同じ語尾（〜${esc(ends[i])}。）が3回続いています。語尾に変化をつけると読みやすくなります。`); break; }
   return out;
+}
+// 成績所見入力の Excel のチェッカーで赤くなる語（ほかの赤ペンと重なる所は除く）
+function excelIssues(text, field, out, add){
+  const h = EXCEL.hits(text, out.flatMap(x=>x.rg||[]));
+  for(const x of h.fix){
+    const to = x.subj || x.pref;
+    add(/誤字|人権|配慮|商標/.test(x.cat) ? 'warn' : 'info', `Excel のチェッカー（${esc(x.cat||'確認')}）：「${esc(x.word)}」${to ? ` → ${esc(to)}` : ' を別の言い方に'}`,
+      snippet(text, x.at[0][0], x.word.length) + (x.subj ? '' : '　'+esc(x.advice)), x.subj ? t=>EXCEL.replaceAt(t, x.word, x.subj) : null, x.at);
+  }
+  if(h.ok.length) add('info', `Excel のチェッカーでは${h.ok.map(x=>`「${esc(x.word)}」`).join('')}も赤くなりますが、直さなくて大丈夫です。`, '本校のきまりに合った書き方か、たまたま同じ文字の並びです。');
+  const n = len(text);
+  if(field==='tankyu' && n>100 && n<=FIELDS.tankyu.limit) add('info', 'Excel では100字を超えると字数の色が変わります。', '本校のきまりの108字以内なので、このままで大丈夫です。');
 }
 function fixAll(text, field){
   let t = autoFix(text).text;
@@ -861,9 +982,11 @@ function applyEnding(stem, id){
           .replace(/わかることができました/,'わかるようになりました')
           .replace(/わかることが、少しずつできるようになってきています/,'わかるようになってきています');
 }
+// 文の中の教科名は「〜科」にそろえる（理科はそのまま）
+const subjKa = s => s.endsWith('科') ? s : s+'科';
 const PREFIXES = [
-  {id:'subj', label:'〇〇（教科）では、', f:(s,u)=>`${s}では、`},
-  {id:'subjUnit', label:'〇〇（教科）の「単元」の学習では、', f:(s,u)=>u?`${s}の「${u}」の学習では、`:`${s}では、`},
+  {id:'subj', label:'〇〇（教科）では、', f:(s,u)=>`${subjKa(s)}では、`},
+  {id:'subjUnit', label:'〇〇（教科）の「単元」の学習では、', f:(s,u)=>u?`${subjKa(s)}の「${u}」の学習では、`:`${subjKa(s)}では、`},
   {id:'unit', label:'「単元」の学習では、', f:(s,u)=>u?`「${u}」の学習では、`:''},
   {id:'none', label:'書き出しなし', f:()=>''},
 ];
@@ -953,11 +1076,29 @@ function sgRefresh(rebuild){
   $('#sgManual').classList.toggle('hidden', !r.sougou.manual);
   const t = $('#sgFinal').value;
   meters($('#sgMeters'), [{label:'総合所見', n:len(t), limit:210}]);
-  const list = renderIssues($('#sgIssues'), t, 'sougou', fix=>{ sgSetManual(fix($('#sgFinal').value)); });
+  const list = renderIssues($('#sgIssues'), t, 'sougou', sgApply);
   renderSheet($('#sgSheet'), t, 'sougou', list);
   setPane('sg', r.sougou.manual ? 'edit' : PANE.sg);
-  stepMarks(r);
+  stepMarks(r); sgExcel(r, t);
   saveDB(); afterChange(rebuild);
+}
+function sgExcel(r, t){
+  const all = {name:'総合所見（全文）', sheet:'後期総合所見出力', col:'H', text:EXCEL.clean(t)};
+  if(r.sougou.manual) return EXCEL.render($('#sgExcel'), [all], {term:S().term, lead:'直接編集した文は列に分けられないため、全文を「編集シート」の側に貼ります。', note:'貼ったあとに Excel の「値のみ貼り付け」を押すと、H列は上書きされます。'});
+  const rows = EXCEL.columns(r.sougou.slots, S().indentSougou).map(x=>({...x, sheet:EXCEL.SHEET}));
+  EXCEL.render($('#sgExcel'), rows, {term:S().term, lead:'教科ごとにコピーして、その児童の行のセルに貼り付けます。',
+    note:r.sougou.slots.some(s=>s.type==='close') ? '「今後の期待」は Excel に列がないので、最後の列の文に続けています。' : ''});
+}
+// 組み立て中なら、1文ずつ直して組み立てを保つ（Excel の列ごとのコピーを使えるように）。できないときだけ直接編集にする
+function sgApply(fix){
+  const r = rec(), want = fix($('#sgFinal').value);
+  if(!r.sougou.manual){
+    const old = r.sougou.slots;
+    r.sougou.slots = old.map(s=>({...s, text:fix(s.text)}));
+    if(sgCompose(r)===want) return sgRefresh(true);
+    r.sougou.slots = old;
+  }
+  sgSetManual(want);
 }
 function sgSetManual(text){ const r=rec(); r.sougou.text=text; r.sougou.manual=true; $('#sgFinal').value=text; sgRefresh(false); }
 
@@ -965,7 +1106,7 @@ function sgInitControls(){
   fillSelect($('#openSel'), P.openings.map(g=>({group:g.group, items:g.items.map(t=>({v:t,t}))})));
   fillSelect($('#closeSel'), P.closings.map(t=>({v:t,t})));
   fillSelect($('#prefixSel'), PREFIXES.map(p=>({v:p.id,t:'書き出し：'+p.label})));
-  $('#openAdd').onclick = ()=>sgAddSlot({type:'open', text:$('#openSel').value});
+  $('#openAdd').onclick = ()=>{ const o = $('#openSel').selectedOptions[0]; sgAddSlot({type:'open', text:$('#openSel').value, area:/^行動面/.test(o?.parentElement.label||'') ? 'koudou' : 'gakushu'}); };
   $('#openFreeAdd').onclick = ()=>{ const v=$('#openFree').value.trim(); if(v){ sgAddSlot({type:'open', text:v.endsWith('。')?v:v+'。'}); $('#openFree').value=''; } };
   $('#closeAdd').onclick = ()=>sgAddSlot({type:'close', text:$('#closeSel').value});
   $('#subjSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; $('#unitIn').value=''; delete $('#prefixSel').dataset.touched; sgAreas(); sgPreview(); };
@@ -978,7 +1119,7 @@ function sgInitControls(){
   $('#subjPreview').oninput = ()=>{ $('#subjPrevCount').textContent = len($('#subjPreview').value)+'字'; };
   $('#subjAdd').onclick = ()=>{ const v=$('#subjPreview').value.trim(); if(!v) return toast('指導事項を選んでください'); sgAddSlot({type:'subj', subj:$('#subjSel').value, text:v}); };
   $('#sgFinal').oninput = ()=>{ const r=rec(); r.sougou.text=$('#sgFinal').value; r.sougou.manual=true; sgRefresh(false); };
-  $('#sgFix').onclick = ()=>{ const before=$('#sgFinal').value; const after=fixAll(before,'sougou'); if(after===before) return toast('修正する表記はありませんでした'); sgSetManual(after); toast('表記を修正しました'); };
+  $('#sgFix').onclick = ()=>{ const before=$('#sgFinal').value; const after=fixAll(before,'sougou'); if(after===before) return toast('修正する表記はありませんでした'); sgApply(t=>autoFix(t).text); if($('#sgFinal').value!==after) sgSetManual(after); toast('表記を修正しました'); };
   $('#sgCopy').onclick = ()=>copyText($('#sgFinal').value);
   $('#sgRebuild').onclick = ()=>{ const r=rec(); r.sougou.manual=false; sgRefresh(false); toast('組み立て欄から作り直しました'); };
   $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; sgRefresh(true); };
@@ -1100,6 +1241,7 @@ function mrRefresh(){
   renderSheet($('#mrSheet'), t, 'doutoku', list);
   const a = len(r.sougou.text||''), b = len(t), all = a+b;
   $('#mrAll').innerHTML = `あゆみの欄では <b>総合所見 ${a}字</b> ＋ <b>道徳 ${b}字</b> ＝ <b style="color:${all>270?'var(--shu)':'inherit'}">合計 ${all}／270字</b>${all>270?'（超えています）':''}`;
+  EXCEL.render($('#mrExcel'), [{name:'道徳', sheet:'後期道徳入力', col:'C', text:EXCEL.clean(t)}], {term:S().term});
   saveDB(); afterChange();
 }
 function moralPreview(){
@@ -1129,6 +1271,7 @@ function gkRefresh(rebuild){
   const list = renderIssues($('#gkIssues'), t, 'gaikoku', fix=>gkSetManual(fix($('#gkFinal').value)));
   renderSheet($('#gkSheet'), t, 'gaikoku', list);
   setPane('gk', r.gaikoku.manual ? 'edit' : PANE.gk);
+  EXCEL.render($('#gkExcel'), [{name:'外国語活動', sheet:'後期外国語活動入力', col:'C', text:EXCEL.clean(t)}], {term:S().term});
   saveDB(); afterChange(rebuild);
 }
 function gkSetManual(text){ const r=rec(); r.gaikoku.text=text; r.gaikoku.manual=true; $('#gkFinal').value=text; gkRefresh(false); }
@@ -1187,6 +1330,10 @@ function tkRefresh(rebuild){
   meters($('#tkMeters'), [{label:'総合的な学習の時間', n:len(t), limit:108}]);
   const list = renderIssues($('#tkIssues'), t, 'tankyu', fix=>tkSetManual(fix($('#tkFinal').value)));
   renderSheet($('#tkSheet'), t, 'tankyu', list);
+  // C列=単元名、D列=非表示の列、E列=所見。まとめて貼れるようにタブで区切る
+  const unit = EXCEL.clean(r.tankyu.unit).trim(), body = EXCEL.clean(t);
+  EXCEL.render($('#tkExcel'), [unit && body.trim() ? {name:'単元名と所見', sheet:'後期総合的な学習の時間入力', col:'C', text:`${unit}\t\t${body}`, n:len(body)} : {name:'所見', sheet:'後期総合的な学習の時間入力', col:'E', text:body}],
+    {term:S().term, lead:unit ? 'C列のセルに貼ると、単元名と所見がそれぞれの列に入ります。' : '単元名を書くと、単元名と所見をまとめてコピーできます。'});
   saveDB(); afterChange(rebuild);
 }
 function tkSetManual(text){ const r=rec(); r.tankyu.text=text; r.tankyu.manual=true; $('#tkFinal').value=text; tkRefresh(false); }
@@ -1214,6 +1361,7 @@ const FIELD_SPEC = {
   sougou: g => [
     `欄：総合所見（210字以内。あゆみでは道徳60字と同じ欄に入れる。道徳の文はここでは書かない）`,
     `構成：①学習全体の様子 → ②学習面（2〜3教科を目安に、次の教科順で具体的に：${subjectsFor(g).join('、')}）→ ③今後の期待。`,
+    `文の中の教科名は「国語科では、」のように「〜科」をつけて書く（理科はそのまま）。`,
     `行動面を入れるかどうかは任意。学習状況にAやCがある教科・観点は、なるべくその内容に触れる。`,
     S().indentSougou ? `冒頭を全角スペースで1字空ける。` : `冒頭は空けない。`,
   ],
@@ -1343,6 +1491,7 @@ function status(text, field){
 function settingsInit(){
   $('#indentSougou').checked = S().indentSougou;
   $('#indentSougou').onchange = ()=>{ S().indentSougou = $('#indentSougou').checked; saveDB(); sgRefresh(true); };
+  $('#excelCheck').onchange = ()=>{ S().excelCheck = $('#excelCheck').checked; saveDB(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); ckRefresh(); $('#kSubj').dispatchEvent(new Event('recheck')); };
   $('#newAll').onclick = ()=>{
     if(!confirmInline('#newAll')) return;
     DB.draft = {}; saveDB(); loadStudent(); switchTab('sougou'); toast('文を消しました。次の児童を書けます');
@@ -1354,6 +1503,7 @@ const PANE = { sg:'build', gk:'build' };
 function setPane(key, pane){
   document.querySelectorAll(`[data-seg="${key}"] button`).forEach(b=>b.setAttribute('aria-pressed', b.dataset.pane===pane));
   document.querySelectorAll(`[data-pane-of="${key}"]`).forEach(p=>p.classList.toggle('hidden', p.dataset.pane!==pane));
+  document.querySelectorAll(`[data-pane-of="${key}"][data-pane="${pane}"] .slot textarea`).forEach(autosize);   // 隠れている間は高さを測れないので、出したときに測り直す
 }
 function initPanes(){
   document.querySelectorAll('[data-seg]').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ PANE[seg.dataset.seg]=b.dataset.pane; setPane(seg.dataset.seg, b.dataset.pane); if(b.dataset.pane==='edit'){ const ta=document.querySelector(`[data-pane-of="${seg.dataset.seg}"][data-pane="edit"] textarea`); ta&&ta.focus(); } }));
@@ -1387,21 +1537,22 @@ function loadStudent(){
 function boot(){
   fillSelect($('#grade'), [1,2,3,4,5,6].map(g=>({v:g,t:g+'年'})));
   $('#grade').value = S().grade; $('#term').value = S().term;
-  $('#indentSougou').checked = S().indentSougou;
+  $('#indentSougou').checked = S().indentSougou; $('#excelCheck').checked = S().excelCheck!==false;
   sgOnGrade(); loadStudent();
 }
 function init(){
   loadDB();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
   $('#grade').onchange = ()=>{ S().grade = +$('#grade').value; saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); };
-  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); };
+  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); };
   initPanes();
   sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit();
   boot();
   const h = location.hash.slice(1);
-  if(['sougou','doutoku','gaikoku','tankyu','ai','check','list'].includes(h)) switchTab(h);
+  if(['sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'].includes(h)) switchTab(h);
 }
 init();
 </script>
+<script src="kyouka.js"></script>
 </body>
 </html>

@@ -135,8 +135,10 @@ section.alt .steps li{background:var(--panel-2)}
 .tool{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--panel);border-radius:var(--r-m);padding:20px 22px;box-shadow:0 2px 0 var(--line);text-decoration:none;color:var(--ink);border:2px solid transparent}
 .tool:hover{border-color:var(--sky)}
 .tool .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--maru);font-weight:700;font-size:18px}
-.tool:nth-child(1) .ic{background:var(--momo-soft);color:var(--momo)}
-.tool:nth-child(2) .ic{background:var(--shu-soft);color:var(--shu)}
+.tool:nth-child(1) .ic{background:var(--ai-soft);color:var(--ai)}
+.tool:nth-child(2) .ic{background:var(--momo-soft);color:var(--momo)}
+.tool:nth-child(3) .ic{background:var(--shu-soft);color:var(--shu)}
+.tool:nth-child(4) .ic{background:var(--kin-soft);color:var(--kin)}
 .tool h3{font-family:var(--maru);font-size:17px;margin:0 0 2px}
 .tool p{margin:0;font-size:14px;color:var(--ink-2)}
 
@@ -238,8 +240,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <a class="field" href="shoken.html#tankyu"><div class="cap"><h3>総合的な学習の時間</h3><span class="lim">108字</span></div><p>課題の設定から、まとめ・表現、成長の様子まで、探究の過程に沿って文例を選んで組み立てます。</p><span class="go">この欄を書く</span></a>
       </div>
       <div class="tools">
+        <a class="tool" href="shoken.html#kyouka"><span class="ic" aria-hidden="true">教</span><div><h3>教科担任</h3><p>担当する教科を選んで、評価に合わせた所見パターンをつくります。パターンは残るので、どの組の所見にもコピーして使えます。</p></div></a>
         <a class="tool" href="shoken.html#ai"><span class="ic" aria-hidden="true">AI</span><div><h3>AIに相談</h3><p>児童の様子のメモから、本校のきまりを入れたプロンプトを作ります。Copilot や Gemini に貼り付けて使い、回答も赤ペンで確かめられます。</p></div></a>
         <a class="tool" href="shoken.html#check"><span class="ic" aria-hidden="true">赤</span><div><h3>表記チェック</h3><p>ほかで書いた所見を貼り付けるだけで、字数・語尾・表記をまとめて確かめ、表記は自動で直せます。</p></div></a>
+        <a class="tool" href="shoken.html#sougou"><span class="ic" aria-hidden="true">表</span><div><h3>Excelに貼る</h3><p>成績所見入力の Excel の列に合わせて、教科ごとにコピーできます。Excel のチェッカーで赤くなる語も、書いているうちに知らせます。</p></div></a>
       </div>
     </div>
   </section>
@@ -284,7 +288,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <div class="wrap">
       <div class="sec-head"><h2>安心して使うために</h2></div>
       <div class="safe">
-        <div><h3><i aria-hidden="true">✓</i>外部に送信しません</h3><p>文はこのブラウザの中だけで扱います。書いている途中の1人分だけを一時保存し、「次の児童を書く」で消せます。</p></div>
+        <div><h3><i aria-hidden="true">✓</i>外部に送信しません</h3><p>文はこのブラウザの中だけで扱います。書いている途中の1人分だけを一時保存し、「次の児童を書く」で消せます。教科担任の所見パターンは、削除するまで残ります。</p></div>
         <div><h3><i aria-hidden="true">✓</i>児童名を入れません</h3><p>誤記載防止のため、名前は入力しない作りです。文に「〇〇さん」などがあると知らせます。</p></div>
         <div><h3><i aria-hidden="true">✓</i>AIには個人情報を渡さない</h3><p>AIに相談するときは、事実のメモだけを使います。学校・自治体の生成AI利用のルールに従ってください。</p></div>
       </div>
@@ -319,8 +323,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <script>
 (() => {
   // デモ：赤ペンが入った文 → 本校のきまりで直った文
-  const BAD  = { text:'どの学習にも意欲的に取り組んでいます。国語では、発表が素晴らしかったです。算数では、計算を正しく出来るようになりました。今後のさらなる成長を期待しています。', pens:['素晴らしかった','出来る'] };
-  const GOOD = { text:'どの学習にも意欲的に取り組んでいます。国語では、進んで発表に取り組んでいました。算数では、計算を正しくできるようになりました。今後のさらなる成長を期待しています。' };
+  const BAD  = { text:'どの学習にも意欲的に取り組んでいます。国語科では、発表が素晴らしかったです。算数科では、計算を正しく出来るようになりました。今後のさらなる成長を期待しています。', pens:['素晴らしかった','出来る'] };
+  const GOOD = { text:'どの学習にも意欲的に取り組んでいます。国語科では、進んで発表に取り組んでいました。算数科では、計算を正しくできるようになりました。今後のさらなる成長を期待しています。' };
   const cols = 20;
   const el = document.getElementById('dSheet'), st = document.getElementById('dSt'), note = document.getElementById('dNote');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
