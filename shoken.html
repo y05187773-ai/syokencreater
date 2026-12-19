@@ -330,6 +330,8 @@ nav.tabs .tab-home{color:var(--ink-2)}
 #kLookPick{margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .k-look-m{margin:8px 0 0;font-size:16px;line-height:1.7;color:var(--ink-2)}.k-look-m .btn{margin-left:6px}
 .k-none{color:var(--muted);font-size:14px}
+.k-head-now{margin:10px 0 0;font-size:16px}.k-head-now b{font-family:var(--mincho);font-weight:400;background:var(--ai-soft);padding:2px 8px;border-radius:4px}
+#kArea button{min-height:40px;padding:4px 12px}
 #kPats{margin-top:10px}
 .pat{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-bottom:8px;background:var(--panel)}
 .pat.on{display:block;border-color:var(--ai);background:var(--panel-2);padding:12px}
@@ -759,7 +761,11 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
         <h2>担当教科を選ぶ</h2>
         <p class="lead">学年と時期は、画面の上で選びます。パターンは学年・時期・教科ごとに残ります。</p>
         <div class="pick" id="kSubj" role="group" aria-label="担当教科"></div>
-        <div class="row" style="margin-top:12px"><input type="text" id="kUnit" placeholder="単元名（省略可）。文の書き出しに入ります" aria-label="単元名"></div>
+        <p class="pick-h">文の書き出し</p>
+        <div class="pick" id="kHead" role="group" aria-label="文の書き出し"></div>
+        <div class="pick hidden" id="kArea" role="group" aria-label="領域" style="margin-top:10px"></div>
+        <div class="row hidden" id="kUnitRow" style="margin-top:10px"><input type="text" id="kUnit" placeholder="単元名（例：ごんぎつね）" aria-label="単元名"></div>
+        <p class="k-head-now" id="kHeadNow"></p>
         <button class="btn sm hidden" id="kUnitAll" type="button"></button>
         <button class="btn sm k-jump" id="kJump" type="button">つくったパターンを見る ↓</button>
       </section>
@@ -1162,12 +1168,17 @@ function applyEnding(stem, id){
 const subjKa = s => s.endsWith('科') ? s : s+'科';
 const PREFIXES = [
   {id:'subj', label:'〇〇（教科）では、', f:(s,u)=>`${subjKa(s)}では、`},
+  {id:'subjArea', label:'〇〇（教科）の〈領域〉の学習では、', f:(s,u,a)=>a?`${subjKa(s)}の${a}の学習では、`:`${subjKa(s)}では、`},
   {id:'subjUnit', label:'〇〇（教科）の「単元」の学習では、', f:(s,u)=>u?`${subjKa(s)}の「${u}」の学習では、`:`${subjKa(s)}では、`},
   {id:'unit', label:'「単元」の学習では、', f:(s,u)=>u?`「${u}」の学習では、`:''},
   {id:'none', label:'書き出しなし', f:()=>''},
 ];
 
 /* 国研「評価規準（例）」（〜している。）から所見の文へ */
+// 領域の名前を書き出し用に短くする（「思考力、判断力、表現力等：Ｃ 読むこと」→「読むこと」）
+function areaLabel(t){
+  return String(t||'').replace(/^[^：]+：/,'').replace(/^[ＡＢＣＤ]\s*/,'').replace(/^[ＡＢＣＤ]?\s*[（(]\d+[)）]\s*/,'').replace(/[「」]/g,'').replace(/，/g,'、').trim();
+}
 const NIER_ENDINGS = [
   {id:'teimashita', label:'〜していました'},
   {id:'teimasu',    label:'〜しています'},
@@ -1408,7 +1419,8 @@ function sgPreview(){
   if(!it){ $('#subjPreview').value=''; $('#subjPrevCount').textContent=''; return; }
   const subj = $('#subjSel').value, unit = $('#unitIn').value.trim();
   if(!$('#prefixSel').dataset.touched){ $('#prefixSel').value = unit ? 'unit' : 'subj'; }
-  const pre = PREFIXES.find(p=>p.id===$('#prefixSel').value).f(subj, unit);
+  const ao = $('#areaSel').selectedOptions[0], area = ao && !['all','tai'].includes(ao.value) ? areaLabel(ao.textContent) : '';
+  const pre = PREFIXES.find(p=>p.id===$('#prefixSel').value).f(subj, unit, area);
   const body = it.nier ? nierSentence(it.raw, $('#endSel').value) : applyEnding(it.stem, $('#endSel').value);
   const text = autoFix(pre + body).text;
   $('#subjPreview').value = text; $('#subjPrevCount').textContent = len(text)+'字';

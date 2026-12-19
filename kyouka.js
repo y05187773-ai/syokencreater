@@ -22,7 +22,29 @@
   // 一覧が横に並ぶ広い画面だけ、加えたパターンまで動かす（狭い画面では、選んでいる場所から離れないように）
   const reveal = sel => { if(matchMedia('(min-width:1021px)').matches) $(sel)?.scrollIntoView({block:'nearest'}); };
   const noA = () => S().grade===1 && S().term==='前期';   // 1年前期はAをつけない
-  function prefix(){ const u = $('#kUnit').value.trim().replace(/^「|」$/g,''); return autoFix(PREFIXES.find(p=>p.id==='subjUnit').f(subj(), u)).text; }
+  // 書き出し：教科名だけ／教科の領域（「国語科の読むことの学習では、」）／単元名。学年・時期・教科ごとに覚える
+  const head = () => { const h = (store().heads ??= {})[keyOf()] ??= {}; if(!h.mode) h.mode = (store().units[keyOf()]||'').trim() ? 'unit' : 'subj'; return h; };
+  function areas(){
+    const list = (C.subjects[subj()]||{})[currKey(subj(), S().grade)] || [];
+    return [...new Set(list.map(a=>areaLabel(shortName(a.name))))].filter(Boolean);
+  }
+  function prefix(){
+    const h = head(), u = $('#kUnit').value.trim().replace(/^「|」$/g,'');
+    const id = h.mode==='area' ? 'subjArea' : h.mode==='unit' ? 'subjUnit' : 'subj';
+    return autoFix(PREFIXES.find(p=>p.id===id).f(subj(), u, h.area||'')).text;
+  }
+  function renderHead(){
+    const h = head(), ks = subjKa(subj()), as = areas();
+    if(h.mode==='area' && !as.includes(h.area)) h.area = as[0] || '';
+    $('#kHead').innerHTML = [['subj',`${ks}では、`],['area',`${ks}の〈領域〉の学習では、`],['unit',`${ks}の「単元名」の学習では、`]]
+      .map(([m,t])=>`<button type="button" data-m="${m}" aria-pressed="${h.mode===m}" ${m==='area' && !as.length ? 'disabled' : ''}>${esc(t)}</button>`).join('');
+    $('#kHead').querySelectorAll('button').forEach(b=>b.onclick=()=>{ h.mode = b.dataset.m; saveDB(); renderHead(); showUnit(); renderItems(); $(`#kHead [data-m="${h.mode}"]`).focus(); if(h.mode==='unit') $('#kUnit').focus(); });
+    $('#kArea').classList.toggle('hidden', h.mode!=='area');
+    $('#kArea').innerHTML = as.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${a===h.area}">${esc(a)}</button>`).join('');
+    $('#kArea').querySelectorAll('button').forEach(b=>b.onclick=()=>{ h.area = as[+b.dataset.i]; saveDB(); renderHead(); showUnit(); renderItems(); $(`#kArea [data-i="${b.dataset.i}"]`).focus(); });
+    $('#kUnitRow').classList.toggle('hidden', h.mode!=='unit');
+    $('#kHeadNow').innerHTML = `新しいパターンの書き出し：<b>${esc(prefix())}</b>`;
+  }
 
   /* ---------------- 元に戻す ---------------- */
   function keep(label){ undo.push({label, list:JSON.stringify(pats()), activeId}); if(undo.length>30) undo.shift(); typing = null; }
@@ -44,7 +66,7 @@
   // 書き出し（「算数科では、」「算数科の「わり算」の学習では、」）だけを、今の単元名のものに替える
   function rePrefix(t){
     const n = [subjKa(subj()), subj()].join('|');
-    return t.replace(new RegExp(`^(?:${n})(?:の「[^」]*」の学習)?では、`), ()=>prefix());
+    return t.replace(new RegExp(`^(?:${n})(?:の「[^」]*」の学習|の[^、。「」]{1,24}の学習)?では、`), ()=>prefix());
   }
   const stale = () => pats().filter(p=>rePrefix(p.text)!==p.text);
   function showUnit(){ const n = stale().length; $('#kUnitAll').classList.toggle('hidden', !n); $('#kUnitAll').textContent = `今ある${n}個のパターンの書き出しにも反映する`; }
@@ -153,6 +175,7 @@
     ['身の回りにある形の概形','およその形と面積'],['異種の','単位量当たりの大きさ'],['我が国の言語文化','言語文化'],['話や文章に含まれている情報','情報の扱い方'],
     ['自分の成長と','自分の成長と家族'],['家族や地域の人々','家族や地域の人々との関わり'],['家族・家庭生活について','課題と実践'],['生活を豊かにする','布を用いた製作'],
   ];
+  function shortName(name){ name = name.replace(/^[^：]+：/,''); const hit = SHORT.find(([x])=>name.startsWith(x)); return hit ? hit[1] : name.replace(/，/g,'、'); }
   function unitName(c, i, ranges){
     if(ranges) return ranges.filter(([a])=>a<=i).at(-1)[1];
     if(subj()==='国語'){   // 参照番号のない文は、観点と内容から領域を決める
@@ -209,7 +232,9 @@
     if(!units.includes(PICK.unit)) PICK.unit = PICK.view = null;
     $('#kUnits').classList.toggle('hidden', ex); $('#kUnitsH').classList.toggle('hidden', ex);
     $('#kUnits').innerHTML = units.map((u,i)=>`<button type="button" data-i="${i}" aria-pressed="${u===PICK.unit}">${esc(u)}</button>`).join('');
-    $('#kUnits').querySelectorAll('button').forEach(b=>b.onclick=()=>{ PICK.unit = units[+b.dataset.i]; PICK.view = null; renderItems(); $('#kItems').scrollTop = 0; $(`#kUnits [data-i="${b.dataset.i}"]`).focus(); });
+    $('#kUnits').querySelectorAll('button').forEach(b=>b.onclick=()=>{ PICK.unit = units[+b.dataset.i]; PICK.view = null;
+      const h = head(), a = areaLabel(PICK.unit); if(h.mode==='area' && areas().includes(a) && h.area!==a){ h.area = a; saveDB(); renderHead(); showUnit(); }
+      renderItems(); $('#kItems').scrollTop = 0; $(`#kUnits [data-i="${b.dataset.i}"]`).focus(); });
     $('#kAfter').classList.toggle('hidden', !PICK.unit);
     if(!PICK.unit) return;
     $('#kGrade').innerHTML = [['A','A 十分満足'],['B','B おおむね満足'],['C','C 努力を要する']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${PICK.grade===v}" ${v==='A' && noA() ? 'disabled' : ''}>${t}</button>`).join('');
@@ -239,9 +264,10 @@
     $('#kSubj').innerHTML = list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===curSubj}">${s}</button>`).join('');
     $('#kSubj').querySelectorAll('button').forEach(b=>b.onclick=()=>{ curSubj = store().subj = b.dataset.s; saveDB(); onContext(); $(`#kSubj [data-s="${curSubj}"]`).focus(); });
     $('#kUnit').value = store().units[keyOf()] || '';
+    renderHead();
     activeId = copiedId = null; look = {'知':'','思':'','態':''}; undo = []; PICK.unit = PICK.view = null; render(); renderItems();
   }
-  $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); showUnit(); renderItems(); };
+  $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); $('#kHeadNow').innerHTML = `新しいパターンの書き出し：<b>${esc(prefix())}</b>`; showUnit(); renderItems(); };
   $('#kUnitAll').onclick = ()=>{ const ps = stale(); keep('単元名の反映'); ps.forEach(p=>{ p.text = rePrefix(p.text); }); saveDB(); render(); toast(`${ps.length}個のパターンの書き出しを替えました`); };
   $('#kUndo').onclick = ()=>{ const u = undo.pop(); if(!u) return; pats().splice(0, Infinity, ...JSON.parse(u.list)); activeId = u.activeId; typing = null; saveDB(); render(); renderItems(); toast(`「${u.label}」を元に戻しました`); };
   $('#grade').addEventListener('change', onContext); $('#term').addEventListener('change', onContext);
