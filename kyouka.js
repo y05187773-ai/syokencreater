@@ -7,7 +7,8 @@
   const K_NAME = {'知':'知識・技能','思':'思考・判断・表現','態':'主体的に学習に取り組む態度'};
   const MARKS = [...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ'];
   let activeId = null;    // 開いている（書き換え中の）パターン
-  let curSubj = '', filter = '', copiedId = null;
+  let curSubj = '', copiedId = null;
+  let look = {'知':'','思':'','態':''};   // 「評価で探す」で選んでいる評価
   let undo = [], typing = null;   // 元に戻す用の控え（教科を変えると空にする）
 
   const subj = () => curSubj;
@@ -38,7 +39,7 @@
     const T = P.tantou[subj()], want = missing(); if(!want.length) return;
     keep('基本のパターンをつくる');
     for(const [k,v] of want) addPat({[k]:v}, autoFix(prefix()+T[k]['ABC'.indexOf(v)]).text);
-    activeId = null; filter = ''; saveDB(); render(); toast(`${want.length}個のパターンをつくりました`);
+    activeId = null; saveDB(); render(); toast(`${want.length}個のパターンをつくりました`);
   }
   // 書き出し（「算数科では、」「算数科の「わり算」の学習では、」）だけを、今の単元名のものに替える
   function rePrefix(t){
@@ -67,18 +68,34 @@
         <button type="button" class="btn sm quiet" data-a="dup">複製</button><button type="button" class="btn sm quiet danger" data-a="del">削除</button>${copy}</div>
       <ul class="issues"></ul></div>`;
   }
+  // 「評価で探す」：パターンの評価（空でないもの）が、選んだ評価とすべて同じなら使える。評価の多く合うものを先に
+  const looking = () => KS.some(k=>look[k]);
+  const lookText = () => KS.filter(k=>look[k]).map(k=>k+look[k]).join('・');
+  const fits = p => KS.every(k=>!p.c[k] || p.c[k]===look[k]);
+  const score = p => KS.filter(k=>p.c[k]).length;
+  function renderLook(ps){
+    $('#kLookPick').classList.toggle('hidden', !ps.length); $('#kLookMsg').classList.toggle('hidden', !ps.length);
+    $('#kLookPick').innerHTML = KS.map(k=>`<div role="group" aria-label="${K_NAME[k]}"><span title="${K_NAME[k]}">${k}</span>${['A','B','C'].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${look[k]===v}">${v}</button>`).join('')}</div>`).join('')
+      + `<button type="button" class="btn sm quiet" id="kLookClear" ${looking()?'':'disabled'}>すべて表示</button>`;
+    $('#kLookPick').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const {k,v} = b.dataset; look[k] = look[k]===v ? '' : v; render(); $(`#kLookPick [data-k="${k}"][data-v="${v}"]`).focus(); });
+    $('#kLookClear').onclick = ()=>{ look = {'知':'','思':'','態':''}; render(); };
+    const none = KS.flatMap(k=>(noA() ? ['B','C'] : ['A','B','C']).filter(v=>!ps.some(p=>p.c[k]===v)).map(v=>k+v));
+    const hit = ps.filter(fits).length;
+    $('#kLookMsg').innerHTML = (looking()
+      ? (hit ? `<b>${esc(lookText())}</b> の児童に使えるパターン：${hit}個（評価の多く合う順）` : `<b>${esc(lookText())}</b> に合うパターンがありません。<button type="button" class="btn sm" id="kLookNew">この評価でパターンをつくる</button>`)
+      : 'その児童の評価を選ぶと、使えるパターンだけを出します。')
+      + (none.length ? `<br><span class="k-none">まだ文がない評価：${none.join('・')}</span>` : '');
+    const nb = $('#kLookNew'); if(nb) nb.onclick = ()=>{ keep('パターンの追加'); const q = addPat({...look}, prefix()); saveDB(); open(q.id); toast(`${lookText()} のパターンをつくりました。文を書き足してください`); };
+  }
   function render(){
     const ps = pats(), n = missing().length;
-    if(filter && !ps.some(p=>KS.some(k=>p.c[k]===filter))) filter = '';
-    const shown = ps.filter(p=>!filter || p.id===activeId || KS.some(k=>p.c[k]===filter));
+    const shown = looking() ? ps.filter(p=>p.id===activeId || fits(p)).sort((a,b)=>score(b)-score(a)) : ps;
     $('#kWho').textContent = `${S().grade}年　${S().term}　${subj()}`;
     $('#kStart').disabled = !n; $('#kStart').textContent = !ps.length ? '基本のパターンをつくる' : n ? `足りない基本のパターンを足す（${n}個）` : '基本のパターンはそろっています';
     $('#kCopyAll').disabled = !ps.length;
     $('#kExcel').textContent = S().term==='学年末' ? `「コピー」した文は、成績所見入力の Excel の「${EXCEL.SHEET}」${EXCEL.COL[subj()]}列（${subj()}）に、そのまま貼れます。` : '';
-    $('#kFilter').classList.toggle('hidden', !ps.length);
-    $('#kFilter').innerHTML = ['','A','B','C'].map(v=>{ const c = v ? ps.filter(p=>KS.some(k=>p.c[k]===v)).length : ps.length; return `<button type="button" data-v="${v}" aria-pressed="${filter===v}" ${c?'':'disabled'}>${v ? v+'がある' : 'すべて'} ${c}</button>`; }).join('');
-    $('#kFilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{ filter = b.dataset.v; render(); $(`#kFilter [data-v="${b.dataset.v}"]`).focus(); });
-    $('#kPats').innerHTML = shown.length ? shown.map(card).join('') : '<div class="empty">まだパターンがありません。「基本のパターンをつくる」を押すと、ここに並びます。</div>';
+    renderLook(ps);
+    $('#kPats').innerHTML = shown.length ? shown.map(card).join('') : ps.length ? '' : '<div class="empty">まだパターンがありません。「基本のパターンをつくる」を押すと、ここに並びます。</div>';
     $('#kPats').querySelectorAll('.pat').forEach(el=>bind(el, ps.find(x=>x.id===el.dataset.p)));
     showUndo(); showUnit();
   }
@@ -207,7 +224,7 @@
       <span class="item-b"><button type="button" class="btn sm" data-new="${i}">新しいパターンに</button>${p?`<button type="button" class="btn sm primary" data-add="${i}">「${markOf(p)}」に足す</button>`:''}</span></div>`).join('');
     const mark = (q,c) => { if(KS.includes(c.k) && !q.c[c.k]) q.c[c.k] = PICK.grade; };
     $('#kItems').querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{
-      const c = its[+b.dataset.new]; keep('パターンの追加'); const q = addPat({}, autoFix(prefix()+c.text).text); mark(q,c); filter = ''; saveDB(); render();
+      const c = its[+b.dataset.new]; keep('パターンの追加'); const q = addPat({}, autoFix(prefix()+c.text).text); mark(q,c); saveDB(); render();
       reveal(`#kPats [data-p="${q.id}"]`); toast(`パターン「${markOf(q)}」をつくりました`);
     });
     $('#kItems').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
@@ -222,7 +239,7 @@
     $('#kSubj').innerHTML = list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===curSubj}">${s}</button>`).join('');
     $('#kSubj').querySelectorAll('button').forEach(b=>b.onclick=()=>{ curSubj = store().subj = b.dataset.s; saveDB(); onContext(); $(`#kSubj [data-s="${curSubj}"]`).focus(); });
     $('#kUnit').value = store().units[keyOf()] || '';
-    activeId = copiedId = null; filter = ''; undo = []; PICK.unit = PICK.view = null; render(); renderItems();
+    activeId = copiedId = null; look = {'知':'','思':'','態':''}; undo = []; PICK.unit = PICK.view = null; render(); renderItems();
   }
   $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); showUnit(); renderItems(); };
   $('#kUnitAll').onclick = ()=>{ const ps = stale(); keep('単元名の反映'); ps.forEach(p=>{ p.text = rePrefix(p.text); }); saveDB(); render(); toast(`${ps.length}個のパターンの書き出しを替えました`); };
@@ -230,7 +247,7 @@
   $('#grade').addEventListener('change', onContext); $('#term').addEventListener('change', onContext);
   $('#kSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(PICK.src===b.dataset.s) return; PICK.src = b.dataset.s; PICK.unit = PICK.view = null; renderItems(); });
   $('#kSubj').addEventListener('recheck', render);   // 設定で Excel のチェックを切り替えたとき
-  document.querySelector('nav.tabs [data-tab=kyouka]').addEventListener('click', render);   // 隠れている間は欄の高さを測れないので、開いたときに描き直す
+  document.addEventListener('tabshown', e=>{ if(e.detail==='kyouka') render(); });   // 隠れている間は欄の高さを測れないので、開いたときに描き直す
   $('#kJump').onclick = ()=>$('#kList').scrollIntoView({block:'start'});
   $('#kStart').onclick = starter;
   $('#kAdd').onclick = ()=>{ keep('空のパターンの追加'); const p = addPat({}, ''); saveDB(); open(p.id); };

@@ -17,20 +17,20 @@
   --panel-2:#f6faf7;
   --ink:#2b3a33;         /* 文字：やわらかい墨 */
   --ink-2:#4d5e56;
-  --muted:#7a8a82;
+  --muted:#5f6f67;
   --line:#dbe8df;
-  --ai:#3c9a5f;          /* 若草（主色） */
+  --ai:#287647;          /* 若草（主色） */
   --ai-ink:#ffffff;
   --ai-soft:#e3f4e8;
-  --sky:#3d9bd8;         /* 空色（マス目・道徳） */
+  --sky:#1f6da8;         /* 空色（マス目・道徳） */
   --sky-soft:#e6f3fb;
   --rule:#bfe0f3;        /* マス目の罫 */
   --moral:#e2f1fb;       /* 道徳のマス */
-  --shu:#e0534a;         /* 赤ペン */
+  --shu:#c0392b;         /* 赤ペン */
   --shu-soft:#fdeceb;
-  --kin:#b77d00; --kin-soft:#fff5d6;
-  --ok:#2f8a4f; --ok-soft:#e5f5ea;
-  --k-chi:#3d9bd8; --k-shi:#e8853a; --k-tai:#3c9a5f; --k-zen:#8a96a3;
+  --kin:#8a5a00; --kin-soft:#fff5d6;
+  --ok:#25733f; --ok-soft:#e5f5ea;
+  --k-chi:#1f6da8; --k-shi:#b0560f; --k-tai:#287647; --k-zen:#5f6b76;
   --sans:"BIZ UDPGothic","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
   --maru:"Zen Maru Gothic","BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
   --mincho:"BIZ UDMincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
@@ -45,7 +45,7 @@
   }
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
 button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .hidden{display:none!important}
@@ -53,21 +53,21 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* ── ヘッダー ── */
 header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
 .top-inner{max-width:1360px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.04em}
-.seal{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--shu);color:var(--shu);border-radius:5px;font-family:var(--mincho);font-size:17px;transform:rotate(-4deg)}
-.beta{font-size:11px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:4px;padding:1px 6px;letter-spacing:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.04em}
+.seal{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--shu);color:var(--shu);border-radius:5px;font-family:var(--mincho);font-size:18px;transform:rotate(-4deg)}
+.beta{font-size:14px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:4px;padding:1px 6px;letter-spacing:0}
 .ctx{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
-.f{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.f{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
 select,input[type=text],input[type=number],textarea{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:6px 9px;min-height:34px}
 select:hover,input:hover,textarea:hover{border-color:#b6c2cf}
 .stu{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--panel)}
-.stu button{border:0;background:none;width:32px;height:34px;cursor:pointer;font-size:18px;color:var(--ink-2)}
+.stu button{border:0;background:none;width:32px;height:34px;cursor:pointer;font-size:22px;color:var(--ink-2)}
 .stu button:hover{background:var(--panel-2)}
 .stu button:disabled{opacity:.3;cursor:default}
 .stu select{border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;font-weight:700;min-width:5.5em;text-align:center}
-.prog{font-size:12px;color:var(--muted);white-space:nowrap}
+.prog{font-size:14px;color:var(--muted);white-space:nowrap}
 .prog b{color:var(--ink);font-variant-numeric:tabular-nums}
-.save-state{font-size:12px;color:var(--muted);min-width:6em}
+.save-state{font-size:14px;color:var(--muted);min-width:6em}
 
 nav.tabs{max-width:1360px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto}
 nav.tabs button{position:relative;border:0;background:none;padding:10px 14px 11px;color:var(--muted);font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px}
@@ -91,57 +91,57 @@ main{max-width:1360px;margin:0 auto;padding:20px}
 .stp:last-child{border-bottom:0}
 .stp::before{content:"";position:absolute;left:34px;top:46px;bottom:-18px;width:2px;background:var(--line)}
 .stp:last-child::before{display:none}
-.num{position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--panel);border:2px solid var(--ai);color:var(--ai)}
+.num{position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--panel);border:2px solid var(--ai);color:var(--ai)}
 .stp.done .num{background:var(--ai);color:var(--ai-ink)}
-.stp h2{margin:2px 0 2px;font-size:15.5px}
-.stp .lead{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.stp h2{margin:2px 0 2px;font-size:18px}
+.stp .lead{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .row > select,.row > input[type=text]{flex:1;min-width:150px}
-.hint{font-size:12px;color:var(--muted);margin:6px 0 8px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 8px}
 
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:6px 13px;min-height:34px;cursor:pointer;font-weight:700;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:6px 13px;min-height:34px;cursor:pointer;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink)}
 .btn:hover{background:var(--panel-2);border-color:#b6c2cf}
 .btn.primary{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.quiet{border-color:transparent;background:none;color:var(--ink-2)}
 .btn.quiet:hover{background:var(--panel-2)}
 .btn.danger{color:var(--shu)}
-.btn.sm{min-height:26px;padding:2px 9px;font-size:12px}
+.btn.sm{min-height:26px;padding:2px 9px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+kbd{font-family:var(--sans);font-size:14px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
 
 /* 観点チップと指導事項リスト */
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer;background:var(--panel);font-weight:700;color:var(--ink-2)}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:14px;cursor:pointer;background:var(--panel);font-weight:700;color:var(--ink-2)}
 .chip[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
 .search{position:relative;margin-bottom:8px}
 .search input{width:100%;padding-left:30px}
 .search::before{content:"";position:absolute;left:11px;top:50%;width:10px;height:10px;border:2px solid var(--muted);border-radius:50%;transform:translateY(-62%)}
 .search::after{content:"";position:absolute;left:21px;top:58%;width:6px;height:2px;background:var(--muted);transform:rotate(45deg)}
 .items{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel-2)}
-.item{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 12px 9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13.5px;line-height:1.6;border-left:3px solid transparent}
+.item{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:9px 12px 9px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.6;border-left:3px solid transparent}
 .item:last-child{border-bottom:0}
 .item:hover{background:var(--panel)}
 .item[aria-selected=true]{background:var(--ai-soft);border-left-color:var(--ai)}
 .item input{position:absolute;opacity:0;pointer-events:none}
-.kt{font-size:11px;font-weight:700;width:20px;height:20px;display:grid;place-items:center;border-radius:4px;border:1.5px solid currentColor;margin-top:1px}
+.kt{font-size:14px;font-weight:700;width:20px;height:20px;display:grid;place-items:center;border-radius:4px;border:1.5px solid currentColor;margin-top:1px}
 .k-知{color:var(--k-chi)} .k-思{color:var(--k-shi)} .k-態{color:var(--k-tai)} .k-全{color:var(--k-zen)}
-.empty{color:var(--muted);font-size:13px;padding:16px;text-align:center}
+.empty{color:var(--muted);font-size:16px;padding:16px;text-align:center}
 .compose{border:1px dashed var(--rule);border-radius:var(--r-s);background:var(--panel);padding:2px}
-.preview{width:100%;min-height:70px;resize:vertical;border:0;font-family:var(--mincho);font-size:15.5px;line-height:1.9;padding:8px 10px;background:transparent}
+.preview{width:100%;min-height:70px;resize:vertical;border:0;font-family:var(--mincho);font-size:18px;line-height:1.9;padding:8px 10px;background:transparent}
 .preview:focus{outline:none}
 .compose:focus-within{border-style:solid;border-color:var(--ai)}
 .compose-foot{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 6px;gap:8px}
-.cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-details.src{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.cnt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+details.src{font-size:14px;color:var(--muted);margin:2px 0 8px}
 details.src summary{cursor:pointer}
 
 /* ── あゆみの欄（主役） ── */
 .sheet{background:var(--panel);border-radius:var(--r-m);box-shadow:0 1px 0 var(--line),0 10px 30px -12px rgba(29,37,51,.28);padding:18px 20px 16px}
 .sheet-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.sheet-head h2{margin:0;font-family:var(--mincho);font-weight:400;font-size:20px;letter-spacing:.12em}
-.sheet-head .who{font-size:12px;color:var(--muted)}
-.sheet-head .rt{margin-left:auto;font-size:12px;color:var(--muted)}
+.sheet-head h2{margin:0;font-family:var(--mincho);font-weight:400;font-size:22px;letter-spacing:.12em}
+.sheet-head .who{font-size:14px;color:var(--muted)}
+.sheet-head .rt{margin-left:auto;font-size:14px;color:var(--muted)}
 .grid-sheet{display:grid;grid-template-columns:repeat(var(--cols),1fr);container-type:inline-size;border:1.5px solid var(--ai);border-radius:2px;background:var(--panel)}
 .cell{aspect-ratio:1;display:grid;place-items:center;font-family:var(--mincho);font-size:calc(100cqi / var(--cols) * .66);line-height:1;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative;color:var(--ink)}
 .cell.eol{border-right:0} .cell.lr{border-bottom:0}
@@ -154,7 +154,7 @@ details.src summary{cursor:pointer}
 @keyframes ink{from{background:var(--ai-soft)} to{background:transparent}}
 .cell.moral.fresh{animation:none}
 @media (prefers-reduced-motion: reduce){.cell.fresh{animation:none}}
-.sheet-note{font-size:11.5px;color:var(--muted);margin-top:6px}
+.sheet-note{font-size:14px;color:var(--muted);margin-top:6px}
 
 /* 字数バー */
 .mbar{margin-top:12px}
@@ -162,70 +162,70 @@ details.src summary{cursor:pointer}
 .mbar-seg{position:absolute;top:0;bottom:0}
 .mbar-seg.a{background:var(--ai)} .mbar-seg.b{background:var(--sky)} .mbar-seg.x{background:var(--shu)}
 .mbar-tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink-2);opacity:.6}
-.mbar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
-.mbar-legend b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.mbar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--muted)}
+.mbar-legend b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
 .mbar-legend .over b{color:var(--shu)}
 .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}
 
 /* 赤ペン（指摘） */
 .pen-box{margin-top:16px}
-.pen-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:0 0 6px}
-.pen-title .sum{font-weight:400;color:var(--muted);font-size:12px}
+.pen-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin:0 0 6px}
+.pen-title .sum{font-weight:400;color:var(--muted);font-size:14px}
 .issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.issue{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:7px 10px;border-radius:var(--r-s);font-size:13px;background:var(--panel-2)}
-.issue .lv{font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:2px;white-space:nowrap}
+.issue{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:7px 10px;border-radius:var(--r-s);font-size:16px;background:var(--panel-2)}
+.issue .lv{font-size:14px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:2px;white-space:nowrap}
 .issue.error{border-left:3px solid var(--shu)} .issue.error .lv{color:var(--shu);background:var(--shu-soft)}
 .issue.warn{border-left:3px solid var(--kin)} .issue.warn .lv{color:var(--kin);background:var(--kin-soft)}
 .issue.info{border-left:3px solid var(--line)} .issue.info .lv{color:var(--muted);background:var(--panel)}
 .issue.ok{display:block;background:var(--ok-soft);color:var(--ok);font-weight:700}
-.issue .sub{color:var(--muted);font-size:12px;margin-top:1px}
+.issue .sub{color:var(--muted);font-size:14px;margin-top:1px}
 .issue mark{background:none;color:var(--shu);font-weight:700;text-decoration:underline wavy var(--shu);text-underline-offset:3px}
 
 /* 組み立て／直接編集 */
 .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-s);padding:2px;margin:18px 0 8px}
-.seg button{border:0;background:none;padding:4px 14px;border-radius:4px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button{border:0;background:none;padding:4px 14px;border-radius:4px;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.badge{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--kin-soft);color:var(--kin);margin-left:6px}
+.badge{font-size:14px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--kin-soft);color:var(--kin);margin-left:6px}
 .slots{display:flex;flex-direction:column;gap:6px}
 .slot{display:grid;grid-template-columns:5.5em 1fr auto;gap:6px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-s);padding:6px 6px 6px 8px}
-.slot .tag{font-size:11.5px;font-weight:700;color:var(--ai);padding-top:5px;line-height:1.3}
-.slot textarea{border:0;background:transparent;resize:none;padding:3px 4px;min-height:0;font-family:var(--mincho);font-size:14.5px;line-height:1.75}
+.slot .tag{font-size:14px;font-weight:700;color:var(--ai);padding-top:5px;line-height:1.3}
+.slot textarea{border:0;background:transparent;resize:none;padding:3px 4px;min-height:0;font-family:var(--mincho);font-size:16px;line-height:1.75}
 .slot textarea:focus{outline:1px solid var(--ai);border-radius:3px}
 .slot .ops{display:flex;gap:2px}
-.final{width:100%;min-height:160px;resize:vertical;font-family:var(--mincho);font-size:16px;line-height:1.95;padding:10px 12px}
+.final{width:100%;min-height:160px;resize:vertical;font-family:var(--mincho);font-size:18px;line-height:1.95;padding:10px 12px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .actions .sp{flex:1}
 
 /* 文の出どころの切り替え */
 .src-seg{margin:0 0 10px}
-.ref{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-.shushi{font-size:12.5px;line-height:1.7;margin-top:6px}
+.ref{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.shushi{font-size:14px;line-height:1.7;margin-top:6px}
 .shushi dt{font-weight:700;margin-top:6px}
 .shushi dt .kt{display:inline-grid;width:18px;height:18px;margin-right:6px;vertical-align:-3px}
 .shushi dd{margin:0 0 0 24px;color:var(--ink-2)}
 /* 参考資料 */
-footer.refs{max-width:1360px;margin:8px auto 40px;padding:16px 20px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-footer.refs h2{font-size:12.5px;margin:0 0 6px;color:var(--ink-2)}
+footer.refs{max-width:1360px;margin:8px auto 40px;padding:16px 20px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer.refs h2{font-size:14px;margin:0 0 6px;color:var(--ink-2)}
 footer.refs ol{margin:0;padding-left:1.4em}
 footer.refs li{margin:2px 0}
 footer.refs a{color:var(--ai)}
 /* 汎用パネル（他タブ） */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 20px;margin-bottom:18px}
-.panel h2{margin:0 0 4px;font-size:15.5px}
-.panel .lead{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
-.callout{border-left:3px solid var(--kin);background:var(--kin-soft);border-radius:var(--r-s);padding:10px 14px;font-size:13px;margin-bottom:18px}
-.rulebox{font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.panel h2{margin:0 0 4px;font-size:18px}
+.panel .lead{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.callout{border-left:3px solid var(--kin);background:var(--kin-soft);border-radius:var(--r-s);padding:10px 14px;font-size:16px;margin-bottom:18px}
+.rulebox{font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
 .rulebox b{color:var(--ink)}
-.inline-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin-right:16px}
+.inline-check{display:inline-flex;align-items:center;gap:6px;font-size:16px;margin-right:16px}
 
-table{border-collapse:collapse;width:100%;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:700;background:var(--panel-2);position:sticky;top:0}
+th{font-size:14px;color:var(--muted);font-weight:700;background:var(--panel-2);position:sticky;top:0}
 tr.clickable{cursor:pointer} tr.clickable:hover td{background:var(--ai-soft)}
 tr.current td{background:var(--ai-soft)}
 td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .excerpt{color:var(--ink-2);max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mincho)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--panel);padding:9px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);background:var(--ink);color:var(--panel);padding:9px 18px;border-radius:99px;font-size:16px;font-weight:700;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:60}
 .toast.show{opacity:.95;transform:translate(-50%,0)}
 @media (max-width:640px){
   .top-inner,main,nav.tabs{padding-left:16px;padding-right:16px}
@@ -233,12 +233,12 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
   .ctx{margin-left:0}
 }
 
-.brand .sub{display:block;font-size:11px;letter-spacing:.12em;color:var(--ai);line-height:1.1;font-family:var(--sans);font-weight:700}
+.brand .sub{display:block;font-size:14px;letter-spacing:.12em;color:var(--ai);line-height:1.1;font-family:var(--sans);font-weight:700}
 .brand .nm{display:block;line-height:1.2}
 /* ── 明るく親しみやすいテーマの形 ── */
 header.top{border-bottom:0;box-shadow:0 1px 0 var(--line),0 6px 18px -14px rgba(60,154,95,.45)}
-.brand{font-family:var(--maru);font-size:19px;letter-spacing:.06em}
-.seal{border:0;background:var(--ai);color:var(--ai-ink);border-radius:50% 50% 50% 12px;transform:none;font-family:var(--maru);font-weight:700;width:34px;height:34px;font-size:17px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.brand{font-family:var(--maru);font-size:22px;letter-spacing:.06em}
+.seal{border:0;background:var(--ai);color:var(--ai-ink);border-radius:50% 50% 50% 12px;transform:none;font-family:var(--maru);font-weight:700;width:34px;height:34px;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .beta{background:var(--kin-soft);color:var(--kin);border-radius:99px;padding:1px 9px}
 select,input[type=text],input[type=number],textarea{border-radius:var(--r-s);border-color:var(--line)}
 nav.tabs{gap:6px;padding-top:2px;padding-bottom:10px}
@@ -252,11 +252,14 @@ nav.tabs button[aria-selected=true]::after{display:none}
 .num{border:0;background:var(--ai-soft);color:var(--ai);font-family:var(--maru)}
 #stp2 .num{background:var(--sky-soft);color:var(--sky)}
 #stp3 .num{background:var(--kin-soft);color:var(--kin)}
-#stp4 .num{background:#fde8ef;color:#d2557f}
+#stp4 .num{background:#fde8ef;color:#a8365f}
 .stp.done .num{background:var(--ai);color:var(--ai-ink)}
 #stp2.done .num{background:var(--sky);color:#fff}
-#stp3.done .num{background:#e7a920;color:#fff}
-#stp4.done .num{background:#d2557f;color:#fff}
+#stp3.done .num{background:var(--kin);color:#fff}
+#stp4.done .num{background:#a8365f;color:#fff}
+.sg-lead{margin:0;padding:14px 18px;font-size:16px;line-height:1.7;color:var(--ink-2);border-bottom:2px dashed var(--line)}
+.sg-subj>summary{cursor:pointer;font-weight:700;font-size:18px;padding:4px 0;color:var(--ink-2)}
+.sg-subj[open]>summary{margin-bottom:10px}
 .stp h2,.panel h2,.sheet-head h2,.pen-title{font-family:var(--maru);font-weight:700}
 .btn{border-radius:99px;padding:6px 16px}
 .btn.primary{box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
@@ -268,7 +271,7 @@ nav.tabs button[aria-selected=true]::after{display:none}
 .kt.k-知{background:var(--k-chi)} .kt.k-思{background:var(--k-shi)} .kt.k-態{background:var(--k-tai)} .kt.k-全{background:var(--k-zen)}
 .compose{border-radius:var(--r-s);border-color:var(--rule)}
 .sheet{border-radius:var(--r-m);box-shadow:0 2px 0 var(--line),0 14px 30px -18px rgba(61,155,216,.45)}
-.sheet-head h2{font-size:19px;letter-spacing:.08em}
+.sheet-head h2{font-size:22px;letter-spacing:.08em}
 .grid-sheet{border:2px solid var(--sky);border-radius:12px;overflow:hidden}
 .cell{border-color:var(--rule)}
 .cell.fresh{animation-name:sprout}
@@ -283,12 +286,32 @@ nav.tabs button[aria-selected=true]::after{display:none}
 footer.refs{border-top:2px dashed var(--line)}
 .toast{background:var(--ai);color:var(--ai-ink)}
 
+/* ── トップ（モードを選ぶ） ── */
+.home{max-width:1100px;margin:0 auto;padding:12px 0 24px}
+.home-head h1{margin:0;font-size:30px;font-family:var(--maru)}
+.home-head p{margin:6px 0 0;font-size:18px;color:var(--ink-2)}
+.home-h{margin:32px 0 12px;font-size:18px;color:var(--ink-2)}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.home-grid .mode.wide{grid-column:span 2}
+@media (max-width:700px){.home-grid .mode.wide{grid-column:auto}}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:18px 20px;border:2px solid var(--line);border-radius:var(--r-m);background:var(--panel);color:var(--ink);cursor:pointer;font:inherit;position:relative}
+.mode:hover{border-color:var(--ai);box-shadow:0 8px 20px -12px rgba(29,37,51,.35)}
+.mode-t{font-size:22px;font-weight:700;font-family:var(--maru)}
+.mode-l{font-size:16px;font-weight:700;color:var(--ai);background:var(--ai-soft);border-radius:99px;padding:1px 10px}
+.mode-d{font-size:18px;line-height:1.6;color:var(--ink-2)}
+.mode-s{margin-top:auto;font-size:16px;font-weight:700}
+.mode-s.ok{color:var(--ok)} .mode-s.warn{color:var(--kin)} .mode-s.err{color:var(--shu)}
+.mode.tool{min-height:120px;background:var(--panel-2)}
+.mode.off{opacity:.55}
+body.at-home nav.tabs{display:none}
+nav.tabs .tab-home{color:var(--ink-2)}
+
 /* ── Excel に貼る ── */
 .xl-box{border:2px solid var(--line);border-radius:var(--r-s);padding:10px 14px;margin-top:14px}
-.xl-h{margin:0;font-weight:700;font-size:14px}
-.xl-note{margin:4px 0 0;font-size:12.5px;color:var(--ink-2)}
+.xl-h{margin:0;font-weight:700;font-size:16px}
+.xl-note{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
 .xl{list-style:none;margin:6px 0 0;padding:0}
-.xl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.xl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:16px}
 .xl li:first-child{border-top:0}
 .xl-to{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0 10px}
 .xl-to>b{min-width:5.5em}
@@ -302,31 +325,35 @@ footer.refs{border-top:2px dashed var(--line)}
 .k-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .k-bar .sp,.pat .sp{flex:1}
 .k-bar .pick{gap:6px}
-#kFilter button{min-height:36px;padding:4px 12px;font-size:13px}
+.k-look{border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;margin-bottom:10px;background:var(--panel)}
+.k-look-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.k-look-h .sp{flex:1}
+#kLookPick{margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.k-look-m{margin:8px 0 0;font-size:16px;line-height:1.7;color:var(--ink-2)}.k-look-m .btn{margin-left:6px}
+.k-none{color:var(--muted);font-size:14px}
 #kPats{margin-top:10px}
 .pat{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-bottom:8px;background:var(--panel)}
 .pat.on{display:block;border-color:var(--ai);background:var(--panel-2);padding:12px}
 .pat.copied{border-color:var(--ai)}
 .pat>.btn{flex:none;min-height:44px}
-.mark{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;font-weight:700;font-size:13px;background:var(--ai-soft);color:var(--ai);flex:none}
+.mark{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;font-weight:700;font-size:16px;background:var(--ai-soft);color:var(--ai);flex:none}
 .pat.on .mark{background:var(--ai);color:var(--ai-ink)}
 .pat-t{flex:1;min-width:0;border:0;background:none;color:inherit;text-align:left;padding:2px 0;cursor:pointer;font:inherit}
 .pat-t:hover .pat-x{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.pat-c{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-2)}
-.pat-x{display:block;font-family:var(--mincho);font-size:15px;line-height:1.7}
+.pat-c{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink-2)}
+.pat-x{display:block;font-family:var(--mincho);font-size:18px;line-height:1.7}
 .pat-w{color:var(--shu);font-weight:700}
-.pat-h,.pat-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.pat-h,.pat-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
 .pat-g{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
-.pat-g>div{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13.5px}
+.pat-g>div{display:flex;align-items:center;gap:4px;font-weight:700;font-size:16px}
 .pat-g span{margin-right:4px}
 .pat-g button{min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:var(--r-s);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
 .pat-g button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
-.pat textarea{width:100%;margin:10px 0 6px;min-height:64px;resize:vertical;font-family:var(--mincho);font-size:16px;line-height:1.8}
+.pat textarea{width:100%;margin:10px 0 6px;min-height:64px;resize:vertical;font-family:var(--mincho);font-size:18px;line-height:1.8}
 .cnt.long{color:var(--kin);font-weight:700}
 .pat .issues{margin-top:8px}
-.pick-h{margin:12px 0 6px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.pick-h{margin:12px 0 6px;font-size:16px;font-weight:700;color:var(--ink-2)}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{border:2px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:8px 14px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.pick button{border:2px solid var(--line);background:var(--panel);border-radius:var(--r-s);padding:8px 14px;min-height:44px;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink)}
 .pick button:hover:not(:disabled){border-color:var(--ai)}
 .pick button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
 .pick button:disabled{opacity:.4;cursor:default}
@@ -334,12 +361,112 @@ footer.refs{border-top:2px dashed var(--line)}
 #kItems .item-b{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
 #kItems .item-b .btn{min-height:36px;padding:4px 14px}
 @media (max-width:640px){.pat:not(.on){flex-wrap:wrap}.pat-t{flex-basis:calc(100% - 40px)}.pat>.btn{margin-left:36px}}
+
+/* ══ 案C：大きな文字・くっきり（白地・黒い文字・はっきりした枠線、影なし） ══ */
+:root{
+  --desk:#ffffff; --panel:#ffffff; --panel-2:#f4f6f4;
+  --ink:#111111; --ink-2:#2e2e2e; --muted:#4a4a4a; --line:#b9beba;
+  --edge:#222222; --edge-2:#555555;
+  --ai:#1d5e36; --ai-soft:#e8f3ec; --sky:#1f6fa3; --rule:#9cc7e2;
+  --maru:var(--sans); --r-s:6px; --r-m:8px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --desk:#141b17; --panel:#1c2420; --panel-2:#232d28; --ink:#f2f6f3; --ink-2:#d6e0da; --muted:#b4c2ba; --line:#4a5850;
+    --edge:#d6e0da; --edge-2:#9aaaa1; --ai:#8fdba5; --ai-ink:#0f2418; --ai-soft:#21362a; --sky:#8cc8f0; --rule:#35566b; }
+}
+html,body{font-size:18px;line-height:1.7}
+/* ヘッダーとタブ */
+header.top{border-bottom:2px solid var(--edge);box-shadow:none}
+.brand{font-size:22px;letter-spacing:.04em}
+.seal{border-radius:6px;box-shadow:none}
+.f{color:var(--ink);font-weight:700}
+nav.tabs{gap:8px;padding-bottom:12px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.sheet-col{top:146px;max-height:calc(100vh - 162px)}
+#kList{scroll-margin-top:160px}
+.tab-g{font-size:14px;font-weight:700;color:var(--ink-2);margin:0 0 0 12px;white-space:nowrap}
+.tab-g:first-of-type{margin-left:4px}
+nav.tabs button{border-radius:6px;border:2px solid transparent;padding:6px 12px;color:var(--ink);font-size:17px}
+nav.tabs{gap:4px}
+nav.tabs button:hover{background:var(--panel-2);border-color:var(--edge-2)}
+nav.tabs button.tool{border-color:var(--line)}
+nav.tabs button[aria-selected=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+nav.tabs button[aria-selected=true] .mk{box-shadow:inset 0 0 0 1.5px var(--ai-ink)}
+nav.tabs .tab-home{color:var(--ink)}
+/* 入力欄・ボタン */
+select,input[type=text],input[type=number],textarea{border:2px solid var(--edge-2);border-radius:6px;min-height:48px;padding:8px 12px}
+select:hover,input:hover,textarea:hover{border-color:var(--edge)}
+.stu button{height:44px}
+.btn{border:2px solid var(--edge);border-radius:6px;min-height:48px;padding:8px 18px;font-size:16px;color:var(--ink)}
+.btn:hover{background:var(--panel-2);border-color:var(--edge)}
+.btn.primary{background:var(--ai);border-color:var(--ai);color:var(--ai-ink);box-shadow:none}
+.btn.primary:active{transform:none}
+.btn.quiet{border-color:transparent}
+.btn.quiet:hover{border-color:var(--edge-2)}
+.btn.danger{color:var(--shu);border-color:var(--shu)}
+.btn.quiet.danger{border-color:transparent}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:16px}
+.chip{border:2px solid var(--edge-2);border-radius:6px;padding:4px 12px}
+.pick button,.pat-g button{border:2px solid var(--edge-2);border-radius:6px;font-size:16px}
+.pick button:hover:not(:disabled){border-color:var(--edge)}
+/* 組み立て：枠をなくし、見出しに太い下線 */
+.build{background:none;border:0;box-shadow:none}
+.stp{border-bottom:0;padding:6px 0 26px 50px}
+.stp::before{display:none}
+.num{left:0;top:6px;width:36px;height:36px;font-size:18px;border:2px solid var(--edge);background:var(--panel);color:var(--ink)}
+#stp2 .num,#stp3 .num,#stp4 .num{background:var(--panel);color:var(--ink)}
+.stp.done .num,#stp2.done .num,#stp3.done .num,#stp4.done .num{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.stp h2{font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--edge)}
+.stp .lead,.panel .lead,.hint{font-size:16px;color:var(--ink-2)}
+.sg-lead{padding:0 0 18px;border-bottom:0;font-size:16px;color:var(--ink-2)}
+.sg-subj>summary{font-size:18px;color:var(--ink)}
+.items{border:2px solid var(--edge-2);border-radius:6px;background:var(--panel)}
+.item{font-size:16px;border-left-width:4px}
+.item[aria-selected=true]{background:var(--ai-soft);font-weight:700}
+.compose{border:2px solid var(--ai);border-style:solid}
+/* 右側の欄（主役）：太い枠、影なし */
+.sheet{border:2px solid var(--edge);border-radius:8px;box-shadow:none;padding:22px}
+.sheet-head h2{font-family:var(--sans);font-weight:700;font-size:30px;letter-spacing:.04em}
+.sheet-head .who,.sheet-head .rt{font-size:16px;color:var(--ink-2)}
+.grid-sheet{border:2px solid var(--sky);border-radius:2px}
+.mbar-legend{font-size:16px;color:var(--ink-2)}
+.mbar-legend b{font-size:22px}
+.pen-title{font-size:18px}
+.issue{background:var(--panel);border:2px solid var(--line);font-size:16px}
+.issue.error{border-color:var(--shu);border-left-width:6px} .issue.warn{border-color:var(--kin);border-left-width:6px}
+.issue.ok{border:2px solid var(--ai);background:var(--panel);color:var(--ai)}
+.seg{border:2px solid var(--edge-2);border-radius:6px}
+.seg button{border-radius:4px;font-size:16px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--ai);color:var(--ai-ink);box-shadow:none}
+.slot{border:2px solid var(--line)}
+.slot .tag{font-size:14px}
+.slot textarea{font-size:18px;min-height:0;border:0}
+.final{font-size:18px}
+/* ほかのタブのパネル */
+.panel{border:2px solid var(--edge);border-radius:8px;box-shadow:none;padding:22px}
+.panel h2{font-size:22px}
+.callout{border:2px solid var(--kin);background:var(--kin-soft);font-size:16px}
+.rulebox{border-top:2px solid var(--line);font-size:16px}
+footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
+.toast{border-radius:6px}
+/* トップ */
+.mode{border:2px solid var(--edge-2);border-radius:8px}
+.mode:hover{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
+.mode-l{border-radius:4px}
+.mode.tool{background:var(--panel)}
+.home-h{font-size:18px;color:var(--ink);border-bottom:2px solid var(--edge);padding-bottom:6px}
+/* Excel・教科担任 */
+.xl-box,.k-look,.pat{border:2px solid var(--edge-2)}
+.pat.on{border-color:var(--ai)}
+.xl li{font-size:16px}
+.pat-c{font-size:14px}
+.pat-x{font-size:18px}
+.mark{width:30px;height:30px;font-size:16px}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="index.html" title="トップページへ" style="color:inherit;text-decoration:none"><span class="seal" aria-hidden="true">所</span><span><span class="sub">荏田西小専用</span><span class="nm">所見クリエイター</span></span><span class="beta">β版</span></a>
+    <a class="brand" href="#home" onclick="event.preventDefault();switchTab('home')" title="トップ（モードを選ぶ）へ" style="color:inherit;text-decoration:none"><span class="seal" aria-hidden="true">所</span><span><span class="sub">荏田西小専用</span><span class="nm">所見クリエイター</span></span><span class="beta">β版</span></a>
     <div class="ctx">
       <label class="f">学年 <select id="grade"></select></label>
       <label class="f">時期 <select id="term"><option>前期</option><option>学年末</option></select></label>
@@ -348,34 +475,79 @@ footer.refs{border-top:2px dashed var(--line)}
     </div>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="sougou" aria-selected="true"><span class="mk none" data-mk="sougou"></span>総合所見</button>
+    <button role="tab" data-tab="home" aria-selected="false" class="tab-home">トップ</button>
+    <span class="tab-g" aria-hidden="true">教科</span><button role="tab" data-tab="kyouka" aria-selected="false">教科担任</button>
+    <span class="tab-g" aria-hidden="true">担任が書く欄</span><button role="tab" data-tab="sougou" aria-selected="true"><span class="mk none" data-mk="sougou"></span>総合所見</button>
     <button role="tab" data-tab="doutoku" aria-selected="false"><span class="mk none" data-mk="doutoku"></span>道徳</button>
     <button role="tab" data-tab="gaikoku" aria-selected="false"><span class="mk none" data-mk="gaikoku"></span>外国語活動</button>
     <button role="tab" data-tab="tankyu" aria-selected="false"><span class="mk none" data-mk="tankyu"></span>総合的な学習の時間</button>
-    <button role="tab" data-tab="kyouka" aria-selected="false">教科担任</button>
-    <button role="tab" data-tab="ai" aria-selected="false">AIに相談</button>
-    <button role="tab" data-tab="check" aria-selected="false">表記チェック</button>
-    <button role="tab" data-tab="list" aria-selected="false">設定</button>
+    <span class="tab-g" aria-hidden="true">道具</span><button role="tab" data-tab="ai" aria-selected="false" class="tool">AIに相談</button>
+    <button role="tab" data-tab="check" aria-selected="false" class="tool">表記チェック</button>
+    <button role="tab" data-tab="list" aria-selected="false" class="tool">設定</button>
   </nav>
 </header>
 
 <main>
+<!-- ============ トップ（モードを選ぶ） ============ -->
+<section id="tab-home" class="tab hidden">
+  <div class="home">
+    <div class="home-head">
+      <h1>何を書きますか？</h1>
+      <p>学年と時期は、画面の上で選びます。いまは <b id="homeCtx"></b> です。</p>
+    </div>
+    <h2 class="home-h">教科の所見（教科担任）</h2>
+    <div class="home-grid">
+      <button type="button" class="mode wide" data-go="kyouka"><span class="mode-t">教科担任</span><span class="mode-l">1教科40〜60字</span><span class="mode-d">担当教科の所見を、評価（知・思・態のA・B・C）ごとのパターンにしておきます。児童の評価を選ぶと使える文が出るので、コピーして各学級の Excel に貼ります。</span><span class="mode-s" data-st="kyouka"></span></button>
+    </div>
+    <h2 class="home-h">担任が書く欄</h2>
+    <div class="home-grid">
+      <button type="button" class="mode" data-go="sougou"><span class="mode-t">総合所見</span><span class="mode-l">教科と合わせて220字</span><span class="mode-d">担任が書く行動総評（C列）と学習総評（E列）を組み立てます。</span><span class="mode-s" data-st="sougou"></span></button>
+      <button type="button" class="mode" data-go="doutoku"><span class="mode-t">道徳</span><span class="mode-l">100字以内</span><span class="mode-d">内容項目と教材、文型を選んで書きます。</span><span class="mode-s" data-st="doutoku"></span></button>
+      <button type="button" class="mode" data-go="gaikoku"><span class="mode-t">外国語活動</span><span class="mode-l">100字以内</span><span class="mode-d">1〜4年。領域別の目標から書きます。</span><span class="mode-s" data-st="gaikoku"></span></button>
+      <button type="button" class="mode" data-go="tankyu"><span class="mode-t">総合的な学習の時間</span><span class="mode-l">100字以内</span><span class="mode-d">探究の過程に沿って、文例を選んで組み立てます。</span><span class="mode-s" data-st="tankyu"></span></button>
+    </div>
+    <h2 class="home-h">道具</h2>
+    <div class="home-grid">
+      <button type="button" class="mode tool" data-go="ai"><span class="mode-t">AIに相談</span><span class="mode-d">児童の様子のメモから、AIに渡すプロンプトをつくります。</span></button>
+      <button type="button" class="mode tool" data-go="check"><span class="mode-t">表記チェック</span><span class="mode-d">ほかで書いた所見を貼り付けて、表記と字数を確かめます。</span></button>
+      <button type="button" class="mode tool" data-go="list"><span class="mode-t">設定</span><span class="mode-d">冒頭の1字空け、Excel のチェッカー、パスワードのロック。</span></button>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 総合所見 ============ -->
 <section id="tab-sougou" class="tab">
   <div class="work">
     <div class="build">
+      <p class="sg-lead">Excel の「後期総合所見入力」では、<b>行動総評（C列）</b>と<b>学習総評（E列）</b>を担任が書き、各教科の列は教科担任が書きます。全部を合わせて220字が目安です。</p>
       <section class="stp" id="stp1">
         <span class="num">1</span>
-        <h2>学習全体の様子</h2>
-        <p class="lead">書き出しの1〜2文。行動面を入れるかどうかは自由です。</p>
-        <div class="row"><select id="openSel" aria-label="書き出しの文例"></select><button class="btn" id="openAdd">追加</button></div>
-        <div class="row"><input type="text" id="openFree" placeholder="自分で書いて追加する"><button class="btn" id="openFreeAdd">追加</button></div>
+        <h2>行動総評</h2>
+        <p class="lead">Excel の C列。行動面の様子を書きます。</p>
+        <div class="row"><select id="koudouSel" aria-label="行動総評の文例"></select><button class="btn" id="koudouAdd">追加</button></div>
+        <div class="row"><input type="text" id="koudouFree" placeholder="自分で書いて追加する"><button class="btn" id="koudouFreeAdd">追加</button></div>
       </section>
 
       <section class="stp" id="stp2">
         <span class="num">2</span>
-        <h2>教科の学習の様子</h2>
-        <p class="lead">2〜3教科が目安。あゆみの教科順に自動で並びます。AやCのある観点は、なるべく書きます。</p>
+        <h2>学習総評</h2>
+        <p class="lead">Excel の E列。学習全体の様子を書きます。</p>
+        <div class="row"><select id="openSel" aria-label="学習総評の文例"></select><button class="btn" id="openAdd">追加</button></div>
+        <div class="row"><input type="text" id="openFree" placeholder="自分で書いて追加する"><button class="btn" id="openFreeAdd">追加</button></div>
+      </section>
+
+      <section class="stp" id="stp3">
+        <span class="num">3</span>
+        <h2>今後の期待</h2>
+        <p class="lead">締めくくりの1文。学習総評（E列）の最後に入ります。</p>
+        <div class="row"><select id="closeSel" aria-label="締めくくりの文例"></select><button class="btn" id="closeAdd">追加</button></div>
+      </section>
+
+
+
+      <details class="stp sg-subj" id="stpSubj">
+        <summary>担任が教科の文も書くとき</summary>
+        <p class="lead">ふだんは、各教科の文は教科担任が「教科担任」のページでつくります。ここで足した文は、Excel のその教科の列に入ります。</p>
         <div class="row">
           <select id="subjSel" aria-label="教科"></select>
           <select id="evalSel" aria-label="評価" style="flex:0 0 auto">
@@ -398,20 +570,13 @@ footer.refs{border-top:2px dashed var(--line)}
           <textarea id="subjPreview" class="preview" placeholder="指導事項を選ぶと、ここに文ができます。直接書き換えられます。"></textarea>
           <div class="compose-foot"><span class="cnt" id="subjPrevCount"></span><span class="cnt"><kbd>⌘</kbd>/<kbd>Ctrl</kbd>＋<kbd>Enter</kbd> で追加</span><button class="btn primary" id="subjAdd">この文を追加</button></div>
         </div>
-      </section>
-
-      <section class="stp" id="stp3">
-        <span class="num">3</span>
-        <h2>今後の期待</h2>
-        <p class="lead">締めくくりの1文。</p>
-        <div class="row"><select id="closeSel" aria-label="締めくくりの文例"></select><button class="btn" id="closeAdd">追加</button></div>
-      </section>
+      </details>
 
     </div>
 
     <aside class="sheet-col">
       <div class="sheet">
-        <div class="sheet-head"><h2>総合所見</h2><span class="who" id="sgWho"></span><span class="rt">210字以内</span></div>
+        <div class="sheet-head"><h2>総合所見</h2><span class="who" id="sgWho"></span><span class="rt">教科の文と合わせて220字</span></div>
         <div class="grid-sheet" id="sgSheet" style="--cols:30"></div>
         <div class="mbar" id="sgMeters"></div>
         <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="sgSum"></span></p><ul class="issues" id="sgIssues"></ul></div>
@@ -427,7 +592,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet danger" id="sgClear">消去</button>
         </div>
         <div class="xl-box" id="sgExcel"></div>
-        <div class="rulebox"><b>本校のきまり</b>　総合所見は210字以内（道徳60字と同じ欄に入れ、合計270字以内）。道徳は「道徳」のページで書きます。学習全体の様子 → 学習面の順に。2〜3教科をあゆみの教科順に。資質・能力ベースで。児童名は入れない。主観的な語尾（素晴らしかった、感心した など）は使わない。</div>
+        <div class="rulebox"><b>Excel との関係</b>　Excel の出力シートでは、行動総評・学習総評・各教科の文がこの順につながり、220字を超えると字数の色が変わります。最後の確認は Excel のチェッカーで行います。児童名は入れません。</div>
       </div>
     </aside>
   </div>
@@ -458,7 +623,7 @@ footer.refs{border-top:2px dashed var(--line)}
     </div>
     <aside class="sheet-col">
       <div class="sheet">
-        <div class="sheet-head"><h2>道徳</h2><span class="who" id="mrWho"></span><span class="rt">60字以内</span></div>
+        <div class="sheet-head"><h2>道徳</h2><span class="who" id="mrWho"></span><span class="rt">100字以内</span></div>
         <div class="grid-sheet" id="mrSheet" style="--cols:20"></div>
         <div class="mbar" id="mrMeters"></div>
         <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="mrSum"></span></p><ul class="issues" id="mrIssues"></ul></div>
@@ -474,7 +639,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet danger" id="mrClear">消去</button>
         </div>
         <div class="xl-box" id="mrExcel"></div>
-        <div class="rulebox"><b>きまり</b>　道徳は60字以内。総合所見（210字）と同じ欄に、総合所見のあとに続けて入れます（合計270字以内）。人格そのものを評価する書き方はしない。</div>
+        <div class="rulebox"><b>Excel との関係</b>　Excel の「後期道徳入力」C列に入れます。100字を超えると字数の色が変わります。人格そのものを評価する書き方はしません。</div>
       </div>
     </aside>
   </div>
@@ -530,7 +695,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet danger" id="gkClear">消去</button>
         </div>
         <div class="xl-box" id="gkExcel"></div>
-        <div class="rulebox"><b>きまり</b>　1字空ける。改行しない。80字以内。</div>
+        <div class="rulebox"><b>Excel との関係</b>　「後期外国語活動入力」C列に入れます。100字を超えると字数の色が変わります。改行しません。</div>
       </div>
     </aside>
   </div>
@@ -564,7 +729,7 @@ footer.refs{border-top:2px dashed var(--line)}
     <aside class="sheet-col">
       <div class="sheet">
         <div class="sheet-head"><h2>総合的な学習の時間</h2><span class="who" id="tkWho"></span></div>
-        <p class="sheet-note" id="tkUnitShow" style="margin:0 0 8px;font-size:13px;color:var(--ink-2)"></p>
+        <p class="sheet-note" id="tkUnitShow" style="margin:0 0 8px;font-size:16px;color:var(--ink-2)"></p>
         <div class="grid-sheet" id="tkSheet" style="--cols:18"></div>
         <div class="mbar" id="tkMeters"></div>
         <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="tkSum"></span></p><ul class="issues" id="tkIssues"></ul></div>
@@ -579,7 +744,7 @@ footer.refs{border-top:2px dashed var(--line)}
           <button class="btn quiet danger" id="tkClear">消去</button>
         </div>
         <div class="xl-box" id="tkExcel"></div>
-        <div class="rulebox"><b>きまり</b>　1字空ける。課題・取り組み・活動の様子・成長の様子を具体的に。改行しない。108字以内。</div>
+        <div class="rulebox"><b>Excel との関係</b>　「後期総合的な学習の時間入力」のC列（単元名）とE列（所見）に入れます。100字を超えると字数の色が変わります。課題・取り組み・活動の様子・成長の様子を具体的に。改行しません。</div>
       </div>
     </aside>
   </div>
@@ -624,7 +789,8 @@ footer.refs{border-top:2px dashed var(--line)}
     <aside class="sheet-col">
       <div class="sheet">
         <div class="sheet-head" id="kList"><h2>所見パターン</h2><span class="who" id="kWho"></span><span class="rt">1教科40〜60字が目安</span></div>
-        <div class="k-bar"><div class="pick" id="kFilter" role="group" aria-label="評価でしぼる"></div><span class="sp"></span><button class="btn sm" id="kUndo" type="button" disabled>元に戻す</button></div>
+        <div class="k-look" id="kLook"><div class="k-look-h"><b>評価で探す</b><span class="sp"></span><button class="btn sm" id="kUndo" type="button" disabled>元に戻す</button></div>
+          <div class="pat-g" id="kLookPick"></div><p class="k-look-m" id="kLookMsg"></p></div>
         <p class="xl-note" id="kExcel"></p>
         <div id="kPats"></div>
         <div class="actions"><button class="btn" id="kCopyAll" type="button" title="評価と文を2列でコピーします。Excel や Word に控えを残すときに使います">すべてコピー（控え用）</button></div>
@@ -643,10 +809,10 @@ footer.refs{border-top:2px dashed var(--line)}
         <h2>何を頼むか</h2>
         <div class="row" style="margin-top:10px">
           <select id="aiField" aria-label="欄">
-            <option value="sougou">総合所見（210字）</option>
-            <option value="doutoku">道徳（60字）</option>
-            <option value="gaikoku">外国語活動（80字）</option>
-            <option value="tankyu">総合的な学習の時間（108字）</option>
+            <option value="sougou">総合所見（220字）</option>
+            <option value="doutoku">道徳（100字）</option>
+            <option value="gaikoku">外国語活動（100字）</option>
+            <option value="tankyu">総合的な学習の時間（100字）</option>
           </select>
           <select id="aiPurpose" aria-label="依頼内容">
             <option value="draft">メモから所見の案をつくる</option>
@@ -660,7 +826,7 @@ footer.refs{border-top:2px dashed var(--line)}
         <span class="num">2</span>
         <h2>児童の様子（事実のメモ）</h2>
         <p class="lead">何の学習で、どんな姿だったか。AやCのある教科・観点も書くと具体的になります。</p>
-        <textarea id="aiMemo" class="final" style="min-height:120px;font-family:var(--sans);font-size:14px;line-height:1.7" placeholder="例：国語「ごんぎつね」で、ごんの気持ちの変化を叙述をもとにノートにまとめた（思考A）。算数のわり算の筆算はまだ手順を間違えることがある（知識C）。係の仕事を毎日続けている。道徳「ないた赤おに」で友達を信じることについて自分の経験を書いた。"></textarea>
+        <textarea id="aiMemo" class="final" style="min-height:120px;font-family:var(--sans);font-size:16px;line-height:1.7" placeholder="例：国語「ごんぎつね」で、ごんの気持ちの変化を叙述をもとにノートにまとめた（思考A）。算数のわり算の筆算はまだ手順を間違えることがある（知識C）。係の仕事を毎日続けている。道徳「ないた赤おに」で友達を信じることについて自分の経験を書いた。"></textarea>
         <ul class="issues" id="aiMemoIssues" style="margin-top:6px"></ul>
         <div style="margin-top:8px">
           <label class="inline-check"><input type="checkbox" id="aiIncDraft" checked> 今の下書きを入れる</label>
@@ -671,7 +837,7 @@ footer.refs{border-top:2px dashed var(--line)}
         <span class="num">3</span>
         <h2>プロンプトをコピーしてAIに貼る</h2>
         <p class="lead">直接書き換えることもできます。リンク先の入力欄に貼り付けて（⌘V／Ctrl＋V）送信してください。</p>
-        <textarea id="aiPrompt" class="final" style="font-family:var(--sans);font-size:13px;line-height:1.7;min-height:260px" spellcheck="false" aria-label="プロンプト"></textarea>
+        <textarea id="aiPrompt" class="final" style="font-family:var(--sans);font-size:16px;line-height:1.7;min-height:260px" spellcheck="false" aria-label="プロンプト"></textarea>
         <div class="actions">
           <button class="btn primary" id="aiCopy">プロンプトをコピー</button>
           <a class="btn" id="aiCopilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">コピーして Copilot を開く</a>
@@ -708,10 +874,10 @@ footer.refs{border-top:2px dashed var(--line)}
       <p class="lead">ほかで書いた所見も、本校のきまりで確かめられます。</p>
       <div class="row">
         <select id="ckField" aria-label="欄">
-          <option value="sougou">総合所見（210字）</option>
-            <option value="doutoku">道徳（60字）</option>
-          <option value="gaikoku">外国語活動（80字）</option>
-          <option value="tankyu">総合的な学習の時間（108字）</option>
+          <option value="sougou">総合所見（220字）</option>
+            <option value="doutoku">道徳（100字）</option>
+          <option value="gaikoku">外国語活動（100字）</option>
+          <option value="tankyu">総合的な学習の時間（100字）</option>
           <option value="free">字数制限なし</option>
         </select>
       </div>
@@ -735,8 +901,14 @@ footer.refs{border-top:2px dashed var(--line)}
   <div class="panel">
     <h2>設定</h2>
     <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「Excel に貼る」のボタンか「コピー」で貼り付け、「次の児童を書く」で消してください。「教科担任」の所見パターンは、削除するまでこのブラウザに残ります。</p>
-    <label class="inline-check"><input type="checkbox" id="indentSougou"> 総合所見の冒頭を1字空ける</label>
-    <label class="inline-check"><input type="checkbox" id="excelCheck"> 成績所見入力の Excel のチェッカーで赤くなる語も、赤ペンで知らせる</label>
+    <label class="inline-check"><input type="checkbox" id="indentSougou"> 行動総評・学習総評の冒頭を1字空ける（Excel の見出しに「段落つける」とあります）</label>
+    <label class="inline-check"><input type="checkbox" id="r8Check"> 本校R8・表記の約束の注意も「参考」として出す</label>
+  </div>
+  <div class="panel">
+    <h2>Excel のチェッカーの語</h2>
+    <p class="lead">赤ペンは、成績所見入力の Excel の「入力規則」シートの語で確かめています（いま <b id="xlCount"></b>語）。Excel の語が新しくなったときは、「入力規則」シートの A〜E列を見出しごと選んでコピーし、下に貼り付けて「読み込む」を押してください。</p>
+    <textarea id="xlPaste" class="final" style="min-height:90px;font-family:var(--sans);font-size:16px" placeholder="ここに「入力規則」シートの A〜E列を貼り付け"></textarea>
+    <div class="actions"><button class="btn primary" type="button" id="xlLoad">読み込む</button><button class="btn quiet" type="button" id="xlReset">最初の語に戻す</button><span class="cnt" id="xlNote"></span></div>
   </div>
   <div class="panel">
     <h2>パスワード</h2>
@@ -776,7 +948,10 @@ const STORE_KEY = 'shoken-creator-v1';
 let DB;
 function loadDB(){
   try { DB = JSON.parse(localStorage.getItem(STORE_KEY)) || null; } catch(e){ DB = null; }
-  if(!DB || DB.students) DB = { settings:{grade:DB?.settings?.grade||3, term:DB?.settings?.term||'前期', indentSougou:!!DB?.settings?.indentSougou}, draft:{} };
+  if(!DB || DB.students) DB = { settings:{grade:DB?.settings?.grade||3, term:DB?.settings?.term||'前期', indentSougou:true}, draft:{} };
+  // Excel に合わせて、行動総評・学習総評の1字空けを最初は「する」にする（一度だけ）
+  if(!DB.settings.excelV1){ DB.settings.excelV1 = true; DB.settings.indentSougou = true; }
+  if(DB.excelWords) EXCEL.setWords(DB.excelWords);
 }
 let saveTimer;
 function saveDB(){
@@ -819,13 +994,15 @@ function autoFix(text){
   for(const r of R.notation){
     t = t.replace(r.re, (m)=>{ changes.push(r.note); return r.to; });
   }
-  return { text:t, changes };
+  const x = EXCEL.fix(t);   // 最後に Excel のチェッカーの書き方にそろえる
+  return { text:x.text, changes:changes.concat(x.changes) };
 }
 const FIELDS = {
-  sougou:{ label:'総合所見', limit:210 },
-  doutoku:{ label:'道徳', limit:60 },
-  gaikoku:{ label:'外国語活動', limit:80, indent:true, noBreak:true },
-  tankyu:{ label:'総合的な学習の時間', limit:108, indent:true, noBreak:true },
+  // 字数は成績所見入力の Excel の基準（字数の欄の色が変わる字数）
+  sougou:{ label:'総合所見', limit:220 },
+  doutoku:{ label:'道徳', limit:100 },
+  gaikoku:{ label:'外国語活動', limit:100, indent:true, noBreak:true },
+  tankyu:{ label:'総合的な学習の時間', limit:100, indent:true, noBreak:true },
   free:{ label:'', limit:0 },
 };
 function snippet(text, idx, mlen){
@@ -837,52 +1014,51 @@ function checkText(text, field){
   const add = (lv, msg, sub='', fix=null, rg=null) => out.push({lv, msg, sub, fix, rg});
   if(!text.trim()) return out;
   const n = len(text);
-  if(F.limit && n > F.limit) add('error', `字数が${n - F.limit}字多いです（${n}／${F.limit}字）`);
+  if(F.limit && n > F.limit) add('error', `字数が${n - F.limit}字多いです（${n}／${F.limit}字）`, field==='sougou' ? 'Excel では、行動総評・学習総評と各教科の文を合わせて220字を超えると色が変わります。' : `Excel では${F.limit}字を超えると字数の欄の色が変わります。`);
   if(field==='doutoku' && !/^[ 　]*道徳/.test(text)) add('info', '「道徳では、」などで始めると、総合所見の文と区別しやすくなります。');
   if(field==='sougou'){
-    if(/道徳(では|の「)/.test(text)) add('info', '道徳の文は「道徳」のページで書きます。', '総合所見の欄は210字以内です。');
-    if(S().indentSougou && !text.startsWith('　')) add('warn', '冒頭の1字空けがありません。', '学級の設定で「1字空ける」にしています。', t=>'　'+t.replace(/^[ 　]+/,''));
-    if(!S().indentSougou && /^[ 　]/.test(text)) add('info', '冒頭が空白で始まっています。', '学級の設定では「1字空けない」にしています。', t=>t.replace(/^[ 　]+/,''));
+    if(/道徳(では|の「)/.test(text)) add('info', '道徳の文は「道徳」のページで書きます。', 'Excel でも、道徳は別のシート（後期道徳入力）です。');
   }
-  if(F.indent && !text.startsWith('　')) add('error', '冒頭を1字（全角スペース）空けてください。', '', t=>'　'+t.replace(/^[ 　]+/,''));
+  if(F.indent && !text.startsWith('　')) add('info', '参考（本校R8）：冒頭を1字（全角スペース）空けます。', '', t=>'　'+t.replace(/^[ 　]+/,''));
   if(/\r?\n/.test(text)) add(F.noBreak ? 'error' : 'warn', '改行が入っています。', F.noBreak ? 'この欄は改行しません。' : '', t=>t.replace(/\r?\n/g,''));
   if(/ /.test(text.replace(/^ +/,''))) add('warn', '半角スペースが入っています。', '', t=>t.replace(/(?!^) /g,''));
   if(/[A-Za-z0-9]/.test(text)) add('info', '半角英数字が入っています。', '全角にそろえる場合は修正してください（ALTなどはそのままで可）。');
   // 児童名
   for(const m of text.matchAll(/(さん|くん|君|ちゃん)(?=[はがのにをもと、。]|$)/g))
     add('warn', '児童名が入っていませんか？（所見に児童名は入れません）', snippet(text, m.index, m[0].length), null, [[m.index, m[0].length]]);
-  for(const r of R.banned) for(const m of text.matchAll(r.re)) add('error', r.msg, snippet(text,m.index,m[0].length)+'　'+esc(r.hint), null, [[m.index,m[0].length]]);
-  for(const r of R.soft) for(const m of text.matchAll(r.re)) add('warn', r.msg+' やわらかい表現の例：「'+esc(r.hint)+'」', snippet(text,m.index,m[0].length), null, [[m.index,m[0].length]]);
-  for(const r of R.caution){ const m = [...text.matchAll(r.re)][0]; if(m) add('info', esc(r.msg), snippet(text,m.index,m[0].length)); }
-  for(const r of R.notation){
-    const ms = [...text.matchAll(r.re)];
-    if(ms.length) add('warn', `表記：${esc(r.note)}（${esc(r.src)}）`, ms.slice(0,3).map(m=>snippet(text,m.index,m[0].length)).join('　'), t=>t.replace(r.re, r.to), ms.map(m=>[m.index,m[0].length]));
+  // 最終判断は Excel のチェッカー。先に Excel の語を見て、R8・表記の約束は重ならない所だけ「参考」として出す
+  excelIssues(text, field, out, add);
+  if(S().r8Check!==false){
+    for(const r of R.banned) for(const m of text.matchAll(r.re)) add('info', '参考（本校R8）：'+r.msg, snippet(text,m.index,m[0].length)+'　'+esc(r.hint), null, [[m.index,m[0].length]]);
+    for(const r of R.soft) for(const m of text.matchAll(r.re)) add('info', '参考（本校R8）：'+r.msg+' やわらかい表現の例：「'+esc(r.hint)+'」', snippet(text,m.index,m[0].length), null, [[m.index,m[0].length]]);
+    for(const r of R.caution){ const m = [...text.matchAll(r.re)][0]; if(m) add('info', '参考（本校R8）：'+esc(r.msg), snippet(text,m.index,m[0].length)); }
+    for(const r of R.notation){
+      const ms = [...text.matchAll(r.re)];
+      if(ms.length) add('info', `参考（${esc(r.src)}）：${esc(r.note)}`, ms.slice(0,3).map(m=>snippet(text,m.index,m[0].length)).join('　'), t=>t.replace(r.re, r.to), ms.map(m=>[m.index,m[0].length]));
+    }
   }
-  if(S().excelCheck!==false) excelIssues(text, field, out, add);
   const tail = text.trim().slice(-1);
   if(tail && tail!=='。') add('warn', '文末が「。」で終わっていません。');
   const ends = text.split('。').filter(s=>s.trim()).map(s=>s.slice(-4));
   for(let i=2;i<ends.length;i++) if(ends[i]===ends[i-1] && ends[i]===ends[i-2]){ add('info', `同じ語尾（〜${esc(ends[i])}。）が3回続いています。語尾に変化をつけると読みやすくなります。`); break; }
   return out;
 }
-// 成績所見入力の Excel のチェッカーで赤くなる語（ほかの赤ペンと重なる所は除く）
+// 成績所見入力の Excel のチェッカーで赤くなる語。Excel が最終判断なので、ここを主にする
 function excelIssues(text, field, out, add){
   const h = EXCEL.hits(text, out.flatMap(x=>x.rg||[]));
-  for(const x of h.fix){
-    const to = x.subj || x.pref;
-    add(/誤字|人権|配慮|商標/.test(x.cat) ? 'warn' : 'info', `Excel のチェッカー（${esc(x.cat||'確認')}）：「${esc(x.word)}」${to ? ` → ${esc(to)}` : ' を別の言い方に'}`,
-      snippet(text, x.at[0][0], x.word.length) + (x.subj ? '' : '　'+esc(x.advice)), x.subj ? t=>EXCEL.replaceAt(t, x.word, x.subj) : null, x.at);
+  for(const x of h.hit){
+    const to = x.auto || x.pref;
+    add(/誤字|人権|配慮|商標|保護者|育成/.test(x.cat) ? 'error' : 'warn', `Excel で赤くなります（${esc(x.cat||'確認')}）：「${esc(x.word)}」${to ? ` → 「${esc(to)}」` : ' → 別の言い方に'}`,
+      snippet(text, x.at[0][0], x.word.length) + (x.advice ? '　'+esc(x.advice) : ''), x.auto ? t=>EXCEL.replaceAt(t, x.word, x.auto) : null, x.at);
   }
-  if(h.ok.length) add('info', `Excel のチェッカーでは${h.ok.map(x=>`「${esc(x.word)}」`).join('')}も赤くなりますが、直さなくて大丈夫です。`, '本校のきまりに合った書き方か、たまたま同じ文字の並びです。');
-  const n = len(text);
-  if(field==='tankyu' && n>100 && n<=FIELDS.tankyu.limit) add('info', 'Excel では100字を超えると字数の色が変わります。', '本校のきまりの108字以内なので、このままで大丈夫です。');
+  for(const x of h.chance)
+    add('info', `Excel では「${esc(x.word)}」も赤くなります`, snippet(text, x.at[0][0], x.word.length) + '　別の言葉の一部なので、Excel でアラートが出ても、そのままにできます。', null, x.at);
 }
 function fixAll(text, field){
   let t = autoFix(text).text;
   const F = FIELDS[field];
   if(F.noBreak) t = t.replace(/\r?\n/g,'');
   if(F.indent) t = '　' + t.replace(/^[ 　]+/,'');
-  if(field==='sougou') t = S().indentSougou ? '　'+t.replace(/^[ 　]+/,'') : t.replace(/^[ 　]+/,'');
   return t.replace(/(?!^) /g,'');
 }
 function renderIssues(ul, text, field, onFix){
@@ -1042,10 +1218,10 @@ function fillSelect(sel, opts, keep=true){
 function autosize(ta){ ta.style.height='auto'; ta.style.height = ta.scrollHeight+'px'; }
 
 /* スロット（組み立て中の文） */
-const TYPE_LABEL = {open:'学習全体', subj:'', close:'今後の期待', moral:'道徳', g:'外国語'};
+const TYPE_LABEL = {open:'学習総評', koudou:'行動総評', subj:'', close:'今後の期待', moral:'道徳', g:'外国語'};
 function renderSlots(el, slots, onChange){
   if(!slots.length){ el.innerHTML = '<div class="empty">左の手順に沿って文を追加すると、ここに並びます。</div>'; return; }
-  el.innerHTML = slots.map((s,i)=>`<div class="slot"><span class="tag">${esc(s.type==='subj'?s.subj:TYPE_LABEL[s.type])}</span><textarea rows="1" data-i="${i}">${esc(s.text)}</textarea><div class="ops"><button class="btn sm quiet" data-up="${i}" title="上へ" aria-label="上へ">↑</button><button class="btn sm quiet" data-del="${i}" title="削除" aria-label="削除">×</button></div></div>`).join('');
+  el.innerHTML = slots.map((s,i)=>`<div class="slot"><span class="tag">${esc(s.type==='subj'?s.subj:s.area==='koudou'?TYPE_LABEL.koudou:TYPE_LABEL[s.type])}</span><textarea rows="1" data-i="${i}">${esc(s.text)}</textarea><div class="ops"><button class="btn sm quiet" data-up="${i}" title="上へ" aria-label="上へ">↑</button><button class="btn sm quiet" data-del="${i}" title="削除" aria-label="削除">×</button></div></div>`).join('');
   el.querySelectorAll('textarea').forEach(ta=>{ autosize(ta); ta.oninput=()=>{ slots[+ta.dataset.i].text = ta.value; autosize(ta); onChange(false); }; });
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ slots.splice(+b.dataset.del,1); onChange(true); });
   el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.up; if(i>0){ [slots[i-1],slots[i]]=[slots[i],slots[i-1]]; onChange(true);} });
@@ -1055,13 +1231,12 @@ function renderSlots(el, slots, onChange){
 const SG = { k:'all', item:null, src:'cs' };
 function sgSort(slots){
   const subjOrder = subjectsFor(S().grade);
-  const rank = s => s.type==='open'?0 : s.type==='subj'? 10+subjOrder.indexOf(s.subj) : s.type==='close'?100 : 200;
+  // Excel の列の順（行動総評 C → 学習総評 E（最後に今後の期待）→ 各教科）に並べる
+  const rank = s => s.type==='open' ? (s.area==='koudou' ? 0 : 1) : s.type==='close' ? 5 : s.type==='subj' ? 10+subjOrder.indexOf(s.subj) : 200;
   return slots.map((s,i)=>({s,i})).sort((a,b)=>rank(a.s)-rank(b.s) || a.i-b.i).map(x=>x.s);
 }
-function sgCompose(r){
-  const body = r.sougou.slots.map(s=>s.text.trim()).join('');
-  return (S().indentSougou && body ? '　' : '') + body;
-}
+// Excel の出力シートと同じく、列ごとの文をつなげたもの（行動総評・学習総評は「段落つける」）
+function sgCompose(r){ return EXCEL.columns(r.sougou.slots, S().indentSougou).map(x=>x.text).join(''); }
 function sgAddSlot(slot){
   const r = rec(); slot.text = autoFix(slot.text).text;
   if(slot.type==='moral') r.sougou.slots = r.sougou.slots.filter(s=>s.type!=='moral');
@@ -1075,7 +1250,8 @@ function sgRefresh(rebuild){
   if(!r.sougou.manual){ r.sougou.text = sgCompose(r); $('#sgFinal').value = r.sougou.text; }
   $('#sgManual').classList.toggle('hidden', !r.sougou.manual);
   const t = $('#sgFinal').value;
-  meters($('#sgMeters'), [{label:'総合所見', n:len(t), limit:210}]);
+  meters($('#sgMeters'), [{label:'総合所見', n:len(t), limit:FIELDS.sougou.limit}]);
+  if(t.trim()) $('#sgMeters').insertAdjacentHTML('beforeend', `<p class="sheet-note">教科の文に使えるのは、あと <b>${Math.max(0, FIELDS.sougou.limit-len(t))}字</b>（Excel で教科の文と合わせて${FIELDS.sougou.limit}字）。</p>`);
   const list = renderIssues($('#sgIssues'), t, 'sougou', sgApply);
   renderSheet($('#sgSheet'), t, 'sougou', list);
   setPane('sg', r.sougou.manual ? 'edit' : PANE.sg);
@@ -1103,11 +1279,15 @@ function sgApply(fix){
 function sgSetManual(text){ const r=rec(); r.sougou.text=text; r.sougou.manual=true; $('#sgFinal').value=text; sgRefresh(false); }
 
 function sgInitControls(){
-  fillSelect($('#openSel'), P.openings.map(g=>({group:g.group, items:g.items.map(t=>({v:t,t}))})));
+  const isK = g => /^行動面/.test(g.group);
+  fillSelect($('#openSel'), P.openings.filter(g=>!isK(g)).map(g=>({group:g.group, items:g.items.map(t=>({v:t,t}))})));
+  fillSelect($('#koudouSel'), P.openings.filter(isK).flatMap(g=>g.items.map(t=>({v:t,t}))));
+  $('#koudouAdd').onclick = ()=>sgAddSlot({type:'open', area:'koudou', text:$('#koudouSel').value});
+  $('#koudouFreeAdd').onclick = ()=>{ const v=$('#koudouFree').value.trim(); if(v){ sgAddSlot({type:'open', area:'koudou', text:v.endsWith('。')?v:v+'。'}); $('#koudouFree').value=''; } };
   fillSelect($('#closeSel'), P.closings.map(t=>({v:t,t})));
   fillSelect($('#prefixSel'), PREFIXES.map(p=>({v:p.id,t:'書き出し：'+p.label})));
-  $('#openAdd').onclick = ()=>{ const o = $('#openSel').selectedOptions[0]; sgAddSlot({type:'open', text:$('#openSel').value, area:/^行動面/.test(o?.parentElement.label||'') ? 'koudou' : 'gakushu'}); };
-  $('#openFreeAdd').onclick = ()=>{ const v=$('#openFree').value.trim(); if(v){ sgAddSlot({type:'open', text:v.endsWith('。')?v:v+'。'}); $('#openFree').value=''; } };
+  $('#openAdd').onclick = ()=>sgAddSlot({type:'open', area:'gakushu', text:$('#openSel').value});
+  $('#openFreeAdd').onclick = ()=>{ const v=$('#openFree').value.trim(); if(v){ sgAddSlot({type:'open', area:'gakushu', text:v.endsWith('。')?v:v+'。'}); $('#openFree').value=''; } };
   $('#closeAdd').onclick = ()=>sgAddSlot({type:'close', text:$('#closeSel').value});
   $('#subjSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; $('#unitIn').value=''; delete $('#prefixSel').dataset.touched; sgAreas(); sgPreview(); };
   $('#areaSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; sgItems(); };
@@ -1125,13 +1305,13 @@ function sgInitControls(){
   $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; sgRefresh(true); };
   // 道徳
   $('#moralSel').onchange = moralPreview; $('#moralUnit').oninput = moralPreview; $('#moralTpl').onchange = moralPreview;
-  $('#moralPreview').oninput = ()=>{ $('#moralPrevCount').textContent = len($('#moralPreview').value)+'字／60字'; };
+  $('#moralPreview').oninput = ()=>{ $('#moralPrevCount').textContent = len($('#moralPreview').value)+'字／'+FIELDS.doutoku.limit+'字'; };
   fillSelect($('#moralTpl'), P.moralTemplates.map((t,i)=>({v:i, t:'文型：'+t.label})));
   $('#moralSet').onclick = ()=>{ const v=$('#moralPreview').value.trim(); if(v){ const r=rec(); r.doutoku.text=autoFix(v).text; mrRefresh(); toast('道徳の文にしました'); } };
   $('#mrFinal').oninput = ()=>{ rec().doutoku.text = $('#mrFinal').value; mrRefresh(); };
   $('#mrFix').onclick = ()=>{ const r=rec(); const b=r.doutoku.text, a=fixAll(b,'doutoku'); if(a===b) return toast('修正する表記はありませんでした'); r.doutoku.text=a; mrRefresh(); toast('表記を修正しました'); };
   $('#mrCopy').onclick = ()=>copyText(rec().doutoku.text);
-  $('#mrCopyAll').onclick = ()=>{ const r=rec(); const all=(r.sougou.text||'')+(r.doutoku.text||''); copyText(all); if(len(all)>270) toast(`合計${len(all)}字です（270字を超えています）`); };
+  $('#mrCopyAll').onclick = ()=>{ const r=rec(); const all=(r.sougou.text||'')+(r.doutoku.text||''); copyText(all); };
   $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; mrRefresh(); };
 }
 // 2回押しで確定する簡易確認（ダイアログを使わない）
@@ -1184,7 +1364,7 @@ function renderShushi(subj, g){
   const gl = nierKey(subj,g).length===2 ? `第${nierKey(subj,g)[0]}・${nierKey(subj,g)[1]}学年` : `第${nierKey(subj,g)}学年`;
   $('#shushiBox').querySelector('summary').textContent = `${subj}（${gl}）の「評価の観点及びその趣旨」を見る`;
   $('#shushiBody').innerHTML = ['知','思','態'].filter(k=>sh[k]).map(k=>`<dt><span class="kt k-${k}">${k}</span>${names[k]}</dt><dd>${esc(sh[k].replace(/，/g,'、'))}</dd>`).join('')
-    + '<dd style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">出典：国立教育政策研究所「「指導と評価の一体化」のための学習評価に関する参考資料（小学校）」（改善等通知 別紙４）</dd>';
+    + '<dd style="margin:8px 0 0;font-size:14px;color:var(--muted)">出典：国立教育政策研究所「「指導と評価の一体化」のための学習評価に関する参考資料（小学校）」（改善等通知 別紙４）</dd>';
 }
 function sgCurItems(){
   const subj = $('#subjSel').value, g = S().grade, v = $('#areaSel').value;
@@ -1236,11 +1416,11 @@ function sgPreview(){
 function mrRefresh(){
   const r = rec(); const t = r.doutoku.text||'';
   if($('#mrFinal').value !== t) $('#mrFinal').value = t;
-  meters($('#mrMeters'), [{label:'道徳', n:len(t), limit:60}]);
+  meters($('#mrMeters'), [{label:'道徳', n:len(t), limit:FIELDS.doutoku.limit}]);
   const list = renderIssues($('#mrIssues'), t, 'doutoku', fix=>{ r.doutoku.text = fix(r.doutoku.text); mrRefresh(); });
   renderSheet($('#mrSheet'), t, 'doutoku', list);
   const a = len(r.sougou.text||''), b = len(t), all = a+b;
-  $('#mrAll').innerHTML = `あゆみの欄では <b>総合所見 ${a}字</b> ＋ <b>道徳 ${b}字</b> ＝ <b style="color:${all>270?'var(--shu)':'inherit'}">合計 ${all}／270字</b>${all>270?'（超えています）':''}`;
+  $('#mrAll').innerHTML = `Excel では、道徳は総合所見とは別のシート（後期道徳入力）に入れます。`;
   EXCEL.render($('#mrExcel'), [{name:'道徳', sheet:'後期道徳入力', col:'C', text:EXCEL.clean(t)}], {term:S().term});
   saveDB(); afterChange();
 }
@@ -1252,7 +1432,7 @@ function moralPreview(){
   const tpl = P.moralTemplates[+$('#moralTpl').value || 0].t;
   const unit = $('#moralUnit').value.trim();
   const text = autoFix(tpl.replace('{前置き}', unit ? `道徳の「${unit.replace(/^「|」$/g,'')}」では、` : '道徳では、').replace('{価値}', P.moralValues[m.key] || m.key)).text;
-  $('#moralPreview').value = text; $('#moralPrevCount').textContent = len(text)+'字／60字';
+  $('#moralPreview').value = text; $('#moralPrevCount').textContent = len(text)+'字／'+FIELDS.doutoku.limit+'字';
 }
 
 /* ================= 外国語活動 ================= */
@@ -1267,7 +1447,7 @@ function gkRefresh(rebuild){
   if(!r.gaikoku.manual){ r.gaikoku.text = gkCompose(r); $('#gkFinal').value = r.gaikoku.text; }
   $('#gkManual').classList.toggle('hidden', !r.gaikoku.manual);
   const t = $('#gkFinal').value;
-  meters($('#gkMeters'), [{label:'外国語活動', n:len(t), limit:80}]);
+  meters($('#gkMeters'), [{label:'外国語活動', n:len(t), limit:FIELDS.gaikoku.limit}]);
   const list = renderIssues($('#gkIssues'), t, 'gaikoku', fix=>gkSetManual(fix($('#gkFinal').value)));
   renderSheet($('#gkSheet'), t, 'gaikoku', list);
   setPane('gk', r.gaikoku.manual ? 'edit' : PANE.gk);
@@ -1327,7 +1507,7 @@ function tkRefresh(rebuild){
   $('#tkManual').classList.toggle('hidden', !r.tankyu.manual);
   $('#tkUnitShow').textContent = r.tankyu.unit ? `学習活動：「${r.tankyu.unit.replace(/^「|」$/g,'')}」` : '';
   const t = $('#tkFinal').value;
-  meters($('#tkMeters'), [{label:'総合的な学習の時間', n:len(t), limit:108}]);
+  meters($('#tkMeters'), [{label:'総合的な学習の時間', n:len(t), limit:FIELDS.tankyu.limit}]);
   const list = renderIssues($('#tkIssues'), t, 'tankyu', fix=>tkSetManual(fix($('#tkFinal').value)));
   renderSheet($('#tkSheet'), t, 'tankyu', list);
   // C列=単元名、D列=非表示の列、E列=所見。まとめて貼れるようにタブで区切る
@@ -1359,24 +1539,23 @@ function tkLoad(){
 const AI = { dirty:false };
 const FIELD_SPEC = {
   sougou: g => [
-    `欄：総合所見（210字以内。あゆみでは道徳60字と同じ欄に入れる。道徳の文はここでは書かない）`,
-    `構成：①学習全体の様子 → ②学習面（2〜3教科を目安に、次の教科順で具体的に：${subjectsFor(g).join('、')}）→ ③今後の期待。`,
-    `文の中の教科名は「国語科では、」のように「〜科」をつけて書く（理科はそのまま）。`,
-    `行動面を入れるかどうかは任意。学習状況にAやCがある教科・観点は、なるべくその内容に触れる。`,
-    S().indentSougou ? `冒頭を全角スペースで1字空ける。` : `冒頭は空けない。`,
+    `欄：総合所見のうち、担任が書く行動総評と学習総評（各教科の文は教科担任が書き、合わせて${FIELDS.sougou.limit}字以内。道徳の文はここでは書かない）`,
+    `構成：①行動総評（行動面の様子）と ②学習総評（学習全体の様子。最後に今後の期待）の2つに分けて書く。教科ごとの文は書かない。`,
+    `字数の目安：行動総評と学習総評を合わせて100字程度（残りは教科担任が書く教科の文に使う）。`,
+    S().indentSougou ? `行動総評・学習総評とも、冒頭を全角スペースで1字空ける。` : `冒頭は空けない。`,
   ],
   doutoku: g => [
-    `欄：道徳の所見（60字以内。あゆみでは総合所見のあとに続けて同じ欄に入れる）`,
+    `欄：道徳の所見（${FIELDS.doutoku.limit}字以内）`,
     `「道徳では、」または「道徳の「教材名」では、」で始める。`,
     `道徳は数値で評価しない。「一面的な見方から多面的・多角的な見方へ発展しているか」「道徳的価値の理解を自分自身との関わりの中で深めているか」の視点で書き、人格そのものを評価しない。`,
   ],
   gaikoku: g => [
-    `欄：外国語活動（80字以内）`,
+    `欄：外国語活動（${FIELDS.gaikoku.limit}字以内）`,
     g<=2 ? `1・2年なので、外国語活動や国際理解活動の様子を書く。` : `聞くこと・話すこと［やり取り］・話すこと［発表］の様子や、コミュニケーションへの態度を書く。`,
     `冒頭を全角スペースで1字空ける。改行しない。`,
   ],
   tankyu: g => [
-    `欄：総合的な学習の時間の所見（108字以内）`,
+    `欄：総合的な学習の時間の所見（${FIELDS.tankyu.limit}字以内）`,
     `観点をもとに、課題・取り組み・活動の様子・成長の様子を具体的に書く（探究の過程：課題の設定→情報の収集→整理・分析→まとめ・表現）。`,
     `冒頭を全角スペースで1字空ける。改行しない。`,
   ],
@@ -1406,7 +1585,7 @@ function buildPrompt(){
   L.push('## 条件');
   L.push(`- 学年：小学校${g}年／時期：${S().term}`);
   FIELD_SPEC[field](g).forEach(x=>L.push('- '+x));
-  L.push(`- 字数：${limit}字以内（句読点・空白を含む）。改行しない。`);
+  L.push(field==='sougou' ? `- 字数：行動総評と学習総評のそれぞれを、改行しない1つの文章にする。` : `- 字数：${limit}字以内（句読点・空白を含む）。改行しない。`);
   L.push('');
   L.push('## 書き方の決まり（本校）');
   L.push('- 所見は「事実＋評価」を簡潔に伝える。資質・能力（知識・技能／思考・判断・表現／主体的に学習に取り組む態度）をもとに書く。');
@@ -1420,6 +1599,7 @@ function buildPrompt(){
     const items = [...new Set(R.notation.filter(r=>r.src!=='句読点').map(r=>r.note.replace(/^→\s*/,'')))];
     L.push('- 表記：読点は「、」、句点は「。」。次の表記に統一する：' + items.join('／'));
     L.push('- 補助動詞はひらがな（〜していく／〜してみる）。');
+    L.push('- 成績所見入力のチェッカーに合わせて、次のように書く：かかわる／気付く／分かる／ふれる／ふれあい／見付ける／だれ／言葉づかい／たくさん／ため（「為」は使わない）／〜のこと・すること（「事」は使わない）／〜するとき（「時」は使わない）。「！」「？」は使わない。');
   }
   L.push('');
   if(memo){ L.push('## 児童の様子（事実のメモ）'); L.push(memo + unit); L.push(''); }
@@ -1427,7 +1607,7 @@ function buildPrompt(){
   if(draft){ L.push('## 下書き'); L.push(draft); L.push(''); }
   if(purpose==='draft' && !memo) L.push('（※児童の様子のメモが空です。メモを書いてからコピーしてください）', '');
   L.push('## 出力');
-  L.push(purpose==='variants' ? '案を3つ、番号をつけて出力し、それぞれの字数を（ ）で添えてください。説明は不要です。' : '所見の文だけを出力し、最後に字数を（ ）で添えてください。説明は不要です。');
+  L.push(purpose==='variants' ? '案を3つ、番号をつけて出力し、それぞれの字数を（ ）で添えてください。説明は不要です。' : (field==='sougou' ? '「【行動総評】」「【学習総評】」の見出しをつけて、それぞれ文だけを出力し、字数を（ ）で添えてください。説明は不要です。' : '所見の文だけを出力し、最後に字数を（ ）で添えてください。説明は不要です。'));
   return L.join('\n');
 }
 function aiRefresh(force){
@@ -1479,7 +1659,8 @@ function ckInit(){
   $('#ckText').oninput = ckRefresh; $('#ckField').onchange = ckRefresh;
   $('#ckFix').onclick = ()=>{ const f=$('#ckField').value; const b=$('#ckText').value; const a = f==='free' ? autoFix(b).text : fixAll(b,f); $('#ckText').value=a; ckRefresh(); toast(a===b?'修正する表記はありませんでした':'修正しました'); };
   $('#ckCopy').onclick = ()=>copyText($('#ckText').value);
-  $('#ruleList').innerHTML = '<ul>'+R.notation.map(r=>`<li>${esc(r.note)}（${esc(r.src)}）</li>`).join('')+'</ul><p>要確認（自動修正しない）：</p><ul>'+R.caution.map(r=>`<li>${esc(r.msg)}</li>`).join('')+'</ul>';
+  const xl = EXCEL.autoList ? EXCEL.autoList() : [];
+  $('#ruleList').innerHTML = '<p>Excel のチェッカーに合わせて直すもの：</p><ul>'+xl.map(([w,t])=>`<li>${esc(w)} → ${esc(t)}</li>`).join('')+'</ul><p>このアプリの書き方の約束：</p><ul>'+R.notation.map(r=>`<li>${esc(r.note)}（${esc(r.src)}）</li>`).join('')+'</ul><p>要確認（自動修正しない）：</p><ul>'+R.caution.map(r=>`<li>${esc(r.msg)}</li>`).join('')+'</ul>';
 }
 
 /* ================= 状態・設定 ================= */
@@ -1491,10 +1672,19 @@ function status(text, field){
 function settingsInit(){
   $('#indentSougou').checked = S().indentSougou;
   $('#indentSougou').onchange = ()=>{ S().indentSougou = $('#indentSougou').checked; saveDB(); sgRefresh(true); };
-  $('#excelCheck').onchange = ()=>{ S().excelCheck = $('#excelCheck').checked; saveDB(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); ckRefresh(); $('#kSubj').dispatchEvent(new Event('recheck')); };
+  const recheck = ()=>{ sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); ckRefresh(); $('#kSubj').dispatchEvent(new Event('recheck')); };
+  $('#r8Check').onchange = ()=>{ S().r8Check = $('#r8Check').checked; saveDB(); recheck(); };
+  const showCount = ()=>{ $('#xlCount').textContent = EXCEL.count(); $('#xlReset').disabled = !DB.excelWords; };
+  $('#xlLoad').onclick = ()=>{
+    const list = EXCEL.parseSheet($('#xlPaste').value);
+    if(list.length<10) return toast('「入力規則」シートの A〜E列を貼り付けてください');
+    DB.excelWords = list; EXCEL.setWords(list); saveDB(); showCount(); $('#xlPaste').value = ''; recheck(); toast(`${EXCEL.count()}語を読み込みました`);
+  };
+  $('#xlReset').onclick = ()=>{ delete DB.excelWords; EXCEL.setWords(window.EXCEL_WORDS); saveDB(); showCount(); recheck(); toast('最初の語に戻しました'); };
+  showCount();
   $('#newAll').onclick = ()=>{
     if(!confirmInline('#newAll')) return;
-    DB.draft = {}; saveDB(); loadStudent(); switchTab('sougou'); toast('文を消しました。次の児童を書けます');
+    DB.draft = {}; saveDB(); loadStudent(); switchTab('home'); toast('文を消しました。次の児童を書けます');
   };
 }
 
@@ -1510,8 +1700,9 @@ function initPanes(){
 }
 function stepMarks(r){
   const has = t => r.sougou.slots.some(s=>s.type===t);
-  $('#stp1').classList.toggle('done', has('open')); $('#stp2').classList.toggle('done', has('subj'));
-  $('#stp3').classList.toggle('done', has('close'));
+  const open = a => r.sougou.slots.some(s=>s.type==='open' && (s.area==='koudou')===(a==='koudou'));
+  $('#stp1').classList.toggle('done', open('koudou')); $('#stp2').classList.toggle('done', open('gakushu'));
+  $('#stp3').classList.toggle('done', has('close')); $('#stpSubj').classList.toggle('done', has('subj'));
 }
 function tabMarks(){
   const r = rec();
@@ -1521,11 +1712,35 @@ function tabMarks(){
   ['#sgWho','#mrWho','#gkWho','#tkWho'].forEach(s=>$(s).textContent = who);
 }
 function afterChange(){ tabMarks(); }
-function switchTab(name){
+const TABS = ['home','sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'];
+// push=false は、ブラウザの「戻る」で来たとき
+function switchTab(name, push=true){
+  if(!TABS.includes(name)) name = 'home';
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+name));
+  document.body.classList.toggle('at-home', name==='home');
   if(name==='ai') aiRefresh(true);
+  if(name==='home') homeRefresh();
+  if(push && location.hash.slice(1)!==name) history.pushState(null, '', '#'+name);
+  document.dispatchEvent(new CustomEvent('tabshown', {detail:name}));
   window.scrollTo({top:0});
+}
+// トップのカードに、書きかけの字数と赤ペンの様子を出す
+function homeRefresh(){
+  const r = rec(), g = S().grade;
+  $('#homeCtx').textContent = `${g}年・${S().term}`;
+  const lim = Object.fromEntries(['sougou','doutoku','gaikoku','tankyu'].map(k=>[k, FIELDS[k].limit]));
+  const txt = {sougou:r.sougou.text, doutoku:r.doutoku.text, gaikoku:r.gaikoku.text, tankyu:r.tankyu.text};
+  for(const k in lim){
+    const el = document.querySelector(`[data-st="${k}"]`), t = txt[k]||'', st = status(t, k);
+    el.className = 'mode-s ' + st;
+    el.textContent = !t.trim() ? '' : `書きかけ ${len(t)}／${lim[k]}字` + (st==='err' ? '・要修正あり' : st==='warn' ? '・注意あり' : '');
+  }
+  const sets = DB.kyouka?.sets || {}, pre = `${g}|${S().term}|`;
+  const made = Object.keys(sets).filter(k=>k.startsWith(pre) && sets[k].length).map(k=>`${k.slice(pre.length)} ${sets[k].length}`);
+  const ks = document.querySelector('[data-st="kyouka"]'); ks.className = 'mode-s ok'; ks.textContent = made.length ? `つくったパターン：${made.join('・')}` : '';
+  const gk = document.querySelector('[data-go="gaikoku"]');
+  gk.classList.toggle('off', g>4); gk.querySelector('.mode-d').textContent = g>4 ? '5・6年は「外国語」が教科です（教科担任で書きます）。' : '1〜4年。領域別の目標から書きます。';
 }
 function loadStudent(){
   rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
@@ -1537,19 +1752,20 @@ function loadStudent(){
 function boot(){
   fillSelect($('#grade'), [1,2,3,4,5,6].map(g=>({v:g,t:g+'年'})));
   $('#grade').value = S().grade; $('#term').value = S().term;
-  $('#indentSougou').checked = S().indentSougou; $('#excelCheck').checked = S().excelCheck!==false;
+  $('#indentSougou').checked = S().indentSougou; $('#r8Check').checked = S().r8Check!==false;
   sgOnGrade(); loadStudent();
 }
 function init(){
   loadDB();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-  $('#grade').onchange = ()=>{ S().grade = +$('#grade').value; saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); };
-  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); };
+  $('#grade').onchange = ()=>{ S().grade = +$('#grade').value; saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); homeRefresh(); };
+  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); homeRefresh(); };
   initPanes();
   sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit();
   boot();
-  const h = location.hash.slice(1);
-  if(['sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'].includes(h)) switchTab(h);
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));
+  window.addEventListener('popstate', ()=>switchTab(location.hash.slice(1), false));
+  switchTab(location.hash.slice(1), false);
 }
 init();
 </script>
