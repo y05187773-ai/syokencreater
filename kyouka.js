@@ -89,6 +89,7 @@
     return `<div class="pat on" data-p="${p.id}"><div class="pat-h"><span class="mark">${m}</span><b>パターン${m}を書き換え中</b><span class="sp"></span><button type="button" class="btn sm" data-a="close">閉じる</button></div>
       <div class="pat-g">${KS.map(k=>`<div role="group" aria-label="${K_NAME[k]}の評価"><span title="${K_NAME[k]}">${k}</span>${['A','B','C'].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${p.c[k]===v}">${v}</button>`).join('')}</div>`).join('')}</div>
       <textarea aria-label="パターン${m}の文" placeholder="このパターンの所見を書く">${esc(p.text)}</textarea>
+      <div class="ends" role="group" aria-label="文末"></div>
       <div class="pat-f"><span class="cnt"></span><span class="sp"></span>
         <button type="button" class="btn sm quiet" data-a="up" ${i?'':'disabled'}>↑ 上へ</button><button type="button" class="btn sm quiet" data-a="down" ${i<pats().length-1?'':'disabled'}>↓ 下へ</button>
         <button type="button" class="btn sm quiet" data-a="dup">複製</button><button type="button" class="btn sm quiet danger" data-a="del">削除</button>${copy}</div>
@@ -151,6 +152,9 @@
     const n = len(p.text.trim()), c = el.querySelector('.cnt'), ul = el.querySelector('.issues'), list = checkText(p.text,'free');
     c.textContent = n+'字'; c.classList.toggle('long', n>60);
     if(!ul){ const w = list.filter(x=>x.lv!=='info' || x.fix).length; el.querySelector('.pat-w').textContent = w ? `赤ペン ${w}` : ''; return; }
+    const now = endingChoices(p.text, KS.some(k=>p.c[k]==='C')), eb = el.querySelector('.ends');
+    eb.innerHTML = now.length>1 || (now.length && now[0].text!==p.text.trimEnd()) ? '<b>文末</b>'+now.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${x.text===p.text.trimEnd()}">${esc(x.label)}</button>`).join('') : '';
+    eb.querySelectorAll('button').forEach(b=>b.onclick=()=>{ keep('文末の変更'); p.text = now[+b.dataset.i].text; saveDB(); render(); $(`#kPats .pat.on .ends [data-i="${b.dataset.i}"]`)?.focus({preventScroll:true}); });
     ul.innerHTML = list.map((x,i)=>`<li class="issue ${x.lv}"><span class="lv">${{error:'要修正',warn:'注意',info:'確認'}[x.lv]}</span><div class="body">${x.msg}${x.sub?`<div class="sub">${x.sub}</div>`:''}</div>${x.fix?`<button type="button" class="btn sm" data-fix="${i}">直す</button>`:''}</li>`).join('');
     ul.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>{ keep('赤ペンの修正'); p.text = list[+b.dataset.fix].fix(p.text); saveDB(); render(); });
   }
@@ -264,7 +268,7 @@
   /* ---------------- まとめてつくる（1画面に1つずつ選ぶ） ---------------- */
   // 学年 → 単元・領域 → 文を確かめる、の順。文は下の「文を加える」と同じ関数でつくる（書き方のきまりは変えない）
   const ANY = 'どの単元でも使える文';
-  let bulk = null;   // {step, grades, units, vals, off:入れない文, pickAt:{単元|観点: 候補の番号}}
+  let bulk = null;   // {step, grades, units, vals, off:入れない文, pickAt:{単元|観点: 候補の番号}, end:{評価 または 文のid: 文末のid}, open:文末を選んでいるところ}
   // 同じ文のもとを使う学年だけを、いっしょにつくれるようにする（家庭科の5・6年など）
   const sameBand = () => [1,2,3,4,5,6].filter(g=>subjectsFor(g).includes(subj()) && currKey(subj(),g)===currKey(subj(),S().grade));
   const setOf = g => (store().sets[`${g}|${S().term}|${subj()}`] ??= []);
@@ -288,7 +292,8 @@
     return bulk.units.flatMap(unit=>KS.map(k=>{
       const all = candidates(unit, k, g), at = (bulk.pickAt[unit+'|'+k]||0) % (all.length||1), c = all[at];
       return c && {unit, k, more:all.length>1, items:['A','B','C'].filter(v=>bulk.vals.includes(v) && !(v==='A' && noA(g)))
-        .map(v=>({id:[unit,k,v].join('|'), v, text:autoFix(prefix(unit)+c.make(v)).text}))};
+        .map(v=>{ const id = [unit,k,v].join('|'), text = autoFix(prefix(unit)+c.make(v)).text, ends = endingChoices(text, v==='C');
+          return {id, v, ends, text:(ends.find(e=>e.id===(bulk.end[id] ?? bulk.end[v])) || {text}).text}; })};
     }).filter(Boolean));
   }
   // つくる分だけを学年ごとに。同じ文がもうあるときは入れない
@@ -298,7 +303,7 @@
       return {g, list:bulkRows(g).flatMap(r=>r.items.filter(x=>!bulk.off.has(x.id) && !seen.has(x.text) && seen.add(x.text)).map(x=>({c:{[r.k]:x.v}, text:x.text, area:areas().includes(r.unit) ? r.unit : undefined})))};
     });
   }
-  function bulkOpen(){ bulk = {step:0, grades:[S().grade], units:[], vals:['A','B','C'], off:new Set(), pickAt:{}}; bulkDraw(true); }
+  function bulkOpen(){ bulk = {step:0, grades:[S().grade], units:[], vals:['A','B','C'], off:new Set(), pickAt:{}, end:{}, open:null}; bulkDraw(true); }
   function bulkClose(){ bulk = null; $('#kBulk').classList.add('hidden'); $('#kWork').classList.remove('hidden'); }
   function bulkDraw(top){
     const steps = bulkSteps(), [name] = steps[bulk.step], el = $('#kBulk');
@@ -316,12 +321,18 @@
     } else {
       const plan = bulkPlan(), n = plan.reduce((a,x)=>a+x.list.length, 0), h = head(), ks = subjKa(subj()), u = $('#kUnit').value.trim();
       const shown = new Set(), everywhere = t => bulk.grades.every(g=>setOf(g).some(p=>p.text===t));
+      const names = v => END_NAMES[v==='C' ? 'c' : 'pos'];
+      const endRow = (key, list, on) => `<div class="ends" role="group" aria-label="文末">${list.map(([id,t])=>`<button type="button" data-b="${esc(`end:${id}:${key}`)}" aria-pressed="${on===id}">${esc(t)}</button>`).join('')}</div>`;
       q = '入れない文は、押して外します';
       const heads = [['subj',`${ks}では、`],...(areas().length ? [['area',`${ks}の〈領域〉の学習では、`]] : []),...(u ? [['unit', prefixOf('unit')]] : [])];
       body = `<div class="bk-set"><div><b>書き出し</b><div class="pick">${heads.map(([m,t])=>`<button type="button" data-b="head:${m}" aria-pressed="${h.mode===m}">${esc(t)}</button>`).join('')}</div></div>
-        <div><b>評価</b><div class="pick">${['A','B','C'].map(v=>`<button type="button" data-b="val:${v}" aria-pressed="${bulk.vals.includes(v)}" ${v==='A' && bulk.grades.every(g=>noA(g)) ? 'disabled' : ''}>${v}</button>`).join('')}</div></div></div>`
+        <div><b>評価</b><div class="pick">${['A','B','C'].map(v=>`<button type="button" data-b="val:${v}" aria-pressed="${bulk.vals.includes(v)}" ${v==='A' && bulk.grades.every(g=>noA(g)) ? 'disabled' : ''}>${v}</button>`).join('')}</div></div>
+        <div><b>文末（評価ごとにまとめて）</b><div class="pick">${bulk.vals.slice().sort().map(v=>`<button type="button" data-b="open:${v}" aria-expanded="${bulk.open===v}">${v}：${esc(names(v).find(([id])=>id===bulk.end[v])?.[1] || 'おまかせ')}</button>`).join('')}</div>
+          ${bulk.vals.includes(bulk.open) ? endRow(bulk.open, [['','おまかせ'],...names(bulk.open)], bulk.end[bulk.open]||'')+'<p class="lead" style="margin:0">その文末にできない文は、そのまま残します。</p>' : ''}</div></div>`
         + bulkRows(bulk.grades.at(-1)).map((r,i,a)=>`${i && a[i-1].unit===r.unit ? '' : `<h3 class="bk-u">${esc(r.unit)}</h3>`}<div class="bk-r"><div class="bk-rh"><b>${K_NAME[r.k]}</b>${r.more ? `<button type="button" class="btn sm" data-b="other:${esc(r.unit+'|'+r.k)}">別の文にする</button>` : ''}</div>
-          ${r.items.map(x=>{ const dup = everywhere(x.text) ? 'もうあります' : shown.has(x.text) ? '上と同じ文' : '', l = len(x.text); if(!bulk.off.has(x.id)) shown.add(x.text); return card('item:'+x.id, `<span class="bk-v">${r.k}${x.v}</span><span class="bk-t">${esc(x.text)}</span><span class="cnt${l>60?' long':''}">${dup || l+'字'}</span>`, !dup && !bulk.off.has(x.id), dup ? 'disabled' : ''); }).join('')}</div>`).join('');
+          ${r.items.map(x=>{ const dup = everywhere(x.text) ? 'もうあります' : shown.has(x.text) ? '上と同じ文' : '', l = len(x.text); if(!bulk.off.has(x.id)) shown.add(x.text); const c = card('item:'+x.id, `<span class="bk-v">${r.k}${x.v}</span><span class="bk-t">${esc(x.text)}</span><span class="cnt${l>60?' long':''}">${dup || l+'字'}</span>`, !dup && !bulk.off.has(x.id), dup ? 'disabled' : '');
+            return `<div class="bk-i">${c}${x.ends.length>1 ? `<button type="button" class="btn sm" data-b="${esc('open:'+x.id)}" aria-expanded="${bulk.open===x.id}" aria-label="${r.k}${x.v}の文末を選ぶ">文末</button>` : ''}</div>`
+              + (bulk.open===x.id ? endRow(x.id, x.ends.map(e=>[e.id,e.label]), x.ends.find(e=>e.text===x.text)?.id) : ''); }).join('')}</div>`).join('');
       next = `<button type="button" class="btn primary" data-b="make" ${n?'':'disabled'}>${n ? (plan.length>1 ? `${plan.map(x=>`${x.g}年に${x.list.length}個`).join('、')}つくる` : `${n}個つくる`) : 'つくる文がありません'}</button>`;
     }
     el.innerHTML = `<div class="bk-top"><button type="button" class="btn" data-b="${bulk.step ? 'back' : 'close'}">${bulk.step ? '← 前へ' : '← やめる'}</button><b>${esc(subj())}のパターンをまとめてつくる</b></div>
@@ -347,9 +358,13 @@
     if(a==='grades'){ bulk.grades = v.split(',').map(Number); bulk.step++; return bulkDraw(true); }
     const flip = (list,x) => list.includes(x) ? list.filter(y=>y!==x) : [...list,x];
     if(a==='unit'){ const us = bulkUnits(); bulk.units = flip(bulk.units, us[+v]).sort((x,y)=>us.indexOf(x)-us.indexOf(y)); }
+    if(a==='open') bulk.open = bulk.open===v ? null : v;
+    if(a==='end'){ const j = v.indexOf(':'), id = v.slice(0,j), at = v.slice(j+1);
+      if(id) bulk.end[at] = id; else delete bulk.end[at];
+      if(at.length===1) for(const x of Object.keys(bulk.end)) if(x.endsWith('|'+at)) delete bulk.end[x]; }   // まとめて選び直したら、1文ずつの選択より優先する
     if(a==='val') bulk.vals = flip(bulk.vals, v);
     if(a==='head'){ head().mode = v; saveDB(); renderHead(); showUnit(); renderItems(); }
-    if(a==='other') bulk.pickAt[v] = (bulk.pickAt[v]||0)+1;
+    if(a==='other'){ bulk.pickAt[v] = (bulk.pickAt[v]||0)+1; for(const x of Object.keys(bulk.end)) if(x.startsWith(v+'|')) delete bulk.end[x]; }
     if(a==='item'){ if(!bulk.off.delete(v)) bulk.off.add(v); }
     bulkDraw(); [...$('#kBulk').querySelectorAll('[data-b]')].find(x=>x.dataset.b===key)?.focus({preventScroll:true});
   };

@@ -485,6 +485,15 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .bk-v{font-weight:700;color:var(--ai);white-space:nowrap}.bk-t{flex:1}.bk-c .cnt{white-space:nowrap}
 .bk-foot{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--desk);border-top:2px solid var(--edge)}
 .bk-foot .btn{min-width:min(320px,100%);min-height:56px;font-size:18px}
+/* 文末を選ぶ */
+.ends{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
+.ends>b{font-size:16px;margin-right:4px}
+.ends button{min-height:44px;padding:4px 12px;border:2px solid var(--edge-2);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.ends button:hover{border-color:var(--edge)}
+.ends button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink);font-weight:700}
+.bk-i{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}.bk-r .bk-i .bk-c{margin:0;flex:1;width:auto;min-width:0}
+.bk-i>.btn{flex:none}
+@media (max-width:640px){.bk-i{flex-wrap:wrap}.bk-r .bk-i .bk-c{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -1197,6 +1206,48 @@ const PREFIXES = [
   {id:'unit', label:'「単元」の学習では、', f:(s,u)=>u?`「${u}」の学習では、`:''},
   {id:'none', label:'書き出しなし', f:()=>''},
 ];
+
+/* ---------------- 文末を選ぶ ---------------- */
+// できあがった文の、最後の文末だけを言い換える。使うのは、上の語尾と文例にある言い方だけ。
+// id は「まとめてつくる」で、同じ評価の文にまとめて当てはめるときに使う
+const END_FORMS = {
+  koto: { pos:[['ima','ことができています'],['ta','ことができました'],['naru','ことができるようになっています'],['chikara','力を伸ばしています'],['sugata','姿が見られます']],
+          c:[['sukoshi','ことが、少しずつできるようになってきています'],['jibun','ことに、自分なりに取り組もうとしています']] },
+  te:   { pos:[['ima','います'],['ta','いました'],['sugata','いる姿が見られます']],
+          c:[['sukoshi','いくことが、少しずつできるようになってきています']] },
+  uto:  { pos:[['ima','しています'],['ta','していました'],['sugata','する姿が見られます']],
+          c:[['ima','しています'],['sugata','する姿が見られます'],['sukoshi','する姿が見られるようになってきています']] },
+  deki: { pos:[['ima','できています'],['ta','できました'],['naru','できるようになっています'],['narita','できるようになりました']],
+          c:[['sukoshi','できるようになってきています']] },
+  you:  { pos:[['naru','ようになっています'],['narita','ようになりました']],
+          c:[['sukoshi','ようになってきています']] },
+};
+const END_NAMES = { pos:[['ima','〜しています'],['ta','〜しました・していました'],['naru','〜できるようになっています'],['chikara','〜力を伸ばしています'],['sugata','〜姿が見られます']],
+  c:[['sukoshi','〜少しずつできるようになってきています'],['jibun','〜自分なりに取り組もうとしています'],['sugata','〜姿が見られます']] };
+// 文末の型と、その前までの文。どの型でもなければ null
+function endingOf(s){
+  const DICT = '[うくぐすつぬぶむる]', cut = re => { const m = s.match(re); return m && s.slice(0, m.index)+(m[1]||''); };
+  let b;
+  if((b = cut(/([てで])いくことが、少しずつできるようになってきています$/)) != null) return ['te', b];
+  if((b = cut(/ことが(?:できました|できています|できるようになっています|できるようになりました|、少しずつできるようになってきています)$|ことに、自分なりに取り組もうとしています$/)) != null) return ['koto', b];
+  if((b = cut(new RegExp(`(${DICT})力を伸ばしています$`))) != null) return ['koto', b];
+  if((b = cut(/(うと)(?:しています|していました|する姿が見られます|する姿が見られるようになってきています)$/)) != null) return ['uto', b];
+  if((b = cut(/([てで])いる姿が見られます$/)) != null) return ['te', b];
+  if((b = cut(/できる姿が見られます$|できました$|できています$|できるようになっています$|できるようになりました$|できるようになってきています$/)) != null) return ['deki', b];
+  if((b = cut(new RegExp(`(${DICT})姿が見られます$`))) != null) return ['koto', b];
+  if((b = cut(new RegExp(`(${DICT})ようになって(?:きて)?います$|(?<=${DICT})ようになりました$`))) != null) return ['you', b];
+  if((b = cut(/([^。、]?[てで])(?:います|いました)$/)) != null && /[^。、][てで]$/.test(b)) return ['te', b];
+  return null;
+}
+function endingChoices(text, isC){
+  const t = text.trimEnd(), hit = /。$/.test(t) && endingOf(t.slice(0,-1)); if(!hit) return [];
+  const [type, base] = hit;
+  if(isC && type==='te' && /(増えて|少しずつ[^。]*)$/.test(base)) return [];   // もう「少しずつ」の意味がある文は、そのまま使う
+  const make = (type, base) => END_FORMS[type][isC ? 'c' : 'pos'].map(([id,e])=>({id, label:'〜'+(type==='te' ? base.slice(-1) : type==='uto' ? 'うと' : '')+e, text:autoFix(base+e+'。').text}));
+  // 「理解していく」などは「理解することに、自分なりに…」にもできる（「〜する」と確かに言える語だけ）
+  const suru = isC && type==='te' && base.match(/(.*(?:理解|表現|工夫|考察|説明|活用|実践|使用|計算|観察|判断))して$/s);
+  return suru ? [...make('te', base), make('koto', suru[1]+'する').find(e=>e.id==='jibun')] : make(type, base);
+}
 
 /* 国研「評価規準（例）」（〜している。）から所見の文へ */
 // 領域の名前を書き出し用に短くする（「思考力、判断力、表現力等：Ｃ 読むこと」→「読むこと」）
