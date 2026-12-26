@@ -450,6 +450,8 @@ select:hover,input:hover,textarea:hover{border-color:var(--edge)}
 .rulebox{border-top:2px solid var(--line);font-size:16px}
 footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .toast{border-radius:6px}
+.undo-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:2px solid var(--kin);background:var(--kin-soft);border-radius:6px;padding:8px 12px;margin:0 0 8px;font-size:16px}
+.undo-note span{flex:1 1 14em}
 /* トップ */
 .mode{border:2px solid var(--edge-2);border-radius:8px}
 .mode:hover{border-color:var(--ai);box-shadow:inset 0 0 0 2px var(--ai)}
@@ -463,6 +465,26 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .pat-c{font-size:14px}
 .pat-x{font-size:18px}
 .mark{width:30px;height:30px;font-size:16px}
+/* まとめてつくる */
+.bk{max-width:860px;margin:0 auto}
+.bk-top{display:flex;align-items:center;gap:14px}
+.bk-steps{list-style:none;display:flex;gap:6px;margin:16px 0 0;padding:0}
+.bk-steps li{flex:1;border-top:6px solid var(--line);padding-top:4px;font-size:16px;color:var(--ink-2)}
+.bk-steps .d{border-color:var(--ai)}.bk-steps [aria-current]{border-color:var(--edge);color:var(--ink);font-weight:700}
+.bk-q{font-size:30px;line-height:1.4;margin:18px 0 14px}.bk-q:focus{outline:none}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.bk-c{width:100%;min-height:64px;padding:12px 18px;border:2px solid var(--edge-2);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.bk-c:hover:not(:disabled){background:var(--panel-2);border-color:var(--edge)}
+.bk-c[aria-pressed=true]{border-color:var(--ai);background:var(--ai-soft);box-shadow:inset 0 0 0 1px var(--ai)}
+.bk-c:disabled{opacity:.55;cursor:default}
+.bk-set{display:flex;flex-wrap:wrap;gap:14px 28px}.bk-set .pick{margin-top:4px}
+.bk-u{font-size:22px;margin:28px 0 0;padding-bottom:4px;border-bottom:2px solid var(--edge)}
+.bk-r{margin-top:14px}.bk-rh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:6px}
+.bk-r .bk-c{display:flex;align-items:baseline;gap:14px;font-weight:400;margin-bottom:8px;min-height:52px}
+.bk-r .bk-c[aria-pressed=false] .bk-t{text-decoration:line-through;color:var(--muted)}
+.bk-v{font-weight:700;color:var(--ai);white-space:nowrap}.bk-t{flex:1}.bk-c .cnt{white-space:nowrap}
+.bk-foot{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--desk);border-top:2px solid var(--edge)}
+.bk-foot .btn{min-width:min(320px,100%);min-height:56px;font-size:18px}
 </style>
 </head>
 <body>
@@ -754,7 +776,8 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 
 <!-- ============ 教科担任 ============ -->
 <section id="tab-kyouka" class="tab hidden">
-  <div class="work">
+  <div class="bk hidden" id="kBulk"></div>
+  <div class="work" id="kWork">
     <div class="build">
       <section class="stp">
         <span class="num">1</span>
@@ -771,9 +794,10 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
       </section>
       <section class="stp">
         <span class="num">2</span>
-        <h2>基本のパターンをつくる</h2>
-        <p class="lead">観点ごとに、A・B・Cに合わせた文例をまとめてつくります。</p>
-        <div class="row"><button class="btn primary" id="kStart" type="button">基本のパターンをつくる</button><button class="btn" id="kAdd" type="button">空のパターンを追加</button></div>
+        <h2>パターンをまとめてつくる</h2>
+        <p class="lead">単元を選ぶと、知・思・態のA・B・Cの文が一度にできます。</p>
+        <div class="row"><button class="btn primary" id="kBulkOpen" type="button">まとめてつくる</button></div>
+        <div class="row"><button class="btn" id="kStart" type="button">基本のパターンをつくる</button><button class="btn" id="kAdd" type="button">空のパターンを追加</button></div>
       </section>
       <section class="stp">
         <span class="num">3</span>
@@ -1216,6 +1240,15 @@ function nierItems(subj, g){ return (((N.subjects[subj]||{}).crit||{})[nierKey(s
 
 /* ---------------- UI共通 ---------------- */
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1600); }
+// 手で直した文が置きかわったとき、その欄のすぐ上に「元に戻す」を出す。戻すか、続きを書くか、文を消すまで残す
+function offerUndo(ta, msg, restore){
+  clearUndo(ta);
+  const d = document.createElement('div'); d.className = 'undo-note'; d.setAttribute('role','status');
+  d.innerHTML = `<span>${esc(msg)}</span><button type="button" class="btn sm">元に戻す</button>`;
+  d.querySelector('button').onclick = ()=>{ clearUndo(ta); restore(); toast('元に戻しました'); };
+  ta.before(d); ta.addEventListener('input', ()=>clearUndo(ta), {once:true});
+}
+function clearUndo(ta){ if(ta.previousElementSibling?.classList.contains('undo-note')) ta.previousElementSibling.remove(); }
 async function copyText(text){
   try { await navigator.clipboard.writeText(text); }
   catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
@@ -1229,6 +1262,7 @@ function fillSelect(sel, opts, keep=true){
 function autosize(ta){ ta.style.height='auto'; ta.style.height = ta.scrollHeight+'px'; }
 
 /* スロット（組み立て中の文） */
+const MANUAL_NOTE = '<div class="empty">いまは「直接編集」で直した文を使っています。1文ずつの組み立てに戻すときは、「組み立てから作り直す」を押してください。</div>';
 const TYPE_LABEL = {open:'学習総評', koudou:'行動総評', subj:'', close:'今後の期待', moral:'道徳', g:'外国語'};
 function renderSlots(el, slots, onChange){
   if(!slots.length){ el.innerHTML = '<div class="empty">左の手順に沿って文を追加すると、ここに並びます。</div>'; return; }
@@ -1240,6 +1274,7 @@ function renderSlots(el, slots, onChange){
 
 /* ================= 総合所見＋道徳 ================= */
 const SG = { k:'all', item:null, src:'cs' };
+const appendText = (cur, add, indent) => cur.trim() ? cur.trimEnd()+add : (indent ? '　' : '')+add;
 function sgSort(slots){
   const subjOrder = subjectsFor(S().grade);
   // Excel の列の順（行動総評 C → 学習総評 E（最後に今後の期待）→ 各教科）に並べる
@@ -1252,12 +1287,14 @@ function sgAddSlot(slot){
   const r = rec(); slot.text = autoFix(slot.text).text;
   if(slot.type==='moral') r.sougou.slots = r.sougou.slots.filter(s=>s.type!=='moral');
   r.sougou.slots.push(slot); r.sougou.slots = sgSort(r.sougou.slots);
-  if(r.sougou.manual) toast('直接編集中のため、あゆみの文には反映していません（「組み立てから作り直す」で反映）');
+  if(r.sougou.manual){ sgSetManual(appendText(r.sougou.text, slot.text, S().indentSougou)); return toast('直接編集している文の最後に足しました'); }
   sgRefresh(true);
 }
-function sgRefresh(rebuild){
+// typing=true は「組み立て」の欄に入力している間。欄を作り直すとカーソルが外れるので、そのまま残す
+function sgRefresh(rebuild, typing=false){
   const r = rec();
-  renderSlots($('#sgSlots'), r.sougou.slots, (structural)=>{ if(structural) r.sougou.slots = sgSort(r.sougou.slots); sgRefresh(structural); });
+  if(r.sougou.manual) $('#sgSlots').innerHTML = MANUAL_NOTE;
+  else if(!typing) renderSlots($('#sgSlots'), r.sougou.slots, (structural)=>{ if(structural) r.sougou.slots = sgSort(r.sougou.slots); sgRefresh(structural, !structural); });
   if(!r.sougou.manual){ r.sougou.text = sgCompose(r); $('#sgFinal').value = r.sougou.text; }
   $('#sgManual').classList.toggle('hidden', !r.sougou.manual);
   const t = $('#sgFinal').value;
@@ -1312,18 +1349,22 @@ function sgInitControls(){
   $('#sgFinal').oninput = ()=>{ const r=rec(); r.sougou.text=$('#sgFinal').value; r.sougou.manual=true; sgRefresh(false); };
   $('#sgFix').onclick = ()=>{ const before=$('#sgFinal').value; const after=fixAll(before,'sougou'); if(after===before) return toast('修正する表記はありませんでした'); sgApply(t=>autoFix(t).text); if($('#sgFinal').value!==after) sgSetManual(after); toast('表記を修正しました'); };
   $('#sgCopy').onclick = ()=>copyText($('#sgFinal').value);
-  $('#sgRebuild').onclick = ()=>{ const r=rec(); r.sougou.manual=false; sgRefresh(false); toast('組み立て欄から作り直しました'); };
-  $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; sgRefresh(true); };
+  $('#sgRebuild').onclick = ()=>{ const r=rec(), old=r.sougou.text, was=r.sougou.manual; r.sougou.manual=false; PANE.sg='build'; sgRefresh(false); if(was && old.trim()) offerUndo($('#sgSlots'), '直接編集した文を、組み立ての文に置きかえました。', ()=>sgSetManual(old)); toast('組み立て欄から作り直しました'); };
+  $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; clearUndo($('#sgSlots')); sgRefresh(true); };
   // 道徳
   $('#moralSel').onchange = moralPreview; $('#moralUnit').oninput = moralPreview; $('#moralTpl').onchange = moralPreview;
   $('#moralPreview').oninput = ()=>{ $('#moralPrevCount').textContent = len($('#moralPreview').value)+'字／'+FIELDS.doutoku.limit+'字'; };
   fillSelect($('#moralTpl'), P.moralTemplates.map((t,i)=>({v:i, t:'文型：'+t.label})));
-  $('#moralSet').onclick = ()=>{ const v=$('#moralPreview').value.trim(); if(v){ const r=rec(); r.doutoku.text=autoFix(v).text; mrRefresh(); toast('道徳の文にしました'); } };
+  $('#moralSet').onclick = ()=>{ const v=$('#moralPreview').value.trim(); if(!v) return;
+    const r = rec(), old = r.doutoku.text||'', byHand = old.trim() && old!==r.doutoku.made;   // made=前に「この文にする」で入れた文
+    r.doutoku.text = r.doutoku.made = autoFix(v).text; mrRefresh(); toast('道徳の文にしました');
+    if(byHand && old!==r.doutoku.text) offerUndo($('#mrFinal'), '前に書いた文を置きかえました。', ()=>{ rec().doutoku.text = old; mrRefresh(); });
+  };
   $('#mrFinal').oninput = ()=>{ rec().doutoku.text = $('#mrFinal').value; mrRefresh(); };
   $('#mrFix').onclick = ()=>{ const r=rec(); const b=r.doutoku.text, a=fixAll(b,'doutoku'); if(a===b) return toast('修正する表記はありませんでした'); r.doutoku.text=a; mrRefresh(); toast('表記を修正しました'); };
   $('#mrCopy').onclick = ()=>copyText(rec().doutoku.text);
   $('#mrCopyAll').onclick = ()=>{ const r=rec(); const all=(r.sougou.text||'')+(r.doutoku.text||''); copyText(all); };
-  $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; mrRefresh(); };
+  $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; clearUndo($('#mrFinal')); mrRefresh(); };
 }
 // 2回押しで確定する簡易確認（ダイアログを使わない）
 function confirmInline(sel){
@@ -1450,12 +1491,17 @@ function moralPreview(){
 /* ================= 外国語活動 ================= */
 const GK = { item:null };
 function gkCompose(r){ const b = r.gaikoku.slots.map(s=>s.text.trim()).join(''); return b ? '　'+b : ''; }
-function gkAdd(text){ const r=rec(); r.gaikoku.slots.push({type:'g', text:autoFix(text).text}); gkRefresh(true); }
-function gkRefresh(rebuild){
+function gkAdd(text){
+  const r = rec(), t = autoFix(text).text; r.gaikoku.slots.push({type:'g', text:t});
+  if(r.gaikoku.manual){ gkSetManual(appendText(r.gaikoku.text, t, true)); return toast('直接編集している文の最後に足しました'); }
+  gkRefresh(true);
+}
+function gkRefresh(rebuild, typing=false){
   const r = rec(), g = S().grade;
   $('#gkNA').classList.toggle('hidden', g<=4); $('#gkMain').classList.toggle('hidden', g>4);
   $('#gk12').classList.toggle('hidden', g>2); $('#gk34').classList.toggle('hidden', g<=2);
-  renderSlots($('#gkSlots'), r.gaikoku.slots, (st)=>gkRefresh(st));
+  if(r.gaikoku.manual) $('#gkSlots').innerHTML = MANUAL_NOTE;
+  else if(!typing) renderSlots($('#gkSlots'), r.gaikoku.slots, (st)=>gkRefresh(st, !st));
   if(!r.gaikoku.manual){ r.gaikoku.text = gkCompose(r); $('#gkFinal').value = r.gaikoku.text; }
   $('#gkManual').classList.toggle('hidden', !r.gaikoku.manual);
   const t = $('#gkFinal').value;
@@ -1483,8 +1529,8 @@ function gkInit(){
   $('#gkFinal').oninput = ()=>{ const r=rec(); r.gaikoku.text=$('#gkFinal').value; r.gaikoku.manual=true; gkRefresh(false); };
   $('#gkFix').onclick = ()=>{ const b=$('#gkFinal').value, a=fixAll(b,'gaikoku'); if(a===b) return toast('修正する表記はありませんでした'); gkSetManual(a); toast('修正しました'); };
   $('#gkCopy').onclick = ()=>copyText($('#gkFinal').value);
-  $('#gkRebuild').onclick = ()=>{ const r=rec(); r.gaikoku.manual=false; gkRefresh(false); };
-  $('#gkClear').onclick = ()=>{ if(!confirmInline('#gkClear')) return; const r=rec(); r.gaikoku={slots:[],text:'',manual:false}; gkRefresh(true); };
+  $('#gkRebuild').onclick = ()=>{ const r=rec(), old=r.gaikoku.text, was=r.gaikoku.manual; r.gaikoku.manual=false; PANE.gk='build'; gkRefresh(false); if(was && old.trim()) offerUndo($('#gkSlots'), '直接編集した文を、組み立ての文に置きかえました。', ()=>gkSetManual(old)); };
+  $('#gkClear').onclick = ()=>{ if(!confirmInline('#gkClear')) return; const r=rec(); r.gaikoku={slots:[],text:'',manual:false}; clearUndo($('#gkSlots')); gkRefresh(true); };
   gkItems();
 }
 function gkCur(){
@@ -1529,17 +1575,21 @@ function tkRefresh(rebuild){
   saveDB(); afterChange(rebuild);
 }
 function tkSetManual(text){ const r=rec(); r.tankyu.text=text; r.tankyu.manual=true; $('#tkFinal').value=text; tkRefresh(false); }
+function tkRebuild(){
+  const r = rec(), old = r.tankyu.text, was = r.tankyu.manual; r.tankyu.manual = false; tkRefresh(true);
+  if(was && old.trim() && old!==r.tankyu.text) offerUndo($('#tkFinal'), '手で直した文を、選んだ文例の文に置きかえました。', ()=>tkSetManual(old));
+}
 function tkInit(){
   $('#tkSteps').innerHTML = P.tankyu.map((st,i)=>`<div class="row"><select data-step="${i}" aria-label="${esc(st.step)}"><option value="">${esc(st.step)}：使わない</option>${st.items.map((t,j)=>`<option value="${j}">${esc(st.step)}：${esc(t)}</option>`).join('')}</select></div>`).join('');
-  $('#tkSteps').querySelectorAll('select').forEach(s=>s.onchange=()=>{ const r=rec(); r.tankyu.picks[s.dataset.step]=s.value; r.tankyu.manual=false; tkRefresh(true); });
+  $('#tkSteps').querySelectorAll('select').forEach(s=>s.onchange=()=>{ const r=rec(); r.tankyu.picks[s.dataset.step]=s.value; tkRebuild(); });
   [['#tkUnit','unit'],['#tkTheme','theme'],['#tkMethod','method'],['#tkProduct','product']].forEach(([sel,k])=>{
     $(sel).oninput = ()=>{ const r=rec(); r.tankyu[k]=$(sel).value; tkRefresh(true); };
   });
   $('#tkFinal').oninput = ()=>{ const r=rec(); r.tankyu.text=$('#tkFinal').value; r.tankyu.manual=true; tkRefresh(false); };
   $('#tkFix').onclick = ()=>{ const b=$('#tkFinal').value, a=fixAll(b,'tankyu'); if(a===b) return toast('修正する表記はありませんでした'); tkSetManual(a); toast('修正しました'); };
   $('#tkCopy').onclick = ()=>copyText($('#tkFinal').value);
-  $('#tkRebuild').onclick = ()=>{ const r=rec(); r.tankyu.manual=false; tkRefresh(false); };
-  $('#tkClear').onclick = ()=>{ if(!confirmInline('#tkClear')) return; const r=rec(); r.tankyu={unit:'',theme:'',method:'',product:'',picks:{},text:'',manual:false}; tkLoad(); tkRefresh(true); };
+  $('#tkRebuild').onclick = tkRebuild;
+  $('#tkClear').onclick = ()=>{ if(!confirmInline('#tkClear')) return; const r=rec(); r.tankyu={unit:'',theme:'',method:'',product:'',picks:{},text:'',manual:false}; clearUndo($('#tkFinal')); tkLoad(); tkRefresh(true); };
 }
 function tkLoad(){
   const r = rec();
@@ -1548,7 +1598,7 @@ function tkLoad(){
 }
 
 /* ================= AIに相談 ================= */
-const AI = { dirty:false };
+const AI = { dirty:false, base:'' };   // base=最後に自動でつくったプロンプト
 const FIELD_SPEC = {
   sougou: g => [
     `欄：総合所見のうち、担任が書く行動総評と学習総評（各教科の文は教科担任が書き、合わせて${FIELDS.sougou.limit}字以内。道徳の文はここでは書かない）`,
@@ -1623,7 +1673,11 @@ function buildPrompt(){
   return L.join('\n');
 }
 function aiRefresh(force){
-  if(force || !AI.dirty){ $('#aiPrompt').value = buildPrompt(); AI.dirty = false; }
+  if(force || !AI.dirty){
+    const el = $('#aiPrompt'), old = el.value, was = AI.dirty;
+    el.value = AI.base = buildPrompt(); AI.dirty = false;
+    if(was && old.trim() && old!==el.value) offerUndo(el, '書き換えたプロンプトを作り直しました。', ()=>{ el.value = old; AI.dirty = true; aiRefresh(); });
+  }
   $('#aiPromptCount').textContent = len($('#aiPrompt').value) + '字';
   // メモの個人情報チェック
   const memo = $('#aiMemo').value; const warns = [];
@@ -1656,7 +1710,7 @@ function aiInit(){
     else { tkSetManual(t); switchTab('tankyu'); }
     toast('所見の欄に入れました（表記も修正済み）');
   };
-  document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{ $('#aiField').value=b.dataset.ai; switchTab('ai'); });
+  document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{ $('#aiField').value=b.dataset.ai; if(AI.dirty && buildPrompt()!==AI.base) aiRefresh(true); switchTab('ai'); });
 }
 
 /* ================= 表記チェック ================= */
@@ -1731,7 +1785,7 @@ function switchTab(name, push=true){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+name));
   document.body.classList.toggle('at-home', name==='home');
-  if(name==='ai') aiRefresh(true);
+  if(name==='ai') aiRefresh();   // 書き換えたプロンプトは残す
   if(name==='home') homeRefresh();
   if(push && location.hash.slice(1)!==name) history.pushState(null, '', '#'+name);
   document.dispatchEvent(new CustomEvent('tabshown', {detail:name}));
@@ -1755,7 +1809,7 @@ function homeRefresh(){
   gk.classList.toggle('off', g>4); gk.querySelector('.mode-d').textContent = g>4 ? '5・6年は「外国語」が教科です（教科担任で書きます）。' : '1〜4年。領域別の目標から書きます。';
 }
 function loadStudent(){
-  rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
+  document.querySelectorAll('.undo-note').forEach(x=>x.remove()); rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
   PANE.sg = rec().sougou.manual ? 'edit' : 'build'; PANE.gk = rec().gaikoku.manual ? 'edit' : 'build';
   $('#aiMemo').value=''; $('#aiAnswer').value=''; AI.dirty=false;
   sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false);

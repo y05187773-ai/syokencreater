@@ -21,17 +21,19 @@
   const condText = p => KS.filter(k=>p.c[k]).map(k=>k+p.c[k]).join('・');
   // 一覧が横に並ぶ広い画面だけ、加えたパターンまで動かす（狭い画面では、選んでいる場所から離れないように）
   const reveal = sel => { if(matchMedia('(min-width:1021px)').matches) $(sel)?.scrollIntoView({block:'nearest'}); };
-  const noA = () => S().grade===1 && S().term==='前期';   // 1年前期はAをつけない
+  const noA = (g=S().grade) => g===1 && S().term==='前期';   // 1年前期はAをつけない
   // 書き出し：教科名だけ／教科の領域（「国語科の読むことの学習では、」）／単元名。学年・時期・教科ごとに覚える
   const head = () => { const h = (store().heads ??= {})[keyOf()] ??= {}; if(!h.mode) h.mode = (store().units[keyOf()]||'').trim() ? 'unit' : 'subj'; return h; };
   function areas(){
     const list = (C.subjects[subj()]||{})[currKey(subj(), S().grade)] || [];
     return [...new Set(list.map(a=>areaLabel(shortName(a.name))))].filter(Boolean);
   }
-  function prefix(){
-    const h = head(), u = $('#kUnit').value.trim().replace(/^「|」$/g,'');
-    const id = h.mode==='area' ? 'subjArea' : h.mode==='unit' ? 'subjUnit' : 'subj';
-    return autoFix(PREFIXES.find(p=>p.id===id).f(subj(), u, h.area||'')).text;
+  // area を渡すと、「領域」の書き出しのときにその領域名を使う（領域にない名前なら教科名だけ）
+  const prefix = area => prefixOf(head().mode, area);
+  function prefixOf(mode, area){
+    const u = $('#kUnit').value.trim().replace(/^「|」$/g,''), a = area===undefined ? head().area||'' : areas().includes(area) ? area : '';
+    const id = mode==='area' ? 'subjArea' : mode==='unit' ? 'subjUnit' : 'subj';
+    return autoFix(PREFIXES.find(p=>p.id===id).f(subj(), u, a)).text;
   }
   function renderHead(){
     const h = head(), ks = subjKa(subj()), as = areas();
@@ -47,13 +49,15 @@
   }
 
   /* ---------------- 元に戻す ---------------- */
-  function keep(label){ undo.push({label, list:JSON.stringify(pats()), activeId}); if(undo.length>30) undo.shift(); typing = null; }
+  // others=いっしょに書き換える、ほかの学年のパターンの鍵
+  function keep(label, others=[]){ undo.push({label, list:JSON.stringify(pats()), activeId, others:others.map(k=>[k, JSON.stringify(store().sets[k]||[])])}); if(undo.length>30) undo.shift(); typing = null; }
   function showUndo(){ const u = undo.at(-1), b = $('#kUndo'); b.disabled = !u; b.title = u ? `「${u.label}」の前に戻します` : ''; }
 
   /* ---------------- パターンをつくる ---------------- */
-  function addPat(c, text){
-    const p = {id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), c:{'知':'','思':'','態':'',...c}, text};
-    pats().push(p); return p;
+  // area=その文の領域（書き出しを領域名に替えるときに使う）
+  function addPat(c, text, area, list=pats()){
+    const p = {id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), c:{'知':'','思':'','態':'',...c}, text, ...(area ? {area} : {})};
+    list.push(p); return p;
   }
   const missing = () => (noA() ? ['B','C'] : ['A','B','C']).flatMap(v=>KS.map(k=>[k,v]))
     .filter(([k,v])=>!pats().some(p=>KS.every(x=>(p.c[x]||'')===(x===k?v:''))));
@@ -64,11 +68,11 @@
     activeId = null; saveDB(); render(); toast(`${want.length}個のパターンをつくりました`);
   }
   // 書き出し（「算数科では、」「算数科の「わり算」の学習では、」）だけを、今の単元名のものに替える
-  function rePrefix(t){
+  function rePrefix(t, area){
     const n = [subjKa(subj()), subj()].join('|');
-    return t.replace(new RegExp(`^(?:${n})(?:の「[^」]*」の学習|の[^、。「」]{1,24}の学習)?では、`), ()=>prefix());
+    return t.replace(new RegExp(`^(?:${n})(?:の「[^」]*」の学習|の[^、。「」]{1,24}の学習)?では、`), ()=>prefix(area));
   }
-  const stale = () => pats().filter(p=>rePrefix(p.text)!==p.text);
+  const stale = () => pats().filter(p=>rePrefix(p.text, p.area)!==p.text);
   function showUnit(){ const n = stale().length; $('#kUnitAll').classList.toggle('hidden', !n); $('#kUnitAll').textContent = `今ある${n}個のパターンの書き出しにも反映する`; }
 
   function open(id, focus=true){
@@ -117,7 +121,7 @@
     $('#kCopyAll').disabled = !ps.length;
     $('#kExcel').textContent = S().term==='学年末' ? `「コピー」した文は、成績所見入力の Excel の「${EXCEL.SHEET}」${EXCEL.COL[subj()]}列（${subj()}）に、そのまま貼れます。` : '';
     renderLook(ps);
-    $('#kPats').innerHTML = shown.length ? shown.map(card).join('') : ps.length ? '' : '<div class="empty">まだパターンがありません。「基本のパターンをつくる」を押すと、ここに並びます。</div>';
+    $('#kPats').innerHTML = shown.length ? shown.map(card).join('') : ps.length ? '' : '<div class="empty">まだパターンがありません。「まとめてつくる」を押すと、ここに並びます。</div>';
     $('#kPats').querySelectorAll('.pat').forEach(el=>bind(el, ps.find(x=>x.id===el.dataset.p)));
     showUndo(); showUnit();
   }
@@ -133,7 +137,7 @@
     });
     const move = d => ()=>{ keep('並べ替え'); const i = ps.indexOf(p); [ps[i+d],ps[i]] = [ps[i],ps[i+d]]; saveDB(); open(p.id, false); };
     on('up', move(-1)); on('down', move(1));
-    on('dup', ()=>{ keep('複製'); const q = addPat({...p.c}, p.text); ps.splice(ps.indexOf(p)+1, 0, ps.pop()); saveDB(); open(q.id); toast(`「${markOf(q)}」に複製しました`); });
+    on('dup', ()=>{ keep('複製'); const q = addPat({...p.c}, p.text, p.area); ps.splice(ps.indexOf(p)+1, 0, ps.pop()); saveDB(); open(q.id); toast(`「${markOf(q)}」に複製しました`); });
     on('del', ()=>{ const m = markOf(p); keep('削除'); ps.splice(ps.indexOf(p),1); activeId = null; saveDB(); render(); renderItems(); toast(`「${m}」を削除しました。「元に戻す」で戻せます`); });
     if(!ta) return;
     autosize(ta);
@@ -188,10 +192,9 @@
   }
   const PICK = { src:'cs', unit:null, view:null, grade:'B' };
   // 選べる文の一覧。make(評価) で所見の文にする
-  function sources(){
-    const g = S().grade;
-    if(PICK.src==='ex') return KS.map(k=>({k, t:'', unit:'文例', make:v=>P.tantou[subj()][k]['ABC'.indexOf(v)]}));
-    if(PICK.src==='nier'){
+  function sources(src=PICK.src, g=S().grade){
+    if(src==='ex') return KS.map(k=>({k, t:'', unit:'文例', make:v=>P.tantou[subj()][k]['ABC'.indexOf(v)]}));
+    if(src==='nier'){
       const ranges = RANGES[subj()+currKey(subj(), g)];
       return nierItems(subj(), g).map((c,i)=>({k:c.k, t:c.t, unit:unitName(c,i,ranges), make:v=>nierSentence(c.t, {A:'teimasu',C:'c'}[v] || 'teimashita')}));
     }
@@ -258,7 +261,102 @@
     });
   }
 
+  /* ---------------- まとめてつくる（1画面に1つずつ選ぶ） ---------------- */
+  // 学年 → 単元・領域 → 文を確かめる、の順。文は下の「文を加える」と同じ関数でつくる（書き方のきまりは変えない）
+  const ANY = 'どの単元でも使える文';
+  let bulk = null;   // {step, grades, units, vals, off:入れない文, pickAt:{単元|観点: 候補の番号}}
+  // 同じ文のもとを使う学年だけを、いっしょにつくれるようにする（家庭科の5・6年など）
+  const sameBand = () => [1,2,3,4,5,6].filter(g=>subjectsFor(g).includes(subj()) && currKey(subj(),g)===currKey(subj(),S().grade));
+  const setOf = g => (store().sets[`${g}|${S().term}|${subj()}`] ??= []);
+  const bulkSteps = () => [...(sameBand().length>1 ? [['grade','学年']] : []), ['unit','単元・領域'], ['check','文を確かめる']];
+  function candidates(unit, k, g){
+    const ex = sources('ex', g).filter(c=>c.k===k);
+    if(unit===ANY) return ex;
+    const own = ['nier','cs'].flatMap(s=>sources(s, g)).filter(c=>c.unit===unit && c.k===k), seen = new Set();
+    const list = own.map(c=>({...c, n:Math.max(...['A','B','C'].map(v=>len(c.make(v))))})).filter(c=>{ const t = c.make('B'); return !seen.has(t) && seen.add(t); });
+    // 1教科40〜60字の目安に収まる文 → 基本の文例 → 長すぎる文（短い順）の順に出す
+    const pre = len(prefix(unit)), rank = c => { const n = pre+c.n; return !c.n ? 500 : n>60 ? 1000+n : Math.abs(n-50); };
+    return [...list, ...ex].sort((a,b)=>rank(a)-rank(b));
+  }
+  function bulkUnits(){
+    const has = new Set(), g = S().grade;
+    for(const s of ['cs','nier']) for(const c of sources(s, g)) if(KS.includes(c.k)) has.add(c.unit);
+    return [ANY, ...has];
+  }
+  // 選んだ単元×観点ごとの文。row.items は A・B・C の3文
+  function bulkRows(g=S().grade){
+    return bulk.units.flatMap(unit=>KS.map(k=>{
+      const all = candidates(unit, k, g), at = (bulk.pickAt[unit+'|'+k]||0) % (all.length||1), c = all[at];
+      return c && {unit, k, more:all.length>1, items:['A','B','C'].filter(v=>bulk.vals.includes(v) && !(v==='A' && noA(g)))
+        .map(v=>({id:[unit,k,v].join('|'), v, text:autoFix(prefix(unit)+c.make(v)).text}))};
+    }).filter(Boolean));
+  }
+  // つくる分だけを学年ごとに。同じ文がもうあるときは入れない
+  function bulkPlan(){
+    return bulk.grades.map(g=>{
+      const seen = new Set(setOf(g).map(p=>p.text));
+      return {g, list:bulkRows(g).flatMap(r=>r.items.filter(x=>!bulk.off.has(x.id) && !seen.has(x.text) && seen.add(x.text)).map(x=>({c:{[r.k]:x.v}, text:x.text, area:areas().includes(r.unit) ? r.unit : undefined})))};
+    });
+  }
+  function bulkOpen(){ bulk = {step:0, grades:[S().grade], units:[], vals:['A','B','C'], off:new Set(), pickAt:{}}; bulkDraw(true); }
+  function bulkClose(){ bulk = null; $('#kBulk').classList.add('hidden'); $('#kWork').classList.remove('hidden'); }
+  function bulkDraw(top){
+    const steps = bulkSteps(), [name] = steps[bulk.step], el = $('#kBulk');
+    $('#kWork').classList.add('hidden'); el.classList.remove('hidden');
+    const card = (a, label, on, x='') => `<button type="button" class="bk-c" data-b="${esc(a)}" aria-pressed="${!!on}" ${x}>${label}</button>`;
+    let q, body, next = '';
+    if(name==='grade'){
+      const gs = sameBand(), both = gs.length===bulk.grades.length;
+      q = 'どの学年の分をつくりますか？';
+      body = `<div class="bk-grid">${card('grades:'+gs.join(','), `${gs.join('年と')}年`, both)}${gs.map(g=>card('grades:'+g, `${g}年だけ`, !both && bulk.grades[0]===g)).join('')}</div>`;
+    } else if(name==='unit'){
+      q = 'どの単元・領域の文をつくりますか？';
+      body = `<p class="lead">いくつでも選べます。</p><div class="bk-grid">${bulkUnits().map((u,i)=>card('unit:'+i, esc(u), bulk.units.includes(u))).join('')}</div>`;
+      next = `<button type="button" class="btn primary" data-b="next" ${bulk.units.length?'':'disabled'}>${bulk.units.length ? `次へ（${bulk.units.length}つ選択中）` : '次へ'}</button>`;
+    } else {
+      const plan = bulkPlan(), n = plan.reduce((a,x)=>a+x.list.length, 0), h = head(), ks = subjKa(subj()), u = $('#kUnit').value.trim();
+      const shown = new Set(), everywhere = t => bulk.grades.every(g=>setOf(g).some(p=>p.text===t));
+      q = '入れない文は、押して外します';
+      const heads = [['subj',`${ks}では、`],...(areas().length ? [['area',`${ks}の〈領域〉の学習では、`]] : []),...(u ? [['unit', prefixOf('unit')]] : [])];
+      body = `<div class="bk-set"><div><b>書き出し</b><div class="pick">${heads.map(([m,t])=>`<button type="button" data-b="head:${m}" aria-pressed="${h.mode===m}">${esc(t)}</button>`).join('')}</div></div>
+        <div><b>評価</b><div class="pick">${['A','B','C'].map(v=>`<button type="button" data-b="val:${v}" aria-pressed="${bulk.vals.includes(v)}" ${v==='A' && bulk.grades.every(g=>noA(g)) ? 'disabled' : ''}>${v}</button>`).join('')}</div></div></div>`
+        + bulkRows(bulk.grades.at(-1)).map((r,i,a)=>`${i && a[i-1].unit===r.unit ? '' : `<h3 class="bk-u">${esc(r.unit)}</h3>`}<div class="bk-r"><div class="bk-rh"><b>${K_NAME[r.k]}</b>${r.more ? `<button type="button" class="btn sm" data-b="other:${esc(r.unit+'|'+r.k)}">別の文にする</button>` : ''}</div>
+          ${r.items.map(x=>{ const dup = everywhere(x.text) ? 'もうあります' : shown.has(x.text) ? '上と同じ文' : '', l = len(x.text); if(!bulk.off.has(x.id)) shown.add(x.text); return card('item:'+x.id, `<span class="bk-v">${r.k}${x.v}</span><span class="bk-t">${esc(x.text)}</span><span class="cnt${l>60?' long':''}">${dup || l+'字'}</span>`, !dup && !bulk.off.has(x.id), dup ? 'disabled' : ''); }).join('')}</div>`).join('');
+      next = `<button type="button" class="btn primary" data-b="make" ${n?'':'disabled'}>${n ? (plan.length>1 ? `${plan.map(x=>`${x.g}年に${x.list.length}個`).join('、')}つくる` : `${n}個つくる`) : 'つくる文がありません'}</button>`;
+    }
+    el.innerHTML = `<div class="bk-top"><button type="button" class="btn" data-b="${bulk.step ? 'back' : 'close'}">${bulk.step ? '← 前へ' : '← やめる'}</button><b>${esc(subj())}のパターンをまとめてつくる</b></div>
+      <ol class="bk-steps">${steps.map(([,t],i)=>`<li class="${i<bulk.step?'d':''}" ${i===bulk.step?'aria-current="step"':''}>${t}</li>`).join('')}</ol>
+      <h2 class="bk-q" tabindex="-1">${q}</h2>${body}${next ? `<div class="bk-foot">${next}</div>` : ''}`;
+    if(top){ window.scrollTo({top:0}); el.querySelector('.bk-q').focus({preventScroll:true}); }
+  }
+  function bulkMake(){
+    const plan = bulkPlan().filter(x=>x.list.length), grades = plan.map(x=>x.g), term = S().term;
+    if(!grades.includes(S().grade)){ const g = $('#grade'), was = bulk; g.value = grades[0]; g.dispatchEvent(new Event('change')); bulk = was; }   // つくった学年の一覧を見せる
+    keep('まとめてつくる', grades.filter(g=>g!==S().grade).map(g=>`${g}|${term}|${subj()}`));
+    for(const {g,list} of plan) for(const x of list) addPat(x.c, x.text, x.area, setOf(g));
+    activeId = null; look = {'知':'','思':'','態':''}; bulkClose(); saveDB(); render(); renderItems(); window.scrollTo({top:0}); $('#kList').scrollIntoView({block:'nearest'});
+    toast(plan.map(x=>`${x.g}年に${x.list.length}個`).join('、')+'つくりました');
+  }
+  $('#kBulk').onclick = e => {
+    const b = e.target.closest('[data-b]'); if(!b || !bulk) return;
+    const key = b.dataset.b, i = key.indexOf(':'), a = i<0 ? key : key.slice(0,i), v = key.slice(i+1);
+    if(a==='close'){ bulkClose(); return $('#kBulkOpen').focus(); }
+    if(a==='back'){ bulk.step--; return bulkDraw(true); }
+    if(a==='next'){ bulk.step++; return bulkDraw(true); }
+    if(a==='make') return bulkMake();
+    if(a==='grades'){ bulk.grades = v.split(',').map(Number); bulk.step++; return bulkDraw(true); }
+    const flip = (list,x) => list.includes(x) ? list.filter(y=>y!==x) : [...list,x];
+    if(a==='unit'){ const us = bulkUnits(); bulk.units = flip(bulk.units, us[+v]).sort((x,y)=>us.indexOf(x)-us.indexOf(y)); }
+    if(a==='val') bulk.vals = flip(bulk.vals, v);
+    if(a==='head'){ head().mode = v; saveDB(); renderHead(); showUnit(); renderItems(); }
+    if(a==='other') bulk.pickAt[v] = (bulk.pickAt[v]||0)+1;
+    if(a==='item'){ if(!bulk.off.delete(v)) bulk.off.add(v); }
+    bulkDraw(); [...$('#kBulk').querySelectorAll('[data-b]')].find(x=>x.dataset.b===key)?.focus({preventScroll:true});
+  };
+  $('#kBulkOpen').onclick = bulkOpen;
+
   function onContext(){
+    if(bulk) bulkClose();
     const list = subjectsFor(S().grade), want = curSubj || store().subj;
     curSubj = list.includes(want) ? want : list[0];
     $('#kSubj').innerHTML = list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===curSubj}">${s}</button>`).join('');
@@ -268,8 +366,8 @@
     activeId = copiedId = null; look = {'知':'','思':'','態':''}; undo = []; PICK.unit = PICK.view = null; render(); renderItems();
   }
   $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); $('#kHeadNow').innerHTML = `新しいパターンの書き出し：<b>${esc(prefix())}</b>`; showUnit(); renderItems(); };
-  $('#kUnitAll').onclick = ()=>{ const ps = stale(); keep('単元名の反映'); ps.forEach(p=>{ p.text = rePrefix(p.text); }); saveDB(); render(); toast(`${ps.length}個のパターンの書き出しを替えました`); };
-  $('#kUndo').onclick = ()=>{ const u = undo.pop(); if(!u) return; pats().splice(0, Infinity, ...JSON.parse(u.list)); activeId = u.activeId; typing = null; saveDB(); render(); renderItems(); toast(`「${u.label}」を元に戻しました`); };
+  $('#kUnitAll').onclick = ()=>{ const ps = stale(); keep('単元名の反映'); ps.forEach(p=>{ p.text = rePrefix(p.text, p.area); }); saveDB(); render(); toast(`${ps.length}個のパターンの書き出しを替えました`); };
+  $('#kUndo').onclick = ()=>{ const u = undo.pop(); if(!u) return; pats().splice(0, Infinity, ...JSON.parse(u.list)); for(const [k,j] of u.others) store().sets[k] = JSON.parse(j); activeId = u.activeId; typing = null; saveDB(); render(); renderItems(); toast(`「${u.label}」を元に戻しました`); };
   $('#grade').addEventListener('change', onContext); $('#term').addEventListener('change', onContext);
   $('#kSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(PICK.src===b.dataset.s) return; PICK.src = b.dataset.s; PICK.unit = PICK.view = null; renderItems(); });
   $('#kSubj').addEventListener('recheck', render);   // 設定で Excel のチェックを切り替えたとき
