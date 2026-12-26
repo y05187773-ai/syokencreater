@@ -466,7 +466,7 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .flow{max-width:860px;margin:0 auto;padding-bottom:130px}
 .flow-head{display:none;align-items:center;gap:14px;font-size:20px}
 .in-flow .flow-head{display:flex}.in-flow .brand,.in-flow nav.tabs,.in-flow #newAll,.in-flow footer.refs{display:none}
-.in-flow .top-inner{padding-bottom:12px}
+.in-flow .top-inner{padding-bottom:12px}.in-class #newAll{display:none}
 .bk-steps button{width:100%;min-height:44px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .bk-steps button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .flow-list{display:grid;gap:12px}.flow-list .bk-c{font-weight:400}
@@ -476,6 +476,12 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .flow .pen-box:not(:has(.issue:not(.ok))){display:none}
 .flow .slot{margin-bottom:8px}
 .flow .pen-box>.btn{margin-top:10px}
+.cl-f{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.cl-f button{min-height:52px;padding:6px 16px;border:2px solid var(--edge-2);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cl-f button:hover{border-color:var(--edge)}.cl-f button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}.cl-f small{font-size:14px;font-weight:400;margin-left:8px}
+.cl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cl-g .bk-c{min-height:76px;padding:8px 4px;text-align:center;font-size:24px;line-height:1.3}.cl-g small{display:block;font-size:14px;font-weight:700;min-height:1.4em}
+.cl-g .ok{color:var(--ok)}.cl-g .warn{color:var(--kin)}.cl-g .err{color:var(--shu)}
+.cl-n{display:flex;align-items:center;gap:12px;font-size:20px}.cl-n input{width:130px;min-height:64px;font-size:28px;text-align:center}
 .flow input[type=text]{width:100%;min-height:56px;font-size:18px}.flow .ask-w{display:block;margin-bottom:18px}.flow-list .bk-c:has(.kt){display:flex;gap:10px;align-items:flex-start}.flow-list .kt{flex:none;margin-top:4px}
 .paper{position:fixed;inset:auto 0 0;background:var(--panel);border-top:2px solid var(--edge);z-index:5}
 .paper>div{max-width:892px;margin:0 auto;padding:12px 16px 16px;display:flex;gap:16px;align-items:flex-start}
@@ -501,10 +507,11 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="#home" onclick="event.preventDefault();switchTab('home')" title="トップ（モードを選ぶ）へ" style="color:inherit;text-decoration:none"><span class="seal" aria-hidden="true">所</span><span><span class="sub">荏田西小専用</span><span class="nm">所見クリエイター</span></span><span class="beta">β版</span></a>
-    <div class="flow-head"><button type="button" class="btn" onclick="switchTab('home')">← トップ</button><b id="flowTitle"></b></div>
+    <div class="flow-head"><button type="button" class="btn" id="flowBack" onclick="switchTab(AT ? 'class' : 'home')">← トップ</button><b id="flowTitle"></b></div>
     <div class="ctx">
       <label class="f">学年 <select id="grade"></select></label>
       <label class="f">時期 <select id="term"><option>前期</option><option>学年末</option></select></label>
+      <label class="f hidden" id="noWrap">番号 <select id="noSel"></select></label>
       <button class="btn" id="newAll" title="3つの欄の文をすべて消して、次の児童を書き始めます">次の児童を書く</button>
       <span class="save-state" id="saveState" aria-live="polite"></span>
     </div>
@@ -535,6 +542,10 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
       <button type="button" class="mode wide" data-go="kyouka"><span class="mode-t">教科担任</span><span class="mode-l">1教科40〜60字</span><span class="mode-d">担当教科の所見を、評価（知・思・態のA・B・C）ごとのパターンにしておきます。児童の評価を選ぶと使える文が出るので、コピーして各学級の Excel に貼ります。</span><span class="mode-s" data-st="kyouka"></span></button>
     </div>
     <h2 class="home-h">担任が書く欄</h2>
+    <div class="home-grid" style="margin-bottom:14px">
+      <button type="button" class="mode wide" data-go="class"><span class="mode-t">出席番号ごとに書く</span><span class="mode-l">学級の全員分を保存</span><span class="mode-d">学級の人数を決めて、番号を選んで書きます。だれまで書けたかが一覧でわかります。</span><span class="mode-s ok" id="homeClass"></span></button>
+    </div>
+    <p class="hint">下の4つは、番号を付けずに1人分だけ書くときに使います。</p>
     <div class="home-grid">
       <button type="button" class="mode" data-go="sougou"><span class="mode-t">総合所見</span><span class="mode-l">教科と合わせて220字</span><span class="mode-d">担任が書く行動総評（C列）と学習総評（E列）を組み立てます。</span><span class="mode-s" data-st="sougou"></span></button>
       <button type="button" class="mode" data-go="doutoku"><span class="mode-t">道徳</span><span class="mode-l">100字以内</span><span class="mode-d">内容項目と教材、文型を選んで書きます。</span><span class="mode-s" data-st="doutoku"></span></button>
@@ -549,6 +560,9 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
     </div>
   </div>
 </section>
+
+<!-- ============ 出席番号ごとに書く ============ -->
+<section id="tab-class" class="tab hidden"><div class="flow"><h2 class="bk-q" id="clQ" tabindex="-1"></h2><div id="clAsk"></div></div></section>
 
 <!-- ============ 総合所見（1画面に1つずつ） ============ -->
 <section id="tab-sougou" class="tab">
@@ -822,7 +836,7 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 <section id="tab-list" class="tab hidden">
   <div class="panel">
     <h2>設定</h2>
-    <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「Excel に貼る」のボタンか「コピー」で貼り付け、「次の児童を書く」で消してください。「教科担任」の所見パターンは、削除するまでこのブラウザに残ります。</p>
+    <p class="lead">書いている途中の文は、このブラウザの中だけに一時保存されます（外部には送信されません）。書き終えたら「Excel に貼る」のボタンか「コピー」で貼り付け、「次の児童を書く」で消してください。「出席番号ごとに書く」の文は、一覧の「くわしく」にある「全員分を消す」を押すまで残ります。「教科担任」の所見パターンは、削除するまでこのブラウザに残ります。</p>
     <label class="inline-check"><input type="checkbox" id="indentSougou"> 行動総評・学習総評の冒頭を1字空ける（Excel の見出しに「段落つける」とあります）</label>
     <label class="inline-check"><input type="checkbox" id="r8Check"> 本校R8・表記の約束の注意も「参考」として出す</label>
   </div>
@@ -883,9 +897,11 @@ function saveDB(){
     catch(e){ $('#saveState').textContent = '保存できません（ブラウザの設定を確認）'; }
   }, 250);
 }
-function rec(){
-  if(!DB.draft) DB.draft = {};
-  const r = DB.draft;
+// いま書いている出席番号。null なら、番号を付けない1人分（DB.draft）。アドレスの #sougou/12 と同じ
+let AT = null;
+// 学級の全員分：DB.cls = {size:人数, field:一覧で選んでいる欄, recs:{番号:DB.draft と同じ形}, words:総合の単元名など}
+function rec(no=AT){
+  const r = no ? (DB.cls.recs[no] ??= {}) : (DB.draft ??= {});
   r.sougou ??= {slots:[], text:'', manual:false};
   r.gaikoku ??= {slots:[], text:'', manual:false};
   r.tankyu ??= {unit:'', theme:'', method:'', product:'', picks:{}, text:'', manual:false};
@@ -1264,9 +1280,10 @@ function sgFlowInit(){
   };
   $('#sgSubjOpen').onclick = ()=>{ sgGo(3, 'subj'); };
   $('#sgNext').onclick = ()=>{
+    if(AT) return clNext();
     const old = rec().sougou, had = old.text.trim() || old.slots.length;
-    DB.draft.sougou = {slots:[], text:'', manual:false}; LAST.sgSheet = undefined; PANE.sg = 'build'; $('#sgMore').open = false; clearUndo($('#sgSlots')); sgRefresh(true); sgGo(0);
-    if(had) offerUndo($('#sgAsk'), '前の児童の総合所見を消して、次の児童を始めました。', ()=>{ DB.draft.sougou = old; $('#sgFinal').value = old.text; PANE.sg = old.manual ? 'edit' : 'build'; sgRefresh(true); sgGo(3); });
+    rec().sougou = {slots:[], text:'', manual:false}; LAST.sgSheet = undefined; PANE.sg = 'build'; $('#sgMore').open = false; clearUndo($('#sgSlots')); sgRefresh(true); sgGo(0);
+    if(had) offerUndo($('#sgAsk'), '前の児童の総合所見を消して、次の児童を始めました。', ()=>{ rec().sougou = old; $('#sgFinal').value = old.text; PANE.sg = old.manual ? 'edit' : 'build'; sgRefresh(true); sgGo(3); });
   };
 }
 
@@ -1311,10 +1328,11 @@ function flowInit(k, {pick, act, fresh, load, start=0}){
     if(FL[k].step===at && !ask.contains(document.activeElement)) ask.querySelector(`[data-t="${b.dataset.t}"]`)?.focus({preventScroll:true});
   };
   $(`#${k}Next`).onclick = ()=>{
+    if(AT) return clNext();
     const old = rec()[field];
     clearUndo($(`#${k}Done`)); $(`#${k}More`).open = false;
-    DB.draft[field] = fresh(old); load(DB.draft[field]); flowGo(k, start);
-    if((old.text||'').trim()) offerUndo(ask, '前の児童の文を消して、次の児童を始めました。', ()=>{ DB.draft[field] = old; load(old); flowGo(k, flowEnd(k)); });
+    rec()[field] = fresh(old); load(rec()[field]); flowGo(k, start);
+    if((old.text||'').trim()) offerUndo(ask, '前の児童の文を消して、次の児童を始めました。', ()=>{ rec()[field] = old; load(old); flowGo(k, flowEnd(k)); });
   };
 }
 
@@ -1677,7 +1695,7 @@ function tkInit(){
     load:o=>{ LAST.tkSheet = undefined; $('#tkFinal').value = o.text; tkRefresh(true); },
   });
   // 言葉を入れている間は、欄を作り直さず、文例だけを書きかえる（変換中の文字が消えないように）
-  $('#tkAsk').oninput = e=>{ const k = e.target.dataset.w; if(k){ rec().tankyu[k] = e.target.value; tkRefresh(true); } };
+  $('#tkAsk').oninput = e=>{ const k = e.target.dataset.w; if(k){ rec().tankyu[k] = e.target.value; if(AT) (DB.cls.words ??= {})[k] = e.target.value; tkRefresh(true); } };
   $('#tkFinal').oninput = ()=>{ const r=rec(); r.tankyu.text=$('#tkFinal').value; r.tankyu.manual=true; tkRefresh(false); };
   $('#tkFix').onclick = ()=>{ const b=$('#tkFinal').value, a=fixAll(b,'tankyu'); if(a===b) return toast('修正する表記はありませんでした'); tkSetManual(a); toast('修正しました'); };
   $('#tkCopy').onclick = ()=>copyText($('#tkFinal').value);
@@ -1850,8 +1868,54 @@ function settingsInit(){
   showCount();
   $('#newAll').onclick = ()=>{
     if(!confirmInline('#newAll')) return;
-    DB.draft = {}; saveDB(); loadStudent(); switchTab('home'); toast('文を消しました。次の児童を書けます');
+    AT = null; DB.draft = {}; saveDB(); loadStudent(); switchTab('home'); toast('文を消しました。次の児童を書けます');
   };
+}
+
+/* ================= 出席番号ごとに書く ================= */
+const CL_MAX = 50;
+const clFields = () => ['sougou','doutoku','gaikoku','tankyu'].filter(f=>(f!=='gaikoku' || S().grade<=4) && (f!=='tankyu' || S().grade>=3));
+const clText = (no, f) => { const t = DB.cls.recs[no]?.[f]?.text||''; return t.trim() ? t : ''; };
+const clNos = () => Array.from({length:DB.cls.size}, (_,i)=>i+1);
+const clCount = f => clNos().filter(no=>clText(no, f)).length;
+let clEdit = false;   // 人数を変えているとき
+const clTab = () => FLOW_TABS[location.hash.slice(1).split('/')[0]] ? location.hash.slice(1).split('/')[0] : DB.cls.field;
+function clNext(){ if(AT<DB.cls.size) switchTab(clTab(), true, AT+1); else { switchTab('class'); toast('最後の番号まで来ました'); } }
+function clDraw(){
+  const c = DB.cls;
+  if(!c || clEdit){
+    $('#clQ').textContent = '学級の人数は？';
+    $('#clAsk').innerHTML = `<form id="clForm"><label class="cl-n"><input type="number" id="clSize" inputmode="numeric" min="1" max="${CL_MAX}" required value="${c ? c.size : ''}" aria-label="学級の人数"> 人</label><p class="hint">最後の出席番号を入れます。欠番があっても、そのまま使えます。</p><div class="actions"><button class="btn primary">${c ? '人数を変える' : 'はじめる'}</button>${c ? '<button type="button" class="btn quiet" data-a="cancel">やめる</button>' : ''}</div></form>`;
+    return;
+  }
+  const fs = clFields(), f = fs.includes(c.field) ? c.field : (c.field = fs[0]), rest = clNos().find(no=>!clText(no, f));
+  $('#clQ').textContent = '何番を書く？';
+  $('#clAsk').innerHTML = `<div class="cl-f" role="group" aria-label="書く欄">${fs.map(x=>`<button type="button" data-f="${x}" aria-pressed="${x===f}">${FLOW_TABS[x]}<small>${clCount(x)}／${c.size}人</small></button>`).join('')}</div>
+    <div class="cl-g">${clNos().map(no=>{ const t = clText(no, f), st = status(t, f); return `<button type="button" class="bk-c" data-no="${no}" aria-pressed="${!!t}" aria-label="${no}番　${t ? `${len(t)}字${st==='err' ? '　要修正' : st==='warn' ? '　注意' : ''}` : 'まだ'}">${no}<small class="${st}">${!t ? '' : st==='err' ? '要修正' : st==='warn' ? '注意' : len(t)+'字'}</small></button>`; }).join('')}</div>
+    <div class="actions">${rest ? `<button type="button" class="btn primary" data-no="${rest}">まだの番号から書く（${rest}番）</button>` : `<b>${FLOW_TABS[f]}は、全員分書けました。</b>`}</div>
+    <details class="src flow-more"><summary>くわしく（人数を変える・全員分を消す）</summary><p>文は、このパソコンのこのブラウザの中だけに保存されます。ほかのパソコンでは開けません。児童名は入れません。Excel に貼り終えたら、「全員分を消す」で消してください。</p><div class="actions"><button type="button" class="btn" data-a="size">人数を変える</button><button type="button" class="btn quiet danger" id="clWipe" data-a="wipe">全員分を消す</button></div></details>`;
+}
+function clInit(){
+  $('#clAsk').onsubmit = e=>{
+    e.preventDefault();
+    const n = Math.floor(+$('#clSize').value); if(!(n>=1 && n<=CL_MAX)) return toast(`1〜${CL_MAX}の数字を入れてください`);
+    const c = DB.cls ??= {size:n, field:'sougou', recs:{}}; c.size = n; clEdit = false; saveDB(); clDraw(); $('#clQ').focus({preventScroll:true});
+    if(Object.keys(c.recs).some(no=>no>n && ['sougou','doutoku','gaikoku','tankyu'].some(f=>clText(no, f)))) toast(`${n+1}番からの文は、消さずに残してあります。人数を戻すと出てきます`);
+  };
+  $('#clAsk').onclick = e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const c = DB.cls;
+    if(b.dataset.no) return switchTab(c.field, true, +b.dataset.no);
+    if(b.dataset.f){ c.field = b.dataset.f; saveDB(); clDraw(); return $(`#clAsk [data-f="${c.field}"]`).focus({preventScroll:true}); }
+    if(b.dataset.a==='size'){ clEdit = true; clDraw(); $('#clSize').select(); }
+    if(b.dataset.a==='cancel'){ clEdit = false; clDraw(); }
+    if(b.dataset.a==='wipe'){
+      if(!confirmInline('#clWipe')) return;
+      const {recs, words} = c; c.recs = {}; c.words = {}; saveDB(); clDraw(); window.scrollTo({top:0});
+      offerUndo($('#clAsk'), '全員分の文を消しました。', ()=>{ c.recs = recs; c.words = words; saveDB(); clDraw(); });
+    }
+  };
+  $('#noSel').onchange = ()=>switchTab(document.querySelector('.tab:not(.hidden)').id.slice(4), true, +$('#noSel').value);
 }
 
 /* ================= 共通 ================= */
@@ -1870,26 +1934,33 @@ function tabMarks(){
   set('sougou', r.sougou.text, 'sougou'); set('doutoku', r.doutoku.text, 'doutoku'); set('gaikoku', r.gaikoku.text, 'gaikoku'); set('tankyu', r.tankyu.text, 'tankyu');
 }
 function afterChange(){ tabMarks(); }
-const FLOW_TABS = {kyouka:'教科担任', sougou:'総合所見', doutoku:'道徳', gaikoku:'外国語活動', tankyu:'総合的な学習の時間'};   // 1画面に1つずつ進む画面
-const TABS = ['home','sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'];
+const FLOW_TABS = {class:'出席番号ごとに書く', kyouka:'教科担任', sougou:'総合所見', doutoku:'道徳', gaikoku:'外国語活動', tankyu:'総合的な学習の時間'};   // 1画面に1つずつ進む画面
+const CHILD_TABS = ['sougou','doutoku','gaikoku','tankyu','ai'];   // 出席番号を選んだまま使う画面
+const TABS = ['home','class','sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'];
 // push=false は、ブラウザの「戻る」で来たとき
-function switchTab(name, push=true){
+function switchTab(name, push=true, no=AT){
   if(!TABS.includes(name)) name = 'home';
+  no = CHILD_TABS.includes(name) && DB.cls && no>=1 && no<=DB.cls.size ? no : null;
+  if(no!==AT){ AT = no; loadStudent(); }
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+name));
   document.body.classList.toggle('at-home', name==='home');
-  document.body.classList.toggle('in-flow', !!FLOW_TABS[name]); $('#flowTitle').textContent = FLOW_TABS[name] || '';
+  document.body.classList.toggle('in-flow', !!FLOW_TABS[name]); $('#flowTitle').textContent = (AT ? `${AT}番　` : '') + (FLOW_TABS[name] || '');
+  document.body.classList.toggle('in-class', !!AT); $('#flowBack').textContent = AT ? '← 一覧' : '← トップ'; $('#noWrap').classList.toggle('hidden', !AT);
+  if(AT){ fillSelect($('#noSel'), clNos().map(n=>({v:n, t:n+'番'})), false); $('#noSel').value = AT; if(FLOW_TABS[name]) DB.cls.field = name; }
+  if(name==='class'){ clEdit = false; clearUndo($('#clAsk')); clDraw(); }
   if(name==='ai') aiRefresh();   // 書き換えたプロンプトは残す
   if(name==='home') homeRefresh();
   if(name==='sougou') sgFlow();
   for(const k in FLOWS) if(FLOWS[k].field===name) FLOWS[k].draw();
-  if(push && location.hash.slice(1)!==name) history.pushState(null, '', '#'+name);
+  const at = name + (AT ? '/'+AT : ''); if(push && location.hash.slice(1)!==at) history.pushState(null, '', '#'+at);
   document.dispatchEvent(new CustomEvent('tabshown', {detail:name}));
   window.scrollTo({top:0});
 }
 // トップのカードに、書きかけの字数と赤ペンの様子を出す
 function homeRefresh(){
   const r = rec(), g = S().grade;
+  $('#homeClass').textContent = DB.cls ? clFields().map(f=>`${FLOW_TABS[f]} ${clCount(f)}／${DB.cls.size}人`).join('　') : '';
   $('#homeCtx').textContent = `${g}年・${S().term}`;
   const lim = Object.fromEntries(['sougou','doutoku','gaikoku','tankyu'].map(k=>[k, FIELDS[k].limit]));
   const txt = {sougou:r.sougou.text, doutoku:r.doutoku.text, gaikoku:r.gaikoku.text, tankyu:r.tankyu.text};
@@ -1908,11 +1979,17 @@ function loadStudent(){
   document.querySelectorAll('.undo-note').forEach(x=>x.remove()); rec(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
   PANE.sg = rec().sougou.manual ? 'edit' : 'build'; PANE.gk = rec().gaikoku.manual ? 'edit' : 'build';
   $('#aiMemo').value=''; $('#aiAnswer').value=''; AI.dirty=false;
-  SGF.step = rec().sougou.manual ? 3 : 0; SGF.sub = '';
-  MR.key = MR.unit = GK.area = '';
+  // 学級の全員分では、単元名と言葉を、前に書いた児童から引きつぐ
+  const tk = rec().tankyu; if(AT && !tk.text.trim() && !['unit','theme','method','product'].some(k=>tk[k])) Object.assign(tk, DB.cls.words);
+  // 出席番号を選んだときは、書いてある文があれば「できあがり」から始める
+  const made = f => AT ? !!(rec()[f].text||'').trim() : rec()[f].manual;
+  SGF.step = made('sougou') ? 3 : 0; SGF.sub = '';
+  if(!AT) MR.key = MR.unit = '';   // 学級の全員分では、教材名なども引きつぐ
+  GK.area = '';
+  ['sg','mr','gk','tk'].forEach(k=>{ $(`#${k}Next`).textContent = !AT ? '次の児童へ' : AT<DB.cls.size ? `次へ（${AT+1}番）` : '一覧へ'; $(`#${k}More`).open = false; });
   // 手で直した文があるときは「できあがり」から始める
   Object.assign(FL.mr, {step:(rec().doutoku.text||'').trim() ? flowEnd('mr') : 0, sub:''});
-  for(const k of ['gk','tk']) Object.assign(FL[k], {step:rec()[FLOWS[k].field].manual ? flowEnd(k) : 0, sub:''});
+  for(const k of ['gk','tk']) Object.assign(FL[k], {step:made(FLOWS[k].field) ? flowEnd(k) : k==='tk' && AT && tk.unit ? 1 : 0, sub:''});
   $('#sgFinal').value = rec().sougou.text; $('#gkFinal').value = rec().gaikoku.text; $('#tkFinal').value = rec().tankyu.text;   // 直接編集した文は、保存してあるものから戻す
   sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); tkFlow();
   $('#saveState').textContent = '';
@@ -1928,14 +2005,16 @@ function init(){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
   $('#grade').onchange = ()=>{
     const end = FL.gk.step===flowEnd('gk'); S().grade = +$('#grade').value; Object.assign(FL.gk, {step:end ? flowEnd('gk') : 0, sub:''});   // 外国語活動は学年で手順がちがう
-    saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); homeRefresh(); };
-  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); homeRefresh(); };
+    saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); homeRefresh(); clDraw(); };
+  $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); homeRefresh(); clDraw(); };
   initPanes();
-  sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit();
+  sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit(); clInit();
   boot();
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));
-  window.addEventListener('popstate', ()=>switchTab(location.hash.slice(1), false));
-  switchTab(location.hash.slice(1), false);
+  // アドレスの #sougou/12 は、12番の総合所見
+  const byHash = ()=>{ const [name, no] = location.hash.slice(1).split('/'); switchTab(name, false, +no||null); };
+  window.addEventListener('popstate', byHash);
+  byHash();
 }
 init();
 </script>
