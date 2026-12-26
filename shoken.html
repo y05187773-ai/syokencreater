@@ -462,7 +462,7 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .bk-v{font-weight:700;color:var(--ai);white-space:nowrap}.bk-t{flex:1}.bk-c .cnt{white-space:nowrap}
 .bk-foot{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--desk);border-top:2px solid var(--edge)}
 .bk-foot .btn{min-width:min(320px,100%);min-height:56px;font-size:18px}
-/* 1画面に1つずつ進む画面（教科担任・総合所見） */
+/* 1画面に1つずつ進む画面（教科担任と、担任が書く欄） */
 .flow{max-width:860px;margin:0 auto;padding-bottom:130px}
 .flow-head{display:none;align-items:center;gap:14px;font-size:20px}
 .in-flow .flow-head{display:flex}.in-flow .brand,.in-flow nav.tabs,.in-flow #newAll,.in-flow footer.refs{display:none}
@@ -475,7 +475,8 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .flow-more{margin-top:22px}.flow-more>summary{font-size:16px;min-height:44px;padding:8px 0;cursor:pointer}
 .flow .pen-box:not(:has(.issue:not(.ok))){display:none}
 .flow .slot{margin-bottom:8px}
-.flow #sgFix{margin-top:10px}
+.flow .pen-box>.btn{margin-top:10px}
+.flow input[type=text]{width:100%;min-height:56px;font-size:18px}.flow .ask-w{display:block;margin-bottom:18px}.flow-list .bk-c:has(.kt){display:flex;gap:10px;align-items:flex-start}.flow-list .kt{flex:none;margin-top:4px}
 .paper{position:fixed;inset:auto 0 0;background:var(--panel);border-top:2px solid var(--edge);z-index:5}
 .paper>div{max-width:892px;margin:0 auto;padding:12px 16px 16px;display:flex;gap:16px;align-items:flex-start}
 .paper p{margin:0;flex:1;min-width:0;max-height:84px;overflow:auto;font-size:16px}.paper strong{white-space:nowrap}
@@ -599,155 +600,77 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 </section>
 
 
-<!-- ============ 道徳 ============ -->
+<!-- ============ 道徳（1画面に1つずつ） ============ -->
 <section id="tab-doutoku" class="tab hidden">
-  <div class="work">
-    <div class="build">
-      <section class="stp">
-        <span class="num">1</span>
-        <h2>内容項目を選ぶ</h2>
-        <p class="lead">学年段階の内容項目から、所見で取り上げる授業のものを選びます。</p>
-        <div class="row"><select id="moralSel" aria-label="内容項目"></select></div>
-        <details class="src"><summary>学習指導要領の内容項目を見る</summary><div id="moralSrc"></div></details>
-      </section>
-      <section class="stp">
-        <span class="num">2</span>
-        <h2>教材と文型を選ぶ</h2>
-        <p class="lead">数値で評価せず、多面的・多角的な見方への発展や、自分との関わりで考えを深めた姿を書きます。</p>
-        <div class="row"><input type="text" id="moralUnit" placeholder="教材名（省略可。例：はしの上のおおかみ）"><select id="moralTpl" aria-label="文型"></select></div>
-        <div class="compose">
-          <textarea id="moralPreview" class="preview"></textarea>
-          <div class="compose-foot"><span class="cnt" id="moralPrevCount"></span><button class="btn primary" id="moralSet">この文にする</button></div>
-        </div>
-      </section>
-    </div>
-    <aside class="sheet-col">
-      <div class="sheet">
-        <div class="sheet-head"><h2>道徳</h2><span class="who" id="mrWho"></span><span class="rt">100字以内</span></div>
+  <div class="flow" id="mrFlow">
+    <ol class="bk-steps" id="mrSteps"></ol>
+    <h2 class="bk-q" id="mrQ" tabindex="-1"></h2>
+    <div id="mrAsk"></div>
+    <div id="mrDone" class="hidden">
+      <textarea id="mrFinal" class="final" spellcheck="false" aria-label="道徳の所見"></textarea>
+      <div class="mbar" id="mrMeters"></div>
+      <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="mrSum"></span></p><ul class="issues" id="mrIssues"></ul><button class="btn sm" id="mrFix">表記を自動修正</button></div>
+      <div class="xl-box" id="mrExcel"></div>
+      <div class="actions"><button class="btn primary" id="mrCopy">コピー</button><button class="btn" id="mrNext">次の児童へ</button></div>
+      <details class="src flow-more" id="mrMore"><summary>くわしく（マス目・総合所見と合わせてコピー・AIに相談）</summary>
         <div class="grid-sheet" id="mrSheet" style="--cols:20"></div>
-        <div class="mbar" id="mrMeters"></div>
-        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="mrSum"></span></p><ul class="issues" id="mrIssues"></ul></div>
-        <p class="pen-title" style="margin-top:18px">あゆみに書く文</p>
-        <textarea id="mrFinal" class="final" spellcheck="false" style="min-height:100px" aria-label="道徳の所見"></textarea>
-        <div class="callout" id="mrAll" style="margin:12px 0 0"></div>
-        <div class="actions">
-          <button class="btn primary" id="mrFix">表記を自動修正</button>
-          <button class="btn" id="mrCopy">コピー</button>
-          <button class="btn" id="mrCopyAll" title="あゆみでは総合所見と道徳を同じ欄に書くため、続けてコピーします">総合所見と合わせてコピー</button>
-          <button class="btn" data-ai="doutoku">AIに相談</button>
-          <span class="sp"></span>
-          <button class="btn quiet danger" id="mrClear">消去</button>
-        </div>
-        <div class="xl-box" id="mrExcel"></div>
-        <div class="rulebox"><b>Excel との関係</b>　Excel の「後期道徳入力」C列に入れます。100字を超えると字数の色が変わります。人格そのものを評価する書き方はしません。</div>
-      </div>
-    </aside>
+        <div class="actions"><button class="btn" data-ai="doutoku">AIに相談</button><button class="btn" id="mrCopyAll" title="あゆみでは総合所見と道徳を同じ欄に書くため、続けてコピーします">総合所見と合わせてコピー</button><button class="btn quiet danger" id="mrClear">消去</button></div>
+        <div class="rulebox"><b>Excel との関係</b>　Excel では、総合所見とは別のシート「後期道徳入力」のC列に入れます。100字を超えると字数の色が変わります。人格そのものを評価する書き方はしません。</div>
+      </details>
+    </div>
   </div>
+  <div class="paper hidden" id="mrPaper"></div>
 </section>
 
-<!-- ============ 外国語活動 ============ -->
+<!-- ============ 外国語活動（1画面に1つずつ） ============ -->
 <section id="tab-gaikoku" class="tab hidden">
-  <div id="gkNA" class="callout hidden"><b>5・6年は「外国語」が教科です。</b>外国語の学習の様子は「総合所見」の教科の欄で書きます。</div>
-  <div class="work" id="gkMain">
-    <div class="build">
-      <section class="stp" id="gk12">
-        <span class="num">1</span>
-        <h2>外国語活動・国際理解活動の様子</h2>
-        <p class="lead">1・2年の文例です。</p>
-        <div class="row"><select id="gk12Sel"></select><button class="btn" id="gk12Add">追加</button></div>
-      </section>
-      <section class="stp" id="gk34">
-        <span class="num">1</span>
-        <h2>領域別の目標から書く</h2>
-        <p class="lead">3・4年の外国語活動の目標（聞くこと、話すこと［やり取り］、話すこと［発表］）をもとにします。</p>
-        <div class="row"><select id="gkAreaSel" aria-label="領域"></select></div>
-        <div class="items" id="gkItems" role="listbox"></div>
-        <div class="row" style="margin-top:8px"><select id="gkEndSel" aria-label="語尾"></select></div>
-        <div class="compose">
-          <textarea id="gkPreview" class="preview"></textarea>
-          <div class="compose-foot"><span></span><button class="btn primary" id="gkAdd">この文を追加</button></div>
-        </div>
-        <h2 style="margin-top:16px">態度・活動の様子</h2>
-        <div class="row" style="margin-top:6px"><select id="gkTaiSel"></select><button class="btn" id="gkTaiAdd">追加</button></div>
-      </section>
-      <section class="stp">
-        <span class="num">2</span>
-        <h2>自分で書いて追加</h2>
-        <div class="row" style="margin-top:8px"><input type="text" id="gkFree" placeholder="自由に入力"><button class="btn" id="gkFreeAdd">追加</button></div>
-      </section>
-    </div>
-    <aside class="sheet-col">
-      <div class="sheet">
-        <div class="sheet-head"><h2>外国語活動</h2><span class="who" id="gkWho"></span></div>
+  <div id="gkNA" class="flow hidden"><h2 class="bk-q">5・6年は「外国語」が教科です</h2><p>外国語の所見は、「教科担任」の画面で書きます。</p><div class="actions"><button type="button" class="btn primary" onclick="switchTab('kyouka')">教科担任へ</button></div></div>
+  <div class="flow" id="gkFlow">
+    <ol class="bk-steps" id="gkSteps"></ol>
+    <h2 class="bk-q" id="gkQ" tabindex="-1"></h2>
+    <div id="gkAsk"></div>
+    <div id="gkDone" class="hidden">
+      <span id="gkManual" class="badge hidden">手入力で編集中</span>
+      <div data-pane-of="gk" data-pane="build"><div class="slots" id="gkSlots"></div></div>
+      <div data-pane-of="gk" data-pane="edit" class="hidden"><textarea id="gkFinal" class="final" spellcheck="false" aria-label="外国語活動の所見"></textarea></div>
+      <div class="mbar" id="gkMeters"></div>
+      <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="gkSum"></span></p><ul class="issues" id="gkIssues"></ul><button class="btn sm" id="gkFix">表記を自動修正</button></div>
+      <div class="xl-box" id="gkExcel"></div>
+      <div class="actions"><button class="btn primary" id="gkCopy">コピー</button><button class="btn" id="gkNext">次の児童へ</button></div>
+      <details class="src flow-more" id="gkMore"><summary>くわしく（マス目・直接編集・AIに相談）</summary>
         <div class="grid-sheet" id="gkSheet" style="--cols:20"></div>
         <p class="sheet-note">マス目は字数の目安です。実際のあゆみでは135字の枠に中央揃えで3行に収めます。</p>
-        <div class="mbar" id="gkMeters"></div>
-        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="gkSum"></span></p><ul class="issues" id="gkIssues"></ul></div>
-        <div class="seg" role="group" data-seg="gk"><button data-pane="build" aria-pressed="true">組み立て</button><button data-pane="edit" aria-pressed="false">直接編集</button></div><span id="gkManual" class="badge hidden">手入力で編集中</span>
-        <div data-pane-of="gk" data-pane="build"><div class="slots" id="gkSlots"></div></div>
-        <div data-pane-of="gk" data-pane="edit" class="hidden"><textarea id="gkFinal" class="final" spellcheck="false" style="min-height:110px"></textarea></div>
-        <div class="actions">
-          <button class="btn primary" id="gkFix">表記を自動修正</button>
-          <button class="btn" id="gkCopy">コピー</button>
-          <button class="btn" data-ai="gaikoku">AIに相談</button>
-          <span class="sp"></span>
-          <button class="btn quiet" id="gkRebuild">組み立てから作り直す</button>
-          <button class="btn quiet danger" id="gkClear">消去</button>
-        </div>
-        <div class="xl-box" id="gkExcel"></div>
+        <div class="seg" role="group" aria-label="直し方の切り替え" data-seg="gk"><button data-pane="build" aria-pressed="true">1文ずつ直す</button><button data-pane="edit" aria-pressed="false">直接編集</button></div>
+        <div class="actions"><button class="btn" data-ai="gaikoku">AIに相談</button><button class="btn quiet" id="gkRebuild" title="直接編集をやめて、組み立ての文から作り直します">組み立てから作り直す</button><button class="btn quiet danger" id="gkClear">消去</button></div>
         <div class="rulebox"><b>Excel との関係</b>　「後期外国語活動入力」C列に入れます。100字を超えると字数の色が変わります。改行しません。</div>
-      </div>
-    </aside>
+      </details>
+    </div>
   </div>
+  <div class="paper hidden" id="gkPaper"></div>
 </section>
 
-<!-- ============ 総合的な学習の時間 ============ -->
+<!-- ============ 総合的な学習の時間（1画面に1つずつ） ============ -->
 <section id="tab-tankyu" class="tab hidden">
-  <div class="work">
-    <div class="build">
-      <section class="stp">
-        <span class="num">1</span>
-        <h2>学習活動（単元名）</h2>
-        <p class="lead">あゆみには「」をつけて記入します。</p>
-        <div class="row"><input type="text" id="tkUnit" placeholder="例：まちの魅力を伝えよう"></div>
-      </section>
-      <section class="stp">
-        <span class="num">2</span>
-        <h2>言葉を入れる</h2>
-        <p class="lead">文例の {テーマ} {方法} {成果物} に入ります。</p>
-        <div class="row"><input type="text" id="tkTheme" placeholder="テーマ　例：地域の商店街の魅力"></div>
-        <div class="row"><input type="text" id="tkMethod" placeholder="方法　例：店の人へのインタビュー"></div>
-        <div class="row"><input type="text" id="tkProduct" placeholder="成果物　例：パンフレット"></div>
-      </section>
-      <section class="stp">
-        <span class="num">3</span>
-        <h2>探究の過程に沿って選ぶ</h2>
-        <p class="lead">課題の設定 → 情報の収集 → 整理・分析 → まとめ・表現 → 取組・成長</p>
-        <div id="tkSteps"></div>
-      </section>
-    </div>
-    <aside class="sheet-col">
-      <div class="sheet">
-        <div class="sheet-head"><h2>総合的な学習の時間</h2><span class="who" id="tkWho"></span></div>
-        <p class="sheet-note" id="tkUnitShow" style="margin:0 0 8px;font-size:16px;color:var(--ink-2)"></p>
+  <div class="flow" id="tkFlow">
+    <ol class="bk-steps" id="tkSteps"></ol>
+    <h2 class="bk-q" id="tkQ" tabindex="-1"></h2>
+    <div id="tkAsk"></div>
+    <div id="tkDone" class="hidden">
+      <p class="sheet-note" id="tkUnitShow"></p>
+      <span id="tkManual" class="badge hidden">手入力で編集中</span>
+      <textarea id="tkFinal" class="final" spellcheck="false" aria-label="総合的な学習の時間の所見"></textarea>
+      <div class="mbar" id="tkMeters"></div>
+      <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="tkSum"></span></p><ul class="issues" id="tkIssues"></ul><button class="btn sm" id="tkFix">表記を自動修正</button></div>
+      <div class="xl-box" id="tkExcel"></div>
+      <div class="actions"><button class="btn primary" id="tkCopy">コピー</button><button class="btn" id="tkNext">次の児童へ</button></div>
+      <details class="src flow-more" id="tkMore"><summary>くわしく（マス目・AIに相談）</summary>
         <div class="grid-sheet" id="tkSheet" style="--cols:18"></div>
-        <div class="mbar" id="tkMeters"></div>
-        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="tkSum"></span></p><ul class="issues" id="tkIssues"></ul></div>
-        <p class="pen-title" style="margin-top:18px">あゆみに書く文 <span id="tkManual" class="badge hidden">手入力で編集中</span></p>
-        <textarea id="tkFinal" class="final" spellcheck="false" style="min-height:120px" aria-label="総合的な学習の時間の所見"></textarea>
-        <div class="actions">
-          <button class="btn primary" id="tkFix">表記を自動修正</button>
-          <button class="btn" id="tkCopy">コピー</button>
-          <button class="btn" data-ai="tankyu">AIに相談</button>
-          <span class="sp"></span>
-          <button class="btn quiet" id="tkRebuild">組み立てから作り直す</button>
-          <button class="btn quiet danger" id="tkClear">消去</button>
-        </div>
-        <div class="xl-box" id="tkExcel"></div>
+        <div class="actions"><button class="btn" data-ai="tankyu">AIに相談</button><button class="btn quiet" id="tkRebuild" title="手で直した文をやめて、選んだ文例から作り直します">組み立てから作り直す</button><button class="btn quiet danger" id="tkClear">消去</button></div>
         <div class="rulebox"><b>Excel との関係</b>　「後期総合的な学習の時間入力」のC列（単元名）とE列（所見）に入れます。100字を超えると字数の色が変わります。課題・取り組み・活動の様子・成長の様子を具体的に。改行しません。</div>
-      </div>
-    </aside>
+      </details>
+    </div>
   </div>
+  <div class="paper hidden" id="tkPaper"></div>
 </section>
 
 <!-- ============ 教科担任 ============ -->
@@ -1347,6 +1270,54 @@ function sgFlowInit(){
   };
 }
 
+/* ================= 道徳・外国語活動・総合的な学習の時間：1画面に1つずつ ================= */
+const FL = {mr:{step:0, sub:''}, gk:{step:0, sub:''}, tk:{step:0, sub:''}};   // sub は SGF と同じ
+const FLOWS = {   // names：手順の名前。最後はいつも「できあがり」
+  mr:{field:'doutoku', names:()=>['内容項目','教材名','文','できあがり'], draw:()=>mrFlow()},
+  gk:{field:'gaikoku', names:()=>S().grade<=2 ? ['様子','できあがり'] : ['領域','目標','態度','できあがり'], draw:()=>gkFlow()},
+  tk:{field:'tankyu', names:()=>['単元名','課題','情報','整理','まとめ','取組','できあがり'], draw:()=>tkFlow()},
+};
+const flowEnd = k => FLOWS[k].names().length-1;
+function flowGo(k, step, sub=''){ FL[k].step = step; FL[k].sub = sub; FLOWS[k].draw(); window.scrollTo({top:0}); $(`#${k}Q`).focus({preventScroll:true}); }
+// 手順・見出し・下に出す書きかけの文。「できあがり」なら true を返す
+function flowShell(k, done, q){
+  const {field, names} = FLOWS[k], end = FL[k].step===flowEnd(k), t = (rec()[field].text||'').trim();
+  $(`#${k}Steps`).innerHTML = stepNav(names(), FL[k].step, done, 'data-step');
+  $(`#${k}Q`).textContent = end ? 'できあがり' : q;
+  $(`#${k}Ask`).classList.toggle('hidden', end); $(`#${k}Done`).classList.toggle('hidden', !end);
+  $(`#${k}Paper`).classList.toggle('hidden', end || !t);
+  $(`#${k}Paper`).innerHTML = `<div><p>${esc(t)}</p><strong>${len(t)}／${FIELDS[field].limit}字</strong></div>`;
+  return end;
+}
+const flowCard = (i, html, on) => `<button type="button" class="bk-c" data-t="${i}" aria-pressed="${!!on}">${html}</button>`;
+const flowNext = on => on ? '<button type="button" class="btn primary" data-a="next">次へ</button>' : '<button type="button" class="btn quiet" data-a="next">入れない</button>';
+// 学年末は Excel 用のコピーを使う。総合的な学習の時間は単元名も付くので、所見だけのコピーも残す
+function flowExcel(k, t){
+  const xl = S().term==='学年末' && !!t.trim(); $(`#${k}Excel`).classList.toggle('hidden', !xl);
+  const b = $(`#${k}Copy`);
+  b.classList.toggle('hidden', xl && k!=='tk'); b.classList.toggle('primary', !xl); b.textContent = xl ? '所見だけをコピー' : 'コピー';
+}
+// pick(b)：カードを押したとき　act(名前)：「次へ」以外のボタン　fresh(前の内容)：次の児童の始まり　load(内容)：画面に戻す
+function flowInit(k, {pick, act, fresh, load, start=0}){
+  const {field} = FLOWS[k], ask = $(`#${k}Ask`);
+  $(`#${k}Steps`).onclick = e=>{ const b = e.target.closest('[data-step]'); if(b) flowGo(k, +b.dataset.step); };
+  ask.onclick = e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.a==='next') return flowGo(k, FL[k].step+1);
+    if(b.dataset.a) return act(b.dataset.a, b);
+    if(b.dataset.t==null) return;
+    clearUndo(ask);
+    const at = FL[k].step; pick(+b.dataset.t);
+    if(FL[k].step===at && !ask.contains(document.activeElement)) ask.querySelector(`[data-t="${b.dataset.t}"]`)?.focus({preventScroll:true});
+  };
+  $(`#${k}Next`).onclick = ()=>{
+    const old = rec()[field];
+    clearUndo($(`#${k}Done`)); $(`#${k}More`).open = false;
+    DB.draft[field] = fresh(old); load(DB.draft[field]); flowGo(k, start);
+    if((old.text||'').trim()) offerUndo(ask, '前の児童の文を消して、次の児童を始めました。', ()=>{ DB.draft[field] = old; load(old); flowGo(k, flowEnd(k)); });
+  };
+}
+
 /* ================= 総合所見＋道徳 ================= */
 const SG = { k:'all', item:null, src:'cs' };
 const appendText = (cur, add, indent) => cur.trim() ? cur.trimEnd()+add : (indent ? '　' : '')+add;
@@ -1422,19 +1393,16 @@ function sgInitControls(){
   $('#sgRebuild').onclick = ()=>{ const r=rec(), old=r.sougou.text, was=r.sougou.manual; r.sougou.manual=false; PANE.sg='build'; sgRefresh(false); if(was && old.trim()) offerUndo($('#sgSlots'), '直接編集した文を、組み立ての文に置きかえました。', ()=>sgSetManual(old)); toast('組み立て欄から作り直しました'); };
   $('#sgClear').onclick = ()=>{ if(!confirmInline('#sgClear')) return; const r=rec(); r.sougou={slots:[],text:'',manual:false}; clearUndo($('#sgSlots')); sgRefresh(true); };
   // 道徳
-  $('#moralSel').onchange = moralPreview; $('#moralUnit').oninput = moralPreview; $('#moralTpl').onchange = moralPreview;
-  $('#moralPreview').oninput = ()=>{ $('#moralPrevCount').textContent = len($('#moralPreview').value)+'字／'+FIELDS.doutoku.limit+'字'; };
-  fillSelect($('#moralTpl'), P.moralTemplates.map((t,i)=>({v:i, t:'文型：'+t.label})));
-  $('#moralSet').onclick = ()=>{ const v=$('#moralPreview').value.trim(); if(!v) return;
-    const r = rec(), old = r.doutoku.text||'', byHand = old.trim() && old!==r.doutoku.made;   // made=前に「この文にする」で入れた文
-    r.doutoku.text = r.doutoku.made = autoFix(v).text; mrRefresh(); toast('道徳の文にしました');
-    if(byHand && old!==r.doutoku.text) offerUndo($('#mrFinal'), '前に書いた文を置きかえました。', ()=>{ rec().doutoku.text = old; mrRefresh(); });
-  };
+  flowInit('mr', {
+    pick:i=>{ if(FL.mr.step===0){ MR.key = mrItems()[i].key; return flowGo('mr', 1); } mrSet(mrSentence(i)); flowGo('mr', 3); },
+    fresh:()=>({text:''}), load:()=>mrRefresh(),
+  });
+  $('#mrAsk').oninput = e=>{ if(e.target.id==='moralUnit') MR.unit = e.target.value; };
   $('#mrFinal').oninput = ()=>{ rec().doutoku.text = $('#mrFinal').value; mrRefresh(); };
   $('#mrFix').onclick = ()=>{ const r=rec(); const b=r.doutoku.text, a=fixAll(b,'doutoku'); if(a===b) return toast('修正する表記はありませんでした'); r.doutoku.text=a; mrRefresh(); toast('表記を修正しました'); };
   $('#mrCopy').onclick = ()=>copyText(rec().doutoku.text);
   $('#mrCopyAll').onclick = ()=>{ const r=rec(); const all=(r.sougou.text||'')+(r.doutoku.text||''); copyText(all); };
-  $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; clearUndo($('#mrFinal')); mrRefresh(); };
+  $('#mrClear').onclick = ()=>{ if(!confirmInline('#mrClear')) return; rec().doutoku.text=''; clearUndo($('#mrDone')); mrRefresh(); };
 }
 // 2回押しで確定する簡易確認（ダイアログを使わない）
 function confirmInline(sel){
@@ -1450,11 +1418,7 @@ function sgOnGrade(){
   [...$('#evalSel').options].forEach(o=>{ if(o.value==='A') o.disabled = isFirst; });
   if(isFirst && $('#evalSel').value==='A') $('#evalSel').value='';
   sgAreas();
-  const b = band(g);
-  const items = C.moral.filter(m=>m[b]);
-  const cats = [...new Set(items.map(m=>m.cat))];
-  fillSelect($('#moralSel'), cats.map(c=>({group:c.replace('主として',''), items:items.filter(m=>m.cat===c).map(m=>({v:m.key, t:m.key}))})));
-  moralPreview();
+  mrFlow();
 }
 function sgAreas(){
   const subj = $('#subjSel').value, g = S().grade;
@@ -1542,34 +1506,50 @@ function mrRefresh(){
   meters($('#mrMeters'), [{label:'道徳', n:len(t), limit:FIELDS.doutoku.limit}]);
   const list = renderIssues($('#mrIssues'), t, 'doutoku', fix=>{ r.doutoku.text = fix(r.doutoku.text); mrRefresh(); });
   renderSheet($('#mrSheet'), t, 'doutoku', list);
-  const a = len(r.sougou.text||''), b = len(t), all = a+b;
-  $('#mrAll').innerHTML = `Excel では、道徳は総合所見とは別のシート（後期道徳入力）に入れます。`;
   EXCEL.render($('#mrExcel'), [{name:'道徳', sheet:'後期道徳入力', col:'C', text:EXCEL.clean(t)}], {term:S().term});
+  flowExcel('mr', t); mrFlow();
   saveDB(); afterChange();
 }
-function moralPreview(){
-  const key = $('#moralSel').value; const m = C.moral.find(x=>x.key===key);
-  if(!m){ $('#moralPreview').value=''; return; }
-  const b = band(S().grade);
-  $('#moralSrc').innerHTML = `<p><strong>［${esc(m.key)}］</strong>（${b[0]}・${b[1]}年）${esc(m[b]||'')}</p>`;
-  const tpl = P.moralTemplates[+$('#moralTpl').value || 0].t;
-  const unit = $('#moralUnit').value.trim();
-  const text = autoFix(tpl.replace('{前置き}', unit ? `道徳の「${unit.replace(/^「|」$/g,'')}」では、` : '道徳では、').replace('{価値}', P.moralValues[m.key] || m.key)).text;
-  $('#moralPreview').value = text; $('#moralPrevCount').textContent = len(text)+'字／'+FIELDS.doutoku.limit+'字';
+const MR = {key:'', unit:''};   // 選んでいる内容項目と教材名
+const mrItems = () => C.moral.filter(m=>m[band(S().grade)]);
+function mrSentence(i){
+  const unit = MR.unit.trim();
+  return autoFix(P.moralTemplates[i].t.replace('{前置き}', unit ? `道徳の「${unit.replace(/^「|」$/g,'')}」では、` : '道徳では、').replace('{価値}', P.moralValues[MR.key] || MR.key)).text;
+}
+function mrSet(text){
+  const r = rec(), old = r.doutoku.text||'', byHand = old.trim() && old!==r.doutoku.made;   // made=前に選んで入れた文
+  r.doutoku.text = r.doutoku.made = text; mrRefresh();
+  if(byHand && old!==text) offerUndo($('#mrDone'), '前に書いた文を置きかえました。', ()=>{ rec().doutoku.text = old; mrRefresh(); });
+}
+function mrFlow(){
+  const f = FL.mr, items = mrItems(), m = items.find(x=>x.key===MR.key), t = rec().doutoku.text||'';
+  if(!m){ MR.key = ''; if(f.step===1 || f.step===2) f.step = 0; }   // 学年を変えて、その内容項目がなくなったとき
+  if(flowShell('mr', [!!m, !!MR.unit.trim(), !!t.trim()], ['どの内容項目？','教材名は？','どの文にする？'][f.step])) return;
+  if(f.step===0){
+    $('#mrAsk').innerHTML = [...new Set(items.map(x=>x.cat))].map(c=>`<p class="pick-h">${esc(c.replace('主として',''))}</p><div class="bk-grid">${items.map((x,i)=>x.cat===c ? flowCard(i, esc(x.key), x===m) : '').join('')}</div>`).join('')
+      + (m ? `<div class="actions">${flowNext(true)}</div>` : '');
+  } else if(f.step===1){
+    $('#mrAsk').innerHTML = `<input type="text" id="moralUnit" aria-label="教材名" placeholder="例：はしの上のおおかみ" value="${esc(MR.unit)}"><p class="hint">書かなくても進めます。</p><div class="actions">${flowNext(true)}</div>`;
+  } else {
+    const b = band(S().grade);
+    $('#mrAsk').innerHTML = `<div class="flow-list">${P.moralTemplates.map((x,i)=>{ const v = mrSentence(i); return flowCard(i, esc(v), v===t); }).join('')}</div>
+      <details class="src flow-more"><summary>学習指導要領の内容項目を見る</summary><p><strong>［${esc(m.key)}］</strong>（${b[0]}・${b[1]}年）${esc(m[b])}</p></details>`;
+  }
 }
 
 /* ================= 外国語活動 ================= */
-const GK = { item:null };
+const GK = {area:'', end:'dekita'};   // 選んでいる領域と文末
 function gkCompose(r){ const b = r.gaikoku.slots.map(s=>s.text.trim()).join(''); return b ? '　'+b : ''; }
-function gkAdd(text){
-  const r = rec(), t = autoFix(text).text; r.gaikoku.slots.push({type:'g', text:t});
+// 目標の文か、態度の文か。前の版でつくった文には part がない
+const gkPart = s => s.part || (P.gaikoku34tai.some(t=>autoFix(t).text===s.text) ? 'tai' : 'goal');
+function gkAdd(text, part){
+  const r = rec(), t = autoFix(text).text, slots = r.gaikoku.slots, at = part==='goal' ? slots.findIndex(s=>gkPart(s)==='tai') : -1;
+  slots.splice(at<0 ? slots.length : at, 0, {type:'g', part, text:t});   // 目標の文は、態度の文の前に入れる
   if(r.gaikoku.manual){ gkSetManual(appendText(r.gaikoku.text, t, true)); return toast('直接編集している文の最後に足しました'); }
   gkRefresh(true);
 }
 function gkRefresh(rebuild, typing=false){
-  const r = rec(), g = S().grade;
-  $('#gkNA').classList.toggle('hidden', g<=4); $('#gkMain').classList.toggle('hidden', g>4);
-  $('#gk12').classList.toggle('hidden', g>2); $('#gk34').classList.toggle('hidden', g<=2);
+  const r = rec();
   if(r.gaikoku.manual) $('#gkSlots').innerHTML = MANUAL_NOTE;
   else if(!typing) renderSlots($('#gkSlots'), r.gaikoku.slots, (st)=>gkRefresh(st, !st));
   if(!r.gaikoku.manual){ r.gaikoku.text = gkCompose(r); $('#gkFinal').value = r.gaikoku.text; }
@@ -1578,55 +1558,88 @@ function gkRefresh(rebuild, typing=false){
   meters($('#gkMeters'), [{label:'外国語活動', n:len(t), limit:FIELDS.gaikoku.limit}]);
   const list = renderIssues($('#gkIssues'), t, 'gaikoku', fix=>gkSetManual(fix($('#gkFinal').value)));
   renderSheet($('#gkSheet'), t, 'gaikoku', list);
-  setPane('gk', r.gaikoku.manual ? 'edit' : PANE.gk);
   EXCEL.render($('#gkExcel'), [{name:'外国語活動', sheet:'後期外国語活動入力', col:'C', text:EXCEL.clean(t)}], {term:S().term});
+  flowExcel('gk', t); gkFlow();
   saveDB(); afterChange(rebuild);
 }
 function gkSetManual(text){ const r=rec(); r.gaikoku.text=text; r.gaikoku.manual=true; $('#gkFinal').value=text; gkRefresh(false); }
 function gkInit(){
-  fillSelect($('#gk12Sel'), P.gaikoku12.map(t=>({v:t,t})));
-  fillSelect($('#gkTaiSel'), P.gaikoku34tai.map(t=>({v:t,t})));
-  const gkN = ((N.subjects['外国語活動']||{}).crit||{})['34']||[];
-  fillSelect($('#gkAreaSel'), [{group:'学習指導要領の領域別目標', items:C.gaikokugoKatsudo.map((a,i)=>({v:String(i),t:a.name}))},
-    {group:'評価規準の例（国研）', items:[...new Set(gkN.map(c=>c.ctx))].map(c=>({v:'n:'+c, t:c}))}]);
-  fillSelect($('#gkEndSel'), ENDINGS.map(e=>({v:e.id,t:'語尾：'+e.label})));
-  $('#gk12Add').onclick = ()=>gkAdd($('#gk12Sel').value);
-  $('#gkTaiAdd').onclick = ()=>gkAdd($('#gkTaiSel').value);
-  $('#gkFreeAdd').onclick = ()=>{ const v=$('#gkFree').value.trim(); if(v){ gkAdd(v.endsWith('。')?v:v+'。'); $('#gkFree').value=''; } };
-  $('#gkAreaSel').onchange = ()=>{ GK.item=null; gkItems(); };
-  $('#gkEndSel').onchange = gkPreview;
-  $('#gkAdd').onclick = ()=>{ const v=$('#gkPreview').value.trim(); if(v) gkAdd(v); };
+  flowInit('gk', {
+    pick:i=>{
+      if(gkKind()==='area'){ GK.area = C.gaikokugoKatsudo[i].name; return flowGo('gk', 1); }
+      const r = rec().gaikoku, t = gkList()[i].t, at = r.slots.findIndex(s=>s.text===t);
+      if(at<0) return gkPick(t);
+      if(r.manual) return toast('この文はもう入っています。「できあがり」で直せます');
+      r.slots.splice(at,1); gkRefresh(true);
+    },
+    act:(a, b)=>{
+      if(a==='skip') return flowGo('gk', 2);
+      if(a==='end') return gkEnd(b.dataset.e);
+      if(a==='own'){ const v = $('#gkOwn').value.trim(); if(!v) return toast('文を書いてください'); FL.gk.sub = ''; return gkPick(v.endsWith('。') ? v : v+'。'); }
+      FL.gk.sub = a==='back' ? '' : a; gkFlow(); (a==='ownon' ? $('#gkOwn') : $('#gkQ')).focus({preventScroll:true});
+    },
+    fresh:()=>({slots:[], text:'', manual:false}),
+    load:o=>{ LAST.gkSheet = undefined; $('#gkFinal').value = o.text; PANE.gk = o.manual ? 'edit' : 'build'; gkRefresh(true); },
+  });
   $('#gkFinal').oninput = ()=>{ const r=rec(); r.gaikoku.text=$('#gkFinal').value; r.gaikoku.manual=true; gkRefresh(false); };
   $('#gkFix').onclick = ()=>{ const b=$('#gkFinal').value, a=fixAll(b,'gaikoku'); if(a===b) return toast('修正する表記はありませんでした'); gkSetManual(a); toast('修正しました'); };
   $('#gkCopy').onclick = ()=>copyText($('#gkFinal').value);
   $('#gkRebuild').onclick = ()=>{ const r=rec(), old=r.gaikoku.text, was=r.gaikoku.manual; r.gaikoku.manual=false; PANE.gk='build'; gkRefresh(false); if(was && old.trim()) offerUndo($('#gkSlots'), '直接編集した文を、組み立ての文に置きかえました。', ()=>gkSetManual(old)); };
   $('#gkClear').onclick = ()=>{ if(!confirmInline('#gkClear')) return; const r=rec(); r.gaikoku={slots:[],text:'',manual:false}; clearUndo($('#gkSlots')); gkRefresh(true); };
-  gkItems();
 }
-function gkCur(){
-  const v = $('#gkAreaSel').value || '0';
-  if(v.startsWith('n:')) return ((N.subjects['外国語活動']||{}).crit||{})['34'].filter(c=>c.ctx===v.slice(2)).map(c=>({k:c.k, t:c.t, nier:true}));
-  return C.gaikokugoKatsudo[+v].items.map(it=>({k:'全', t:it.t}));
+const gkKind = () => S().grade<=2 ? 'goal' : ['area','goal','tai'][FL.gk.step];
+// いまの手順で選べる文
+function gkList(){
+  if(gkKind()==='tai') return P.gaikoku34tai.map(t=>({t:autoFix(t).text}));
+  if(S().grade<=2) return P.gaikoku12.map(t=>({t:autoFix(t).text}));
+  const e = GK.end, nEnd = {dekita:'teimashita', naru:'teimasu', chikara:'teimasu', sugata:'sugata', c1:'c', c2:'c'}[e];
+  const cs = (C.gaikokugoKatsudo.find(a=>a.name===GK.area)||{items:[]}).items, nier = (((N.subjects['外国語活動']||{}).crit||{})['34']||[]).filter(c=>c.ctx===GK.area);
+  return [...cs.map(it=>({t:autoFix(applyEnding(toStem(autoFix(it.t).text), e)).text})), ...nier.map(c=>({k:c.k, t:autoFix(nierSentence(c.t, nEnd)).text}))];
 }
-function gkItems(){
-  const a = { items: gkCur() };
-  $('#gkItems').innerHTML = a.items.map((it,i)=>`<label class="item" aria-selected="${GK.item===i}"><input type="radio" name="gkItem" value="${i}" ${GK.item===i?'checked':''}><span class="kt k-${it.k}">${it.nier ? it.k : 'アイウ'[i]}</span><span>${esc(autoFix(it.t).text)}</span></label>`).join('');
-  $('#gkItems').querySelectorAll('input').forEach(r=>r.onchange=()=>{ GK.item=+r.value; gkItems(); gkPreview(); });
+// 1つ目を選んだら次へ進む。戻ってきたときは、足したり外したりできる
+function gkPick(t){
+  const part = gkKind(), first = !rec().gaikoku.slots.some(s=>S().grade<=2 || gkPart(s)===part);
+  gkAdd(t, part); if(first) flowGo('gk', FL.gk.step+1);
 }
-function gkPreview(){
-  const it = gkCur()[GK.item];
-  if(!it) return;
-  const e = $('#gkEndSel').value;
-  $('#gkPreview').value = it.nier
-    ? nierSentence(it.t, {dekita:'teimashita', naru:'teimasu', chikara:'teimasu', sugata:'sugata', c1:'c', c2:'c'}[e] || 'teimashita')
-    : autoFix(applyEnding(toStem(autoFix(it.t).text), e)).text;
+// 文末を変える。この画面で選んである文も、いっしょに変える
+function gkEnd(id){
+  const old = gkList(), r = rec().gaikoku; GK.end = id;
+  if(!r.manual){ const now = gkList(); r.slots.forEach(s=>{ const i = old.findIndex(x=>x.t===s.text); if(i>=0) s.text = now[i].t; }); }
+  gkRefresh(true); $('#gkAsk summary').focus({preventScroll:true});
+}
+function gkFlow(){
+  const g = S().grade, f = FL.gk, r = rec().gaikoku;
+  $('#gkNA').classList.toggle('hidden', g<=4); $('#gkFlow').classList.toggle('hidden', g>4);
+  if(g>4) return $('#gkPaper').classList.add('hidden');
+  if(gkKind()==='goal' && g>2 && !GK.area) f.step = 0;
+  const kind = gkKind(), has = p => r.slots.some(s=>gkPart(s)===p);
+  if(flowShell('gk', g<=2 ? [r.slots.length>0] : [has('goal'), has('goal'), has('tai')], {area:'どの領域？', goal:g<=2 ? '活動の様子は？' : `${GK.area}の様子は？`, tai:'態度や活動の様子は？'}[kind])) return setPane('gk', r.manual ? 'edit' : PANE.gk);
+  if(kind==='area'){
+    $('#gkAsk').innerHTML = `<div class="flow-list">${C.gaikokugoKatsudo.map((a,i)=>flowCard(i, `<b>${esc(a.name)}</b>`, a.name===GK.area)).join('')}</div><div class="actions">${flowNext(has('goal'))}</div>`;
+    if(!has('goal')) $('#gkAsk [data-a="next"]').dataset.a = 'skip';
+    return;
+  }
+  if(f.sub==='ownon'){
+    $('#gkAsk').innerHTML = '<textarea id="gkOwn" class="final" aria-label="自分で書く文" placeholder="ここに書く"></textarea><div class="actions"><button type="button" class="btn primary" data-a="own">この文を入れる</button><button type="button" class="btn quiet" data-a="back">文例にもどる</button></div>';
+    return;
+  }
+  const all = gkList(), on = x => r.slots.some(s=>s.text===x.t), mine = g<=2 ? r.slots.length>0 : has(kind);
+  const nier = all.filter(x=>x.k), more = nier.length>0 && f.sub!=='more' && !nier.some(on);   // 評価規準の例は長いので、はじめは出さない
+  const cards = xs => `<div class="flow-list">${xs.map(x=>flowCard(all.indexOf(x), (x.k ? `<span class="kt k-${x.k}">${x.k}</span> ` : '')+esc(x.t), on(x))).join('')}</div>`;
+  $('#gkAsk').innerHTML = (kind==='goal' && g>2 ? `<details class="src flow-more ask-w"><summary>文末を変える（いまは ${esc(ENDINGS.find(e=>e.id===GK.end).label)}）</summary><div class="ends" role="group" aria-label="文末">${ENDINGS.map(e=>`<button type="button" data-a="end" data-e="${e.id}" aria-pressed="${e.id===GK.end}">${esc(e.label)}</button>`).join('')}</div></details>` : '')
+    + cards(all.filter(x=>!x.k)) + (nier.length && !more ? '<p class="pick-h">評価規準の例（国研）から</p>'+cards(nier) : '')
+    + `<div class="actions">${mine ? flowNext(true) : ''}<button type="button" class="btn" data-a="ownon">自分で書く</button>${more ? '<button type="button" class="btn" data-a="more">ほかの文例を見る</button>' : ''}${mine ? '' : flowNext(false)}</div>`;
 }
 
 /* ================= 総合的な学習の時間 ================= */
+const TK_WORD = {1:['theme','テーマ','例：地域の商店街の魅力'], 2:['method','方法','例：店の人へのインタビュー'], 4:['product','成果物','例：パンフレット']};   // その手順の文例に入る言葉
+function tkFill(t){
+  const k = rec().tankyu, vars = {'{テーマ}':k.theme||'〇〇', '{方法}':k.method||'〇〇', '{成果物}':k.product||'〇〇'};
+  return t.replace(/\{テーマ\}|\{方法\}|\{成果物\}/g, m=>vars[m]);
+}
+const tkHas = i => { const j = rec().tankyu.picks[i]; return j!=null && j!==''; };
 function tkCompose(r){
-  const vars = {'{テーマ}':r.tankyu.theme||'〇〇', '{方法}':r.tankyu.method||'〇〇', '{成果物}':r.tankyu.product||'〇〇'};
-  const body = P.tankyu.map((st,i)=>{ const j = r.tankyu.picks[i]; return j==null||j==='' ? '' : st.items[+j]; }).join('')
-    .replace(/\{テーマ\}|\{方法\}|\{成果物\}/g, m=>vars[m]);
+  const body = tkFill(P.tankyu.map((st,i)=>tkHas(i) ? st.items[+r.tankyu.picks[i]] : '').join(''));
   return body ? autoFix('　'+body).text : '';
 }
 function tkRefresh(rebuild){
@@ -1642,29 +1655,46 @@ function tkRefresh(rebuild){
   const unit = EXCEL.clean(r.tankyu.unit).trim(), body = EXCEL.clean(t);
   EXCEL.render($('#tkExcel'), [unit && body.trim() ? {name:'単元名と所見', sheet:'後期総合的な学習の時間入力', col:'C', text:`${unit}\t\t${body}`, n:len(body)} : {name:'所見', sheet:'後期総合的な学習の時間入力', col:'E', text:body}],
     {term:S().term, lead:unit ? 'C列のセルに貼ると、単元名と所見がそれぞれの列に入ります。' : '単元名を書くと、単元名と所見をまとめてコピーできます。'});
+  flowExcel('tk', t); tkShell(); tkCards();
   saveDB(); afterChange(rebuild);
 }
 function tkSetManual(text){ const r=rec(); r.tankyu.text=text; r.tankyu.manual=true; $('#tkFinal').value=text; tkRefresh(false); }
 function tkRebuild(){
   const r = rec(), old = r.tankyu.text, was = r.tankyu.manual; r.tankyu.manual = false; tkRefresh(true);
-  if(was && old.trim() && old!==r.tankyu.text) offerUndo($('#tkFinal'), '手で直した文を、選んだ文例の文に置きかえました。', ()=>tkSetManual(old));
+  if(was && old.trim() && old!==r.tankyu.text) offerUndo($('#tkDone'), '手で直した文を、選んだ文例の文に置きかえました。', ()=>tkSetManual(old));
 }
 function tkInit(){
-  $('#tkSteps').innerHTML = P.tankyu.map((st,i)=>`<div class="row"><select data-step="${i}" aria-label="${esc(st.step)}"><option value="">${esc(st.step)}：使わない</option>${st.items.map((t,j)=>`<option value="${j}">${esc(st.step)}：${esc(t)}</option>`).join('')}</select></div>`).join('');
-  $('#tkSteps').querySelectorAll('select').forEach(s=>s.onchange=()=>{ const r=rec(); r.tankyu.picks[s.dataset.step]=s.value; tkRebuild(); });
-  [['#tkUnit','unit'],['#tkTheme','theme'],['#tkMethod','method'],['#tkProduct','product']].forEach(([sel,k])=>{
-    $(sel).oninput = ()=>{ const r=rec(); r.tankyu[k]=$(sel).value; tkRefresh(true); };
+  flowInit('tk', {
+    pick:j=>{
+      const r = rec().tankyu, i = FL.tk.step-1, first = !tkHas(i), w = TK_WORD[FL.tk.step];
+      r.picks[i] = !first && +r.picks[i]===j ? '' : String(j); tkRebuild();
+      if(!tkHas(i)) return;
+      if(w && !r[w[0]].trim()){ toast(`${w[1]}を書いてください`); return $('#tkWord').focus(); }
+      if(first) flowGo('tk', FL.tk.step+1);
+    },
+    // 単元名と言葉は学級で同じことが多いので、次の児童にも残す
+    fresh:o=>({...o, picks:{}, text:'', manual:false}), start:1,
+    load:o=>{ LAST.tkSheet = undefined; $('#tkFinal').value = o.text; tkRefresh(true); },
   });
+  // 言葉を入れている間は、欄を作り直さず、文例だけを書きかえる（変換中の文字が消えないように）
+  $('#tkAsk').oninput = e=>{ const k = e.target.dataset.w; if(k){ rec().tankyu[k] = e.target.value; tkRefresh(true); } };
   $('#tkFinal').oninput = ()=>{ const r=rec(); r.tankyu.text=$('#tkFinal').value; r.tankyu.manual=true; tkRefresh(false); };
   $('#tkFix').onclick = ()=>{ const b=$('#tkFinal').value, a=fixAll(b,'tankyu'); if(a===b) return toast('修正する表記はありませんでした'); tkSetManual(a); toast('修正しました'); };
   $('#tkCopy').onclick = ()=>copyText($('#tkFinal').value);
   $('#tkRebuild').onclick = tkRebuild;
-  $('#tkClear').onclick = ()=>{ if(!confirmInline('#tkClear')) return; const r=rec(); r.tankyu={unit:'',theme:'',method:'',product:'',picks:{},text:'',manual:false}; clearUndo($('#tkFinal')); tkLoad(); tkRefresh(true); };
+  $('#tkClear').onclick = ()=>{ if(!confirmInline('#tkClear')) return; const r=rec(); r.tankyu={unit:'',theme:'',method:'',product:'',picks:{},text:'',manual:false}; clearUndo($('#tkDone')); tkRefresh(true); };
 }
-function tkLoad(){
-  const r = rec();
-  $('#tkUnit').value=r.tankyu.unit; $('#tkTheme').value=r.tankyu.theme; $('#tkMethod').value=r.tankyu.method; $('#tkProduct').value=r.tankyu.product;
-  $('#tkSteps').querySelectorAll('select').forEach(s=>s.value = r.tankyu.picks[s.dataset.step] ?? '');
+const tkShell = () => flowShell('tk', [!!rec().tankyu.unit.trim(), ...P.tankyu.map((x,i)=>tkHas(i))], FL.tk.step ? P.tankyu[FL.tk.step-1]?.step+'は？' : '単元名は？');
+function tkFlow(){
+  if(tkShell()) return;
+  const w = FL.tk.step ? TK_WORD[FL.tk.step] : ['unit','単元名','例：まちの魅力を伝えよう'];
+  $('#tkAsk').innerHTML = (w ? `<label class="ask-w">${FL.tk.step ? `<span class="pick-h">${w[1]}</span>` : ''}<input type="text" id="tkWord" data-w="${w[0]}" aria-label="${w[1]}" placeholder="${w[2]}" value="${esc(rec().tankyu[w[0]])}"></label>` : '') + '<div id="tkCards"></div>';
+  tkCards();
+}
+function tkCards(){
+  const box = $('#tkCards'), i = FL.tk.step-1; if(!box || FL.tk.step===flowEnd('tk')) return;
+  box.innerHTML = i<0 ? `<div class="actions">${flowNext(true)}</div>`
+    : `<div class="flow-list">${P.tankyu[i].items.map((t,j)=>flowCard(j, esc(autoFix(tkFill(t)).text), tkHas(i) && +rec().tankyu.picks[i]===j)).join('')}</div><div class="actions">${flowNext(tkHas(i))}</div>`;
 }
 
 /* ================= AIに相談 ================= */
@@ -1775,9 +1805,9 @@ function aiInit(){
     if(!t) return toast('AIの回答を貼り付けてください');
     t = fixAll(t, f);
     if(f==='sougou'){ sgSetManual(t); switchTab('sougou'); sgGo(3); }
-    else if(f==='doutoku'){ rec().doutoku.text=t; mrRefresh(); switchTab('doutoku'); }
-    else if(f==='gaikoku'){ gkSetManual(t); switchTab('gaikoku'); }
-    else { tkSetManual(t); switchTab('tankyu'); }
+    else if(f==='doutoku'){ rec().doutoku.text=t; mrRefresh(); switchTab('doutoku'); flowGo('mr', flowEnd('mr')); }
+    else if(f==='gaikoku'){ gkSetManual(t); switchTab('gaikoku'); flowGo('gk', flowEnd('gk')); }
+    else { tkSetManual(t); switchTab('tankyu'); flowGo('tk', flowEnd('tk')); }
     toast('所見の欄に入れました（表記も修正済み）');
   };
   document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>{ $('#aiField').value=b.dataset.ai; if(AI.dirty && buildPrompt()!==AI.base) aiRefresh(true); switchTab('ai'); });
@@ -1838,11 +1868,9 @@ function tabMarks(){
   const r = rec();
   const set = (k, text, field) => { const el = document.querySelector(`[data-mk="${k}"]`); if(el) el.className = 'mk ' + status(text, field); };
   set('sougou', r.sougou.text, 'sougou'); set('doutoku', r.doutoku.text, 'doutoku'); set('gaikoku', r.gaikoku.text, 'gaikoku'); set('tankyu', r.tankyu.text, 'tankyu');
-  const who = `${S().grade}年　${S().term}`;
-  ['#mrWho','#gkWho','#tkWho'].forEach(s=>$(s).textContent = who);
 }
 function afterChange(){ tabMarks(); }
-const FLOW_TABS = {kyouka:'教科担任', sougou:'総合所見'};   // 1画面に1つずつ進む画面
+const FLOW_TABS = {kyouka:'教科担任', sougou:'総合所見', doutoku:'道徳', gaikoku:'外国語活動', tankyu:'総合的な学習の時間'};   // 1画面に1つずつ進む画面
 const TABS = ['home','sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'];
 // push=false は、ブラウザの「戻る」で来たとき
 function switchTab(name, push=true){
@@ -1854,6 +1882,7 @@ function switchTab(name, push=true){
   if(name==='ai') aiRefresh();   // 書き換えたプロンプトは残す
   if(name==='home') homeRefresh();
   if(name==='sougou') sgFlow();
+  for(const k in FLOWS) if(FLOWS[k].field===name) FLOWS[k].draw();
   if(push && location.hash.slice(1)!==name) history.pushState(null, '', '#'+name);
   document.dispatchEvent(new CustomEvent('tabshown', {detail:name}));
   window.scrollTo({top:0});
@@ -1876,12 +1905,16 @@ function homeRefresh(){
   gk.classList.toggle('off', g>4); gk.querySelector('.mode-d').textContent = g>4 ? '5・6年は「外国語」が教科です（教科担任で書きます）。' : '1〜4年。領域別の目標から書きます。';
 }
 function loadStudent(){
-  document.querySelectorAll('.undo-note').forEach(x=>x.remove()); rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
+  document.querySelectorAll('.undo-note').forEach(x=>x.remove()); rec(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
   PANE.sg = rec().sougou.manual ? 'edit' : 'build'; PANE.gk = rec().gaikoku.manual ? 'edit' : 'build';
   $('#aiMemo').value=''; $('#aiAnswer').value=''; AI.dirty=false;
   SGF.step = rec().sougou.manual ? 3 : 0; SGF.sub = '';
+  MR.key = MR.unit = GK.area = '';
+  // 手で直した文があるときは「できあがり」から始める
+  Object.assign(FL.mr, {step:(rec().doutoku.text||'').trim() ? flowEnd('mr') : 0, sub:''});
+  for(const k of ['gk','tk']) Object.assign(FL[k], {step:rec()[FLOWS[k].field].manual ? flowEnd(k) : 0, sub:''});
   $('#sgFinal').value = rec().sougou.text; $('#gkFinal').value = rec().gaikoku.text; $('#tkFinal').value = rec().tankyu.text;   // 直接編集した文は、保存してあるものから戻す
-  sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false);
+  sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); tkFlow();
   $('#saveState').textContent = '';
 }
 function boot(){
@@ -1893,7 +1926,9 @@ function boot(){
 function init(){
   loadDB();
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-  $('#grade').onchange = ()=>{ S().grade = +$('#grade').value; saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); homeRefresh(); };
+  $('#grade').onchange = ()=>{
+    const end = FL.gk.step===flowEnd('gk'); S().grade = +$('#grade').value; Object.assign(FL.gk, {step:end ? flowEnd('gk') : 0, sub:''});   // 外国語活動は学年で手順がちがう
+    saveDB(); sgOnGrade(); sgRefresh(false); gkRefresh(false); homeRefresh(); };
   $('#term').onchange = ()=>{ S().term = $('#term').value; saveDB(); sgOnGrade(); sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false); homeRefresh(); };
   initPanes();
   sgInitControls(); gkInit(); tkInit(); aiInit(); ckInit(); settingsInit();
