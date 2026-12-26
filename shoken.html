@@ -250,16 +250,7 @@ nav.tabs button[aria-selected=true]::after{display:none}
 .stp{border-bottom:2px dashed var(--line)}
 .stp::before{background:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 8px)}
 .num{border:0;background:var(--ai-soft);color:var(--ai);font-family:var(--maru)}
-#stp2 .num{background:var(--sky-soft);color:var(--sky)}
-#stp3 .num{background:var(--kin-soft);color:var(--kin)}
-#stp4 .num{background:#fde8ef;color:#a8365f}
 .stp.done .num{background:var(--ai);color:var(--ai-ink)}
-#stp2.done .num{background:var(--sky);color:#fff}
-#stp3.done .num{background:var(--kin);color:#fff}
-#stp4.done .num{background:#a8365f;color:#fff}
-.sg-lead{margin:0;padding:14px 18px;font-size:16px;line-height:1.7;color:var(--ink-2);border-bottom:2px dashed var(--line)}
-.sg-subj>summary{cursor:pointer;font-weight:700;font-size:18px;padding:4px 0;color:var(--ink-2)}
-.sg-subj[open]>summary{margin-bottom:10px}
 .stp h2,.panel h2,.sheet-head h2,.pen-title{font-family:var(--maru);font-weight:700}
 .btn{border-radius:99px;padding:6px 16px}
 .btn.primary{box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
@@ -319,18 +310,8 @@ nav.tabs .tab-home{color:var(--ink-2)}
 .xl li.now .btn{border-color:var(--ai);color:var(--ai)}
 
 /* ── 教科担任 ── */
-.k-jump{display:none}
-@media (max-width:1020px){.k-jump{display:inline-flex}}
-#kList{scroll-margin-top:150px}
-.k-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.k-bar .sp,.pat .sp{flex:1}
-.k-bar .pick{gap:6px}
-.k-look{border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;margin-bottom:10px;background:var(--panel)}
-.k-look-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.k-look-h .sp{flex:1}
-#kLookPick{margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.k-look-m{margin:8px 0 0;font-size:16px;line-height:1.7;color:var(--ink-2)}.k-look-m .btn{margin-left:6px}
+.pat .sp{flex:1}
 .k-none{color:var(--muted);font-size:14px}
-.k-head-now{margin:10px 0 0;font-size:16px}.k-head-now b{font-family:var(--mincho);font-weight:400;background:var(--ai-soft);padding:2px 8px;border-radius:4px}
 #kArea button{min-height:40px;padding:4px 12px}
 #kPats{margin-top:10px}
 .pat{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-bottom:8px;background:var(--panel)}
@@ -384,7 +365,6 @@ header.top{border-bottom:2px solid var(--edge);box-shadow:none}
 .f{color:var(--ink);font-weight:700}
 nav.tabs{gap:8px;padding-bottom:12px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
 .sheet-col{top:146px;max-height:calc(100vh - 162px)}
-#kList{scroll-margin-top:160px}
 .tab-g{font-size:14px;font-weight:700;color:var(--ink-2);margin:0 0 0 12px;white-space:nowrap}
 .tab-g:first-of-type{margin-left:4px}
 nav.tabs button{border-radius:6px;border:2px solid transparent;padding:6px 12px;color:var(--ink);font-size:17px}
@@ -415,12 +395,9 @@ select:hover,input:hover,textarea:hover{border-color:var(--edge)}
 .stp{border-bottom:0;padding:6px 0 26px 50px}
 .stp::before{display:none}
 .num{left:0;top:6px;width:36px;height:36px;font-size:18px;border:2px solid var(--edge);background:var(--panel);color:var(--ink)}
-#stp2 .num,#stp3 .num,#stp4 .num{background:var(--panel);color:var(--ink)}
-.stp.done .num,#stp2.done .num,#stp3.done .num,#stp4.done .num{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
+.stp.done .num{background:var(--ai);border-color:var(--ai);color:var(--ai-ink)}
 .stp h2{font-size:22px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--edge)}
 .stp .lead,.panel .lead,.hint{font-size:16px;color:var(--ink-2)}
-.sg-lead{padding:0 0 18px;border-bottom:0;font-size:16px;color:var(--ink-2)}
-.sg-subj>summary{font-size:18px;color:var(--ink)}
 .items{border:2px solid var(--edge-2);border-radius:6px;background:var(--panel)}
 .item{font-size:16px;border-left-width:4px}
 .item[aria-selected=true]{background:var(--ai-soft);font-weight:700}
@@ -459,7 +436,7 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .mode.tool{background:var(--panel)}
 .home-h{font-size:18px;color:var(--ink);border-bottom:2px solid var(--edge);padding-bottom:6px}
 /* Excel・教科担任 */
-.xl-box,.k-look,.pat{border:2px solid var(--edge-2)}
+.xl-box,.pat{border:2px solid var(--edge-2)}
 .pat.on{border-color:var(--ai)}
 .xl li{font-size:16px}
 .pat-c{font-size:14px}
@@ -485,6 +462,29 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 .bk-v{font-weight:700;color:var(--ai);white-space:nowrap}.bk-t{flex:1}.bk-c .cnt{white-space:nowrap}
 .bk-foot{position:sticky;bottom:0;margin-top:20px;padding:12px 0;background:var(--desk);border-top:2px solid var(--edge)}
 .bk-foot .btn{min-width:min(320px,100%);min-height:56px;font-size:18px}
+/* 1画面に1つずつ進む画面（教科担任・総合所見） */
+.flow{max-width:860px;margin:0 auto;padding-bottom:130px}
+.flow-head{display:none;align-items:center;gap:14px;font-size:20px}
+.in-flow .flow-head{display:flex}.in-flow .brand,.in-flow nav.tabs,.in-flow #newAll,.in-flow footer.refs{display:none}
+.in-flow .top-inner{padding-bottom:12px}
+.bk-steps button{width:100%;min-height:44px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.bk-steps button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.flow-list{display:grid;gap:12px}.flow-list .bk-c{font-weight:400}
+.flow .actions{margin-top:18px}.flow .actions .btn{min-height:52px}
+.flow .flow-sub{margin-top:34px;padding-top:18px;border-top:2px solid var(--line)}
+.flow-more{margin-top:22px}.flow-more>summary{font-size:16px;min-height:44px;padding:8px 0;cursor:pointer}
+.flow .pen-box:not(:has(.issue:not(.ok))){display:none}
+.flow .slot{margin-bottom:8px}
+.flow #sgFix{margin-top:10px}
+.paper{position:fixed;inset:auto 0 0;background:var(--panel);border-top:2px solid var(--edge);z-index:5}
+.paper>div{max-width:892px;margin:0 auto;padding:12px 16px 16px;display:flex;gap:16px;align-items:flex-start}
+.paper p{margin:0;flex:1;min-width:0;max-height:84px;overflow:auto;font-size:16px}.paper strong{white-space:nowrap}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,72px);gap:10px;align-items:center;margin-bottom:12px}
+.gr .bk-c{text-align:center;font-size:22px;padding:8px 0}
+.k-use small{display:block;font-size:14px;color:var(--ai);font-weight:700}.k-use small .pat-w{margin-left:10px}
+.k-use .bk-c{display:block;font-weight:400;margin:0;flex:1;min-width:0;width:auto}
+#kSubj small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+@media (max-width:640px){.gr{grid-template-columns:minmax(0,1fr) repeat(3,54px)}.bk-q{font-size:24px}.bk-steps li{font-size:14px}.flow .slot{grid-template-columns:minmax(0,1fr) auto}.flow .slot .tag{grid-column:1/-1;justify-self:start}}
 /* 文末を選ぶ */
 .ends{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 10px}
 .ends>b{font-size:16px;margin-right:4px}
@@ -500,6 +500,7 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="#home" onclick="event.preventDefault();switchTab('home')" title="トップ（モードを選ぶ）へ" style="color:inherit;text-decoration:none"><span class="seal" aria-hidden="true">所</span><span><span class="sub">荏田西小専用</span><span class="nm">所見クリエイター</span></span><span class="beta">β版</span></a>
+    <div class="flow-head"><button type="button" class="btn" onclick="switchTab('home')">← トップ</button><b id="flowTitle"></b></div>
     <div class="ctx">
       <label class="f">学年 <select id="grade"></select></label>
       <label class="f">時期 <select id="term"><option>前期</option><option>学年末</option></select></label>
@@ -548,39 +549,13 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
   </div>
 </section>
 
-<!-- ============ 総合所見 ============ -->
+<!-- ============ 総合所見（1画面に1つずつ） ============ -->
 <section id="tab-sougou" class="tab">
-  <div class="work">
-    <div class="build">
-      <p class="sg-lead">Excel の「後期総合所見入力」では、<b>行動総評（C列）</b>と<b>学習総評（E列）</b>を担任が書き、各教科の列は教科担任が書きます。全部を合わせて220字が目安です。</p>
-      <section class="stp" id="stp1">
-        <span class="num">1</span>
-        <h2>行動総評</h2>
-        <p class="lead">Excel の C列。行動面の様子を書きます。</p>
-        <div class="row"><select id="koudouSel" aria-label="行動総評の文例"></select><button class="btn" id="koudouAdd">追加</button></div>
-        <div class="row"><input type="text" id="koudouFree" placeholder="自分で書いて追加する"><button class="btn" id="koudouFreeAdd">追加</button></div>
-      </section>
-
-      <section class="stp" id="stp2">
-        <span class="num">2</span>
-        <h2>学習総評</h2>
-        <p class="lead">Excel の E列。学習全体の様子を書きます。</p>
-        <div class="row"><select id="openSel" aria-label="学習総評の文例"></select><button class="btn" id="openAdd">追加</button></div>
-        <div class="row"><input type="text" id="openFree" placeholder="自分で書いて追加する"><button class="btn" id="openFreeAdd">追加</button></div>
-      </section>
-
-      <section class="stp" id="stp3">
-        <span class="num">3</span>
-        <h2>今後の期待</h2>
-        <p class="lead">締めくくりの1文。学習総評（E列）の最後に入ります。</p>
-        <div class="row"><select id="closeSel" aria-label="締めくくりの文例"></select><button class="btn" id="closeAdd">追加</button></div>
-      </section>
-
-
-
-      <details class="stp sg-subj" id="stpSubj">
-        <summary>担任が教科の文も書くとき</summary>
-        <p class="lead">ふだんは、各教科の文は教科担任が「教科担任」のページでつくります。ここで足した文は、Excel のその教科の列に入ります。</p>
+  <div class="flow">
+    <ol class="bk-steps" id="sgSteps"></ol>
+    <h2 class="bk-q" id="sgQ" tabindex="-1"></h2>
+    <div id="sgAsk"></div>
+    <div id="sgSubj" class="hidden">
         <div class="row">
           <select id="subjSel" aria-label="教科"></select>
           <select id="evalSel" aria-label="評価" style="flex:0 0 auto">
@@ -603,32 +578,24 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
           <textarea id="subjPreview" class="preview" placeholder="指導事項を選ぶと、ここに文ができます。直接書き換えられます。"></textarea>
           <div class="compose-foot"><span class="cnt" id="subjPrevCount"></span><span class="cnt"><kbd>⌘</kbd>/<kbd>Ctrl</kbd>＋<kbd>Enter</kbd> で追加</span><button class="btn primary" id="subjAdd">この文を追加</button></div>
         </div>
-      </details>
-
     </div>
-
-    <aside class="sheet-col">
-      <div class="sheet">
-        <div class="sheet-head"><h2>総合所見</h2><span class="who" id="sgWho"></span><span class="rt">教科の文と合わせて220字</span></div>
+    <div id="sgDone" class="hidden">
+      <span id="sgManual" class="badge hidden">手入力で編集中</span>
+      <div data-pane-of="sg" data-pane="build"><div class="slots" id="sgSlots"></div></div>
+      <div data-pane-of="sg" data-pane="edit" class="hidden"><textarea id="sgFinal" class="final" spellcheck="false" aria-label="あゆみに書く文"></textarea></div>
+      <div class="mbar" id="sgMeters"></div>
+      <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="sgSum"></span></p><ul class="issues" id="sgIssues"></ul><button class="btn sm" id="sgFix">表記を自動修正</button></div>
+      <div class="xl-box" id="sgExcel"></div>
+      <div class="actions"><button class="btn primary" id="sgCopy">コピー</button><button class="btn" id="sgNext">次の児童へ</button><button class="btn" id="sgSubjOpen">教科の文を足す</button></div>
+      <details class="src flow-more" id="sgMore"><summary>くわしく（マス目・直接編集・AIに相談）</summary>
         <div class="grid-sheet" id="sgSheet" style="--cols:30"></div>
-        <div class="mbar" id="sgMeters"></div>
-        <div class="pen-box"><p class="pen-title">赤ペン <span class="sum" id="sgSum"></span></p><ul class="issues" id="sgIssues"></ul></div>
-        <div class="seg" role="group" aria-label="表示の切り替え" data-seg="sg"><button data-pane="build" aria-pressed="true">組み立て</button><button data-pane="edit" aria-pressed="false">直接編集</button></div><span id="sgManual" class="badge hidden">手入力で編集中</span>
-        <div data-pane-of="sg" data-pane="build"><div class="slots" id="sgSlots"></div></div>
-        <div data-pane-of="sg" data-pane="edit" class="hidden"><textarea id="sgFinal" class="final" spellcheck="false" aria-label="あゆみに書く文"></textarea></div>
-        <div class="actions">
-          <button class="btn primary" id="sgFix">表記を自動修正</button>
-          <button class="btn" id="sgCopy">コピー</button>
-          <button class="btn" data-ai="sougou">AIに相談</button>
-          <span class="sp"></span>
-          <button class="btn quiet" id="sgRebuild" title="直接編集をやめて、組み立ての文から作り直します">組み立てから作り直す</button>
-          <button class="btn quiet danger" id="sgClear">消去</button>
-        </div>
-        <div class="xl-box" id="sgExcel"></div>
-        <div class="rulebox"><b>Excel との関係</b>　Excel の出力シートでは、行動総評・学習総評・各教科の文がこの順につながり、220字を超えると字数の色が変わります。最後の確認は Excel のチェッカーで行います。児童名は入れません。</div>
-      </div>
-    </aside>
+        <div class="seg" role="group" aria-label="直し方の切り替え" data-seg="sg"><button data-pane="build" aria-pressed="true">1文ずつ直す</button><button data-pane="edit" aria-pressed="false">直接編集</button></div>
+        <div class="actions"><button class="btn" data-ai="sougou">AIに相談</button><button class="btn quiet" id="sgRebuild" title="直接編集をやめて、組み立ての文から作り直します">組み立てから作り直す</button><button class="btn quiet danger" id="sgClear">消去</button></div>
+        <div class="rulebox"><b>Excel との関係</b>　行動の様子は行動総評（C列）、学習の様子としめくくりは学習総評（E列）に入ります。時期を「学年末」にすると、列ごとのコピーボタンが出ます。各教科の文と合わせて220字を超えると、字数の色が変わります。最後の確認は Excel のチェッカーで行います。児童名は入れません。</div>
+      </details>
+    </div>
   </div>
+  <div class="paper hidden" id="sgPaper"></div>
 </section>
 
 
@@ -786,55 +753,48 @@ footer.refs{border-top:2px solid var(--line);font-size:14px;color:var(--ink-2)}
 <!-- ============ 教科担任 ============ -->
 <section id="tab-kyouka" class="tab hidden">
   <div class="bk hidden" id="kBulk"></div>
-  <div class="work" id="kWork">
-    <div class="build">
-      <section class="stp">
-        <span class="num">1</span>
-        <h2>担当教科を選ぶ</h2>
-        <p class="lead">学年と時期は、画面の上で選びます。パターンは学年・時期・教科ごとに残ります。</p>
-        <div class="pick" id="kSubj" role="group" aria-label="担当教科"></div>
+  <div class="flow" id="kWork">
+    <div id="kNav"></div>
+    <h2 class="bk-q" id="kQ" tabindex="-1"></h2>
+    <div data-kv="subj"><div class="bk-grid" id="kSubj" role="group" aria-label="担当教科"></div></div>
+    <div data-kv="look">
+      <div id="kLookPick"></div>
+      <div class="actions" id="kLookGoRow"><button class="btn primary" id="kLookGo" type="button">使える文を見る</button></div>
+      <div class="actions flow-sub"><button class="btn" data-bulk type="button">まとめてつくる</button><button class="btn" id="kListOpen" type="button"></button></div>
+    </div>
+    <div data-kv="use">
+      <div id="kUse"></div>
+      <p class="xl-note" id="kExcel"></p>
+      <div class="actions"><button class="btn" id="kNext" type="button">次の児童へ</button></div>
+    </div>
+    <div data-kv="list">
+      <div class="actions"><button class="btn primary" data-bulk type="button">まとめてつくる</button><button class="btn" id="kAddOpen" type="button">1文ずつ選んで足す</button><button class="btn" id="kUndo" type="button" disabled>元に戻す</button></div>
+      <button class="btn sm hidden" id="kUnitAll" type="button"></button>
+      <p class="k-none" id="kNone"></p>
+      <div id="kPats"></div>
+      <details class="src flow-more"><summary>そのほか</summary>
+        <div class="actions"><button class="btn" id="kStart" type="button">基本のパターンをつくる</button><button class="btn" id="kAdd" type="button">空のパターンを追加</button><button class="btn" id="kCopyAll" type="button" title="評価と文を2列でコピーします。Excel や Word に控えを残すときに使います">すべてコピー（控え用）</button></div>
+      </details>
+    </div>
+    <div data-kv="add">
+      <details class="src flow-more"><summary id="kHeadNow"></summary>
         <p class="pick-h">文の書き出し</p>
         <div class="pick" id="kHead" role="group" aria-label="文の書き出し"></div>
         <div class="pick hidden" id="kArea" role="group" aria-label="領域" style="margin-top:10px"></div>
         <div class="row hidden" id="kUnitRow" style="margin-top:10px"><input type="text" id="kUnit" placeholder="単元名（例：ごんぎつね）" aria-label="単元名"></div>
-        <p class="k-head-now" id="kHeadNow"></p>
-        <button class="btn sm hidden" id="kUnitAll" type="button"></button>
-        <button class="btn sm k-jump" id="kJump" type="button">つくったパターンを見る ↓</button>
-      </section>
-      <section class="stp">
-        <span class="num">2</span>
-        <h2>パターンをまとめてつくる</h2>
-        <p class="lead">単元を選ぶと、知・思・態のA・B・Cの文が一度にできます。</p>
-        <div class="row"><button class="btn primary" id="kBulkOpen" type="button">まとめてつくる</button></div>
-        <div class="row"><button class="btn" id="kStart" type="button">基本のパターンをつくる</button><button class="btn" id="kAdd" type="button">空のパターンを追加</button></div>
-      </section>
-      <section class="stp">
-        <span class="num">3</span>
-        <h2>単元に合わせた文を加える</h2>
-        <p class="lead">パターンを開いているときは、そのパターンに文を足すこともできます。</p>
         <p class="pick-h">文のもと</p>
         <div class="pick" id="kSrc" role="group" aria-label="文のもと"><button type="button" data-s="cs" aria-pressed="true">学習指導要領の指導事項</button><button type="button" data-s="nier" aria-pressed="false">評価規準の例（国研）</button><button type="button" data-s="ex" aria-pressed="false">基本の文例</button></div>
-        <p class="pick-h" id="kUnitsH">単元・領域</p>
-        <div class="pick" id="kUnits" role="group" aria-label="単元・領域"></div>
-        <div id="kAfter" class="hidden">
-          <p class="pick-h" id="kViewsH">観点</p>
-          <div class="pick" id="kViews" role="group" aria-label="観点"></div>
-          <p class="pick-h">評価（文の終わり方が変わります）</p>
-          <div class="pick" id="kGrade" role="group" aria-label="評価"></div>
-          <div class="items" id="kItems" style="max-height:460px;margin-top:14px"></div>
-        </div>
-      </section>
-    </div>
-    <aside class="sheet-col">
-      <div class="sheet">
-        <div class="sheet-head" id="kList"><h2>所見パターン</h2><span class="who" id="kWho"></span><span class="rt">1教科40〜60字が目安</span></div>
-        <div class="k-look" id="kLook"><div class="k-look-h"><b>評価で探す</b><span class="sp"></span><button class="btn sm" id="kUndo" type="button" disabled>元に戻す</button></div>
-          <div class="pat-g" id="kLookPick"></div><p class="k-look-m" id="kLookMsg"></p></div>
-        <p class="xl-note" id="kExcel"></p>
-        <div id="kPats"></div>
-        <div class="actions"><button class="btn" id="kCopyAll" type="button" title="評価と文を2列でコピーします。Excel や Word に控えを残すときに使います">すべてコピー（控え用）</button></div>
+      </details>
+      <p class="pick-h" id="kUnitsH">単元・領域</p>
+      <div class="pick" id="kUnits" role="group" aria-label="単元・領域"></div>
+      <div id="kAfter" class="hidden">
+        <p class="pick-h" id="kViewsH">観点</p>
+        <div class="pick" id="kViews" role="group" aria-label="観点"></div>
+        <p class="pick-h">評価（文の終わり方が変わります）</p>
+        <div class="pick" id="kGrade" role="group" aria-label="評価"></div>
+        <div class="items" id="kItems" style="max-height:none;margin-top:14px"></div>
       </div>
-    </aside>
+    </div>
   </div>
 </section>
 
@@ -1316,11 +1276,75 @@ function autosize(ta){ ta.style.height='auto'; ta.style.height = ta.scrollHeight
 const MANUAL_NOTE = '<div class="empty">いまは「直接編集」で直した文を使っています。1文ずつの組み立てに戻すときは、「組み立てから作り直す」を押してください。</div>';
 const TYPE_LABEL = {open:'学習総評', koudou:'行動総評', subj:'', close:'今後の期待', moral:'道徳', g:'外国語'};
 function renderSlots(el, slots, onChange){
-  if(!slots.length){ el.innerHTML = '<div class="empty">左の手順に沿って文を追加すると、ここに並びます。</div>'; return; }
+  if(!slots.length){ el.innerHTML = '<div class="empty">文を選ぶと、ここに並びます。</div>'; return; }
   el.innerHTML = slots.map((s,i)=>`<div class="slot"><span class="tag">${esc(s.type==='subj'?s.subj:s.area==='koudou'?TYPE_LABEL.koudou:TYPE_LABEL[s.type])}</span><textarea rows="1" data-i="${i}">${esc(s.text)}</textarea><div class="ops"><button class="btn sm quiet" data-up="${i}" title="上へ" aria-label="上へ">↑</button><button class="btn sm quiet" data-del="${i}" title="削除" aria-label="削除">×</button></div></div>`).join('');
   el.querySelectorAll('textarea').forEach(ta=>{ autosize(ta); ta.oninput=()=>{ slots[+ta.dataset.i].text = ta.value; autosize(ta); onChange(false); }; });
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ slots.splice(+b.dataset.del,1); onChange(true); });
   el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.up; if(i>0){ [slots[i-1],slots[i]]=[slots[i],slots[i-1]]; onChange(true);} });
+}
+
+/* ================= 総合所見：1画面に1つずつ ================= */
+const SG_STEPS = [
+  {name:'行動', q:'行動の様子は？', slot:{type:'open', area:'koudou'}, groups:()=>P.openings.filter(isKoudou)},
+  {name:'学習', q:'学習の様子は？', slot:{type:'open', area:'gakushu'}, groups:()=>P.openings.filter(g=>!isKoudou(g))},
+  {name:'しめくくり', q:'しめくくりは？', slot:{type:'close'}, groups:()=>[{items:P.closings}]},
+  {name:'できあがり', q:'できあがり'},
+];
+const isKoudou = g => /^行動面/.test(g.group);
+const SGF = {step:0, sub:''};   // sub：'own'=自分で書く、'more'=ほかの文例も出す、'subj'=教科の文を足す
+const SG_FIRST = 5;             // はじめに見せる文例の数
+const inStep = (s, st) => !!st.slot && s.type===st.slot.type && (s.type!=='open' || (s.area==='koudou')===(st.slot.area==='koudou'));
+const stepNav = (names, at, done, attr) => names.map((t,i)=>`<li class="${done[i]?'d':''}" ${i===at?'aria-current="step"':''}><button type="button" ${attr}="${i}">${t}</button></li>`).join('');
+function sgGo(step, sub=''){ SGF.step = step; SGF.sub = sub; sgFlow(); window.scrollTo({top:0}); $('#sgQ').focus({preventScroll:true}); }
+function sgFlow(){
+  const r = rec().sougou, st = SG_STEPS[SGF.step], done = SGF.step===3, subj = done && SGF.sub==='subj';
+  $('#sgSteps').innerHTML = stepNav(SG_STEPS.map(x=>x.name), SGF.step, SG_STEPS.map(x=>r.slots.some(s=>inStep(s,x))), 'data-step');
+  $('#sgQ').textContent = subj ? '教科の文を足す' : st.q;
+  $('#sgAsk').classList.toggle('hidden', done); $('#sgDone').classList.toggle('hidden', !done || subj); $('#sgSubj').classList.toggle('hidden', !subj);
+  $('#sgPaper').classList.toggle('hidden', done || !r.text.trim());
+  $('#sgPaper').innerHTML = `<div><p>${esc(r.text.trim())}</p><strong>${len(r.text)}／${FIELDS.sougou.limit}字</strong></div>`;
+  if(done){ if(!subj) setPane('sg', r.manual ? 'edit' : PANE.sg); return; }
+  const mine = r.slots.filter(s=>inStep(s,st)), groups = st.groups(), all = groups.flatMap(g=>g.items), on = t => mine.some(s=>s.text===autoFix(t).text);
+  const next = mine.length ? '<button type="button" class="btn primary" data-a="next">次へ</button>' : '';
+  if(SGF.sub==='own'){
+    $('#sgAsk').innerHTML = '<textarea id="sgOwn" class="final" aria-label="自分で書く文" placeholder="ここに書く"></textarea><div class="actions"><button type="button" class="btn primary" data-a="own">この文を入れる</button><button type="button" class="btn quiet" data-a="back">文例にもどる</button></div>';
+    return;
+  }
+  const more = all.length>SG_FIRST && SGF.sub!=='more', card = t => `<button type="button" class="bk-c" data-t="${all.indexOf(t)}" aria-pressed="${on(t)}">${esc(t)}</button>`;
+  const shown = more ? [{items:all.filter((t,i)=>i<SG_FIRST || on(t))}] : groups;
+  $('#sgAsk').innerHTML = shown.map(g=>(shown.length>1 ? `<p class="pick-h">${esc(g.group)}</p>` : '')+`<div class="flow-list">${g.items.map(card).join('')}</div>`).join('')
+    + `<div class="actions">${next}<button type="button" class="btn" data-a="ownon">自分で書く</button>${more ? '<button type="button" class="btn" data-a="more">ほかの文例を見る</button>' : ''}${next ? '' : '<button type="button" class="btn quiet" data-a="next">入れない</button>'}</div>`;
+}
+// 1つ目を選んだら次へ進む。戻ってきたときは、足したり外したりできる
+function sgPick(text){
+  const r = rec().sougou, st = SG_STEPS[SGF.step], first = !r.slots.some(s=>inStep(s,st));
+  clearUndo($('#sgAsk')); sgAddSlot({...st.slot, text});
+  if(first) sgGo(SGF.step+1);
+}
+function sgFlowInit(){
+  $('#sgSteps').onclick = e=>{ const b = e.target.closest('[data-step]'); if(b) sgGo(+b.dataset.step); };
+  $('#sgAsk').onclick = e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const st = SG_STEPS[SGF.step], r = rec().sougou;
+    if(b.dataset.t!=null){
+      const t = st.groups().flatMap(g=>g.items)[+b.dataset.t], i = r.slots.findIndex(s=>inStep(s,st) && s.text===autoFix(t).text);
+      if(i<0){ const at = SGF.step; sgPick(t); if(SGF.step!==at) return; }
+      else if(r.manual) return toast('この文はもう入っています。「できあがり」で直せます');
+      else { r.slots.splice(i,1); sgRefresh(true); }
+      return $(`#sgAsk [data-t="${b.dataset.t}"]`)?.focus({preventScroll:true});
+    }
+    const a = b.dataset.a;
+    if(a==='next') sgGo(SGF.step+1);
+    if(a==='ownon'){ SGF.sub = 'own'; sgFlow(); $('#sgOwn').focus(); }
+    if(a==='back' || a==='more'){ SGF.sub = a==='more' ? 'more' : ''; sgFlow(); $('#sgQ').focus({preventScroll:true}); }
+    if(a==='own'){ const v = $('#sgOwn').value.trim(); if(!v) return toast('文を書いてください'); SGF.sub = ''; sgPick(v.endsWith('。') ? v : v+'。'); }
+  };
+  $('#sgSubjOpen').onclick = ()=>{ sgGo(3, 'subj'); };
+  $('#sgNext').onclick = ()=>{
+    const old = rec().sougou, had = old.text.trim() || old.slots.length;
+    DB.draft.sougou = {slots:[], text:'', manual:false}; LAST.sgSheet = undefined; PANE.sg = 'build'; $('#sgMore').open = false; clearUndo($('#sgSlots')); sgRefresh(true); sgGo(0);
+    if(had) offerUndo($('#sgAsk'), '前の児童の総合所見を消して、次の児童を始めました。', ()=>{ DB.draft.sougou = old; $('#sgFinal').value = old.text; PANE.sg = old.manual ? 'edit' : 'build'; sgRefresh(true); sgGo(3); });
+  };
 }
 
 /* ================= 総合所見＋道徳 ================= */
@@ -1354,7 +1378,10 @@ function sgRefresh(rebuild, typing=false){
   const list = renderIssues($('#sgIssues'), t, 'sougou', sgApply);
   renderSheet($('#sgSheet'), t, 'sougou', list);
   setPane('sg', r.sougou.manual ? 'edit' : PANE.sg);
-  stepMarks(r); sgExcel(r, t);
+  // 学年末は列ごとのコピーが主役。それ以外は全文のコピーだけにする
+  const xl = S().term==='学年末' && !!t.trim(); $('#sgExcel').classList.toggle('hidden', !xl);
+  $('#sgCopy').textContent = xl ? '全文をコピー' : 'コピー'; $('#sgCopy').classList.toggle('primary', !xl);
+  sgExcel(r, t); sgFlow();
   saveDB(); afterChange(rebuild);
 }
 function sgExcel(r, t){
@@ -1378,16 +1405,8 @@ function sgApply(fix){
 function sgSetManual(text){ const r=rec(); r.sougou.text=text; r.sougou.manual=true; $('#sgFinal').value=text; sgRefresh(false); }
 
 function sgInitControls(){
-  const isK = g => /^行動面/.test(g.group);
-  fillSelect($('#openSel'), P.openings.filter(g=>!isK(g)).map(g=>({group:g.group, items:g.items.map(t=>({v:t,t}))})));
-  fillSelect($('#koudouSel'), P.openings.filter(isK).flatMap(g=>g.items.map(t=>({v:t,t}))));
-  $('#koudouAdd').onclick = ()=>sgAddSlot({type:'open', area:'koudou', text:$('#koudouSel').value});
-  $('#koudouFreeAdd').onclick = ()=>{ const v=$('#koudouFree').value.trim(); if(v){ sgAddSlot({type:'open', area:'koudou', text:v.endsWith('。')?v:v+'。'}); $('#koudouFree').value=''; } };
-  fillSelect($('#closeSel'), P.closings.map(t=>({v:t,t})));
+  sgFlowInit();
   fillSelect($('#prefixSel'), PREFIXES.map(p=>({v:p.id,t:'書き出し：'+p.label})));
-  $('#openAdd').onclick = ()=>sgAddSlot({type:'open', area:'gakushu', text:$('#openSel').value});
-  $('#openFreeAdd').onclick = ()=>{ const v=$('#openFree').value.trim(); if(v){ sgAddSlot({type:'open', area:'gakushu', text:v.endsWith('。')?v:v+'。'}); $('#openFree').value=''; } };
-  $('#closeAdd').onclick = ()=>sgAddSlot({type:'close', text:$('#closeSel').value});
   $('#subjSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; $('#unitIn').value=''; delete $('#prefixSel').dataset.touched; sgAreas(); sgPreview(); };
   $('#areaSel').onchange = ()=>{ SG.item=null; $('#itemSearch').value=''; sgItems(); };
   $('#itemSearch').oninput = ()=>sgItems();
@@ -1396,7 +1415,7 @@ function sgInitControls(){
   $('#evalSel').onchange = ()=>{ sgEndings(); sgPreview(); };
   $('#unitIn').oninput = sgPreview; $('#prefixSel').onchange = ()=>{ $('#prefixSel').dataset.touched='1'; sgPreview(); }; $('#endSel').onchange = sgPreview;
   $('#subjPreview').oninput = ()=>{ $('#subjPrevCount').textContent = len($('#subjPreview').value)+'字'; };
-  $('#subjAdd').onclick = ()=>{ const v=$('#subjPreview').value.trim(); if(!v) return toast('指導事項を選んでください'); sgAddSlot({type:'subj', subj:$('#subjSel').value, text:v}); };
+  $('#subjAdd').onclick = ()=>{ const v=$('#subjPreview').value.trim(); if(!v) return toast('指導事項を選んでください'); sgAddSlot({type:'subj', subj:$('#subjSel').value, text:v}); sgGo(3); };
   $('#sgFinal').oninput = ()=>{ const r=rec(); r.sougou.text=$('#sgFinal').value; r.sougou.manual=true; sgRefresh(false); };
   $('#sgFix').onclick = ()=>{ const before=$('#sgFinal').value; const after=fixAll(before,'sougou'); if(after===before) return toast('修正する表記はありませんでした'); sgApply(t=>autoFix(t).text); if($('#sgFinal').value!==after) sgSetManual(after); toast('表記を修正しました'); };
   $('#sgCopy').onclick = ()=>copyText($('#sgFinal').value);
@@ -1755,7 +1774,7 @@ function aiInit(){
     const f = $('#aiField').value; let t = $('#aiAnswer').value.replace(/[（(]\s*\d+\s*字\s*[）)]\s*$/,'').trim();
     if(!t) return toast('AIの回答を貼り付けてください');
     t = fixAll(t, f);
-    if(f==='sougou'){ sgSetManual(t); switchTab('sougou'); }
+    if(f==='sougou'){ sgSetManual(t); switchTab('sougou'); sgGo(3); }
     else if(f==='doutoku'){ rec().doutoku.text=t; mrRefresh(); switchTab('doutoku'); }
     else if(f==='gaikoku'){ gkSetManual(t); switchTab('gaikoku'); }
     else { tkSetManual(t); switchTab('tankyu'); }
@@ -1815,20 +1834,15 @@ function setPane(key, pane){
 function initPanes(){
   document.querySelectorAll('[data-seg]').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ PANE[seg.dataset.seg]=b.dataset.pane; setPane(seg.dataset.seg, b.dataset.pane); if(b.dataset.pane==='edit'){ const ta=document.querySelector(`[data-pane-of="${seg.dataset.seg}"][data-pane="edit"] textarea`); ta&&ta.focus(); } }));
 }
-function stepMarks(r){
-  const has = t => r.sougou.slots.some(s=>s.type===t);
-  const open = a => r.sougou.slots.some(s=>s.type==='open' && (s.area==='koudou')===(a==='koudou'));
-  $('#stp1').classList.toggle('done', open('koudou')); $('#stp2').classList.toggle('done', open('gakushu'));
-  $('#stp3').classList.toggle('done', has('close')); $('#stpSubj').classList.toggle('done', has('subj'));
-}
 function tabMarks(){
   const r = rec();
   const set = (k, text, field) => { const el = document.querySelector(`[data-mk="${k}"]`); if(el) el.className = 'mk ' + status(text, field); };
   set('sougou', r.sougou.text, 'sougou'); set('doutoku', r.doutoku.text, 'doutoku'); set('gaikoku', r.gaikoku.text, 'gaikoku'); set('tankyu', r.tankyu.text, 'tankyu');
   const who = `${S().grade}年　${S().term}`;
-  ['#sgWho','#mrWho','#gkWho','#tkWho'].forEach(s=>$(s).textContent = who);
+  ['#mrWho','#gkWho','#tkWho'].forEach(s=>$(s).textContent = who);
 }
 function afterChange(){ tabMarks(); }
+const FLOW_TABS = {kyouka:'教科担任', sougou:'総合所見'};   // 1画面に1つずつ進む画面
 const TABS = ['home','sougou','doutoku','gaikoku','tankyu','kyouka','ai','check','list'];
 // push=false は、ブラウザの「戻る」で来たとき
 function switchTab(name, push=true){
@@ -1836,8 +1850,10 @@ function switchTab(name, push=true){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===name));
   document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+name));
   document.body.classList.toggle('at-home', name==='home');
+  document.body.classList.toggle('in-flow', !!FLOW_TABS[name]); $('#flowTitle').textContent = FLOW_TABS[name] || '';
   if(name==='ai') aiRefresh();   // 書き換えたプロンプトは残す
   if(name==='home') homeRefresh();
+  if(name==='sougou') sgFlow();
   if(push && location.hash.slice(1)!==name) history.pushState(null, '', '#'+name);
   document.dispatchEvent(new CustomEvent('tabshown', {detail:name}));
   window.scrollTo({top:0});
@@ -1863,6 +1879,8 @@ function loadStudent(){
   document.querySelectorAll('.undo-note').forEach(x=>x.remove()); rec(); tkLoad(); LAST.sgSheet = LAST.gkSheet = LAST.tkSheet = undefined;
   PANE.sg = rec().sougou.manual ? 'edit' : 'build'; PANE.gk = rec().gaikoku.manual ? 'edit' : 'build';
   $('#aiMemo').value=''; $('#aiAnswer').value=''; AI.dirty=false;
+  SGF.step = rec().sougou.manual ? 3 : 0; SGF.sub = '';
+  $('#sgFinal').value = rec().sougou.text; $('#gkFinal').value = rec().gaikoku.text; $('#tkFinal').value = rec().tankyu.text;   // 直接編集した文は、保存してあるものから戻す
   sgRefresh(false); mrRefresh(); gkRefresh(false); tkRefresh(false);
   $('#saveState').textContent = '';
 }

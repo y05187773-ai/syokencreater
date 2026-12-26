@@ -7,8 +7,9 @@
   const K_NAME = {'知':'知識・技能','思':'思考・判断・表現','態':'主体的に学習に取り組む態度'};
   const MARKS = [...'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ'];
   let activeId = null;    // 開いている（書き換え中の）パターン
-  let curSubj = '', copiedId = null;
-  let look = {'知':'','思':'','態':''};   // 「評価で探す」で選んでいる評価
+  let curSubj = '', copiedId = null, started = false;
+  let look = {'知':'','思':'','態':''};   // その児童の評価
+  let view = 'subj';      // いまの画面：subj 教科 → look 評価 → use 文、list パターンの一覧、add 1文ずつ選んで足す
   let undo = [], typing = null;   // 元に戻す用の控え（教科を変えると空にする）
 
   const subj = () => curSubj;
@@ -19,8 +20,6 @@
   const markOf = p => { const i = pats().indexOf(p); return MARKS[i] || String(i+1); };
   const oneLine = t => t.trim().replace(/[\r\n\t]+/g,'');
   const condText = p => KS.filter(k=>p.c[k]).map(k=>k+p.c[k]).join('・');
-  // 一覧が横に並ぶ広い画面だけ、加えたパターンまで動かす（狭い画面では、選んでいる場所から離れないように）
-  const reveal = sel => { if(matchMedia('(min-width:1021px)').matches) $(sel)?.scrollIntoView({block:'nearest'}); };
   const noA = (g=S().grade) => g===1 && S().term==='前期';   // 1年前期はAをつけない
   // 書き出し：教科名だけ／教科の領域（「国語科の読むことの学習では、」）／単元名。学年・時期・教科ごとに覚える
   const head = () => { const h = (store().heads ??= {})[keyOf()] ??= {}; if(!h.mode) h.mode = (store().units[keyOf()]||'').trim() ? 'unit' : 'subj'; return h; };
@@ -45,7 +44,7 @@
     $('#kArea').innerHTML = as.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${a===h.area}">${esc(a)}</button>`).join('');
     $('#kArea').querySelectorAll('button').forEach(b=>b.onclick=()=>{ h.area = as[+b.dataset.i]; saveDB(); renderHead(); showUnit(); renderItems(); $(`#kArea [data-i="${b.dataset.i}"]`).focus(); });
     $('#kUnitRow').classList.toggle('hidden', h.mode!=='unit');
-    $('#kHeadNow').innerHTML = `新しいパターンの書き出し：<b>${esc(prefix())}</b>`;
+    $('#kHeadNow').textContent = `書き出し：${prefix()}　文のもとも変えられます`;
   }
 
   /* ---------------- 元に戻す ---------------- */
@@ -65,7 +64,7 @@
     const T = P.tantou[subj()], want = missing(); if(!want.length) return;
     keep('基本のパターンをつくる');
     for(const [k,v] of want) addPat({[k]:v}, autoFix(prefix()+T[k]['ABC'.indexOf(v)]).text);
-    activeId = null; saveDB(); render(); toast(`${want.length}個のパターンをつくりました`);
+    activeId = null; saveDB(); go('list'); toast(`${want.length}個のパターンをつくりました`);
   }
   // 書き出し（「算数科では、」「算数科の「わり算」の学習では、」）だけを、今の単元名のものに替える
   function rePrefix(t, area){
@@ -76,7 +75,7 @@
   function showUnit(){ const n = stale().length; $('#kUnitAll').classList.toggle('hidden', !n); $('#kUnitAll').textContent = `今ある${n}個のパターンの書き出しにも反映する`; }
 
   function open(id, focus=true){
-    activeId = id; typing = null; render(); renderItems();
+    activeId = id; typing = null; view = 'list'; render(); renderItems();
     const el = $('#kPats .pat.on'); if(!el) return;
     el.scrollIntoView({block:'nearest'}); if(focus) el.querySelector('textarea').focus({preventScroll:true});
   }
@@ -92,37 +91,64 @@
       <div class="ends" role="group" aria-label="文末"></div>
       <div class="pat-f"><span class="cnt"></span><span class="sp"></span>
         <button type="button" class="btn sm quiet" data-a="up" ${i?'':'disabled'}>↑ 上へ</button><button type="button" class="btn sm quiet" data-a="down" ${i<pats().length-1?'':'disabled'}>↓ 下へ</button>
-        <button type="button" class="btn sm quiet" data-a="dup">複製</button><button type="button" class="btn sm quiet danger" data-a="del">削除</button>${copy}</div>
+        <button type="button" class="btn sm quiet" data-a="dup">複製</button><button type="button" class="btn sm quiet" data-a="more">文を足す</button><button type="button" class="btn sm quiet danger" data-a="del">削除</button>${copy}</div>
       <ul class="issues"></ul></div>`;
   }
-  // 「評価で探す」：パターンの評価（空でないもの）が、選んだ評価とすべて同じなら使える。評価の多く合うものを先に
-  const looking = () => KS.some(k=>look[k]);
-  const lookText = () => KS.filter(k=>look[k]).map(k=>k+look[k]).join('・');
-  const fits = p => KS.every(k=>!p.c[k] || p.c[k]===look[k]);
-  const score = p => KS.filter(k=>p.c[k]).length;
+  // パターンの評価（空でないもの）が、選んだ評価とすべて同じなら使える。評価の多く合うものを先に
+  const looking = () => KS.some(x=>look[x]);
+  const lookText = () => KS.filter(x=>look[x]).map(x=>x+look[x]).join('・');
+  const fits = p => p.text.trim() && KS.some(x=>p.c[x]) ? KS.every(x=>!p.c[x] || p.c[x]===look[x]) : false;
+  const score = p => KS.filter(x=>p.c[x]).length;
+  const redPen = p => checkText(p.text,'free').filter(x=>x.lv!=='info' || x.fix).length;
+
+  /* ---------------- 画面の切り替え ---------------- */
+  const STEPS = [['subj','教科'],['look','評価'],['use','文']];
+  function go(v){ view = v==='use' && !looking() ? 'look' : v; render(); renderItems(); window.scrollTo({top:0}); $('#kQ').focus({preventScroll:true}); }
+  function renderView(ps){
+    const at = STEPS.findIndex(([v])=>v===view), p = active();
+    $('#kNav').innerHTML = at>=0
+      ? `<ol class="bk-steps">${stepNav(STEPS.map(([,t],i)=>i===0 && at>0 ? `教科：${esc(subj())}` : t), at, [at>0, looking(), copiedId], 'data-k')}</ol>`
+      : `<div class="bk-top"><button type="button" class="btn" id="kBack">← もどる</button><b>${S().grade}年　${esc(subj())}　パターン${ps.length}個</b></div>`;
+    $('#kNav').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>go(STEPS[+b.dataset.k][0]));
+    const back = $('#kBack'); if(back) back.onclick = ()=>go(view==='add' ? 'list' : 'look');
+    $('#kQ').textContent = view==='subj' ? 'どの教科ですか？' : view==='look' ? (ps.length ? 'この児童の評価は？' : 'まず、パターンをつくります')
+      : view==='use' ? (ps.some(fits) ? '押すとコピーします' : `${lookText()} に合う文がありません`) : view==='list' ? 'パターンの一覧' : p ? `「${markOf(p)}」に足す文を選びます` : '足す文を選びます';
+    document.querySelectorAll('#kWork [data-kv]').forEach(el=>el.classList.toggle('hidden', el.dataset.kv!==view));
+  }
+  function renderSubj(){
+    const chosen = curSubj && store().subj===curSubj;
+    $('#kSubj').innerHTML = subjectsFor(S().grade).map(s=>{ const n = (store().sets[`${S().grade}|${S().term}|${s}`]||[]).length;
+      return `<button type="button" class="bk-c" data-s="${s}" aria-pressed="${!!chosen && s===curSubj}">${s}${n ? `<small>パターン${n}個</small>` : ''}</button>`; }).join('');
+    $('#kSubj').querySelectorAll('button').forEach(b=>b.onclick=()=>{ curSubj = store().subj = b.dataset.s; saveDB(); onContext(); go('look'); });
+  }
   function renderLook(ps){
-    $('#kLookPick').classList.toggle('hidden', !ps.length); $('#kLookMsg').classList.toggle('hidden', !ps.length);
-    $('#kLookPick').innerHTML = KS.map(k=>`<div role="group" aria-label="${K_NAME[k]}"><span title="${K_NAME[k]}">${k}</span>${['A','B','C'].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${look[k]===v}">${v}</button>`).join('')}</div>`).join('')
-      + `<button type="button" class="btn sm quiet" id="kLookClear" ${looking()?'':'disabled'}>すべて表示</button>`;
-    $('#kLookPick').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const {k,v} = b.dataset; look[k] = look[k]===v ? '' : v; render(); $(`#kLookPick [data-k="${k}"][data-v="${v}"]`).focus(); });
-    $('#kLookClear').onclick = ()=>{ look = {'知':'','思':'','態':''}; render(); };
-    const none = KS.flatMap(k=>(noA() ? ['B','C'] : ['A','B','C']).filter(v=>!ps.some(p=>p.c[k]===v)).map(v=>k+v));
-    const hit = ps.filter(fits).length;
-    $('#kLookMsg').innerHTML = (looking()
-      ? (hit ? `<b>${esc(lookText())}</b> の児童に使えるパターン：${hit}個（評価の多く合う順）` : `<b>${esc(lookText())}</b> に合うパターンがありません。<button type="button" class="btn sm" id="kLookNew">この評価でパターンをつくる</button>`)
-      : 'その児童の評価を選ぶと、使えるパターンだけを出します。')
-      + (none.length ? `<br><span class="k-none">まだ文がない評価：${none.join('・')}</span>` : '');
+    $('#kLookPick').innerHTML = ps.length ? KS.map(x=>`<div class="gr" role="group" aria-label="${K_NAME[x]}"><span>${K_NAME[x]}</span>${['A','B','C'].map(v=>`<button type="button" class="bk-c" data-k="${x}" data-v="${v}" aria-pressed="${look[x]===v}" ${v==='A' && noA() ? 'disabled' : ''}>${v}</button>`).join('')}</div>`).join('')
+      : '<p class="lead">単元を選ぶと、知・思・態のA・B・Cの文が一度にできます。</p>';
+    $('#kLookPick').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ const {k:x,v} = b.dataset; look[x] = look[x]===v ? '' : v; copiedId = null; render(); $(`#kLookPick [data-k="${x}"][data-v="${v}"]`).focus(); });
+    $('#kLookGoRow').classList.toggle('hidden', !ps.length); $('#kLookGo').disabled = !looking();
+    $('#kWork [data-kv=look] [data-bulk]').classList.toggle('primary', !ps.length);
+    $('#kListOpen').textContent = ps.length ? `パターンを見る・直す（${ps.length}個）` : 'ほかのつくり方';
+  }
+  function renderUse(ps){
+    const hit = looking() ? ps.filter(fits).sort((a,b)=>score(b)-score(a)) : [];
+    $('#kUse').innerHTML = hit.map(p=>{ const w = redPen(p); return `<div class="bk-i k-use" data-p="${p.id}"><button type="button" class="bk-c" data-a="copy" aria-pressed="${p.id===copiedId}"><small>${esc(condText(p))}　${len(p.text.trim())}字${p.id===copiedId ? '　コピーしました' : ''}${w ? `<span class="pat-w">赤ペン ${w}</span>` : ''}</small>${esc(p.text)}</button><button type="button" class="btn sm" data-a="edit" aria-label="パターン${markOf(p)}を直す">直す</button></div>`; }).join('')
+      || (looking() ? '<div class="actions"><button type="button" class="btn primary" id="kLookNew">この評価のパターンを自分で書く</button><button type="button" class="btn" id="kUseBulk">まとめてつくる</button></div>' : '');
+    $('#kUse').querySelectorAll('[data-p]').forEach(el=>{ const p = ps.find(x=>x.id===el.dataset.p);
+      el.querySelector('[data-a=copy]').onclick = async ()=>{ await copyText(oneLine(p.text)); copiedId = p.id; toast(S().term==='学年末' ? `コピーしました。Excel の${EXCEL.COL[subj()]}列へ` : 'コピーしました'); render(); $(`#kUse [data-p="${p.id}"] [data-a=copy]`)?.focus({preventScroll:true}); };
+      el.querySelector('[data-a=edit]').onclick = ()=>open(p.id); });
     const nb = $('#kLookNew'); if(nb) nb.onclick = ()=>{ keep('パターンの追加'); const q = addPat({...look}, prefix()); saveDB(); open(q.id); toast(`${lookText()} のパターンをつくりました。文を書き足してください`); };
+    const ub = $('#kUseBulk'); if(ub) ub.onclick = bulkOpen;
+    $('#kNext').classList.toggle('primary', !!copiedId);
   }
   function render(){
     const ps = pats(), n = missing().length;
-    const shown = looking() ? ps.filter(p=>p.id===activeId || fits(p)).sort((a,b)=>score(b)-score(a)) : ps;
-    $('#kWho').textContent = `${S().grade}年　${S().term}　${subj()}`;
+    renderView(ps); renderSubj(); renderLook(ps); renderUse(ps);
     $('#kStart').disabled = !n; $('#kStart').textContent = !ps.length ? '基本のパターンをつくる' : n ? `足りない基本のパターンを足す（${n}個）` : '基本のパターンはそろっています';
     $('#kCopyAll').disabled = !ps.length;
-    $('#kExcel').textContent = S().term==='学年末' ? `「コピー」した文は、成績所見入力の Excel の「${EXCEL.SHEET}」${EXCEL.COL[subj()]}列（${subj()}）に、そのまま貼れます。` : '';
-    renderLook(ps);
-    $('#kPats').innerHTML = shown.length ? shown.map(card).join('') : ps.length ? '' : '<div class="empty">まだパターンがありません。「まとめてつくる」を押すと、ここに並びます。</div>';
+    $('#kExcel').textContent = S().term==='学年末' && ps.some(fits) ? `成績所見入力の Excel の「${EXCEL.SHEET}」${EXCEL.COL[subj()]}列（${subj()}）に、そのまま貼れます。` : '';
+    const none = ps.length ? KS.flatMap(x=>(noA() ? ['B','C'] : ['A','B','C']).filter(v=>!ps.some(p=>p.c[x]===v)).map(v=>x+v)) : [];
+    $('#kNone').textContent = none.length ? `まだ文がない評価：${none.join('・')}` : '';
+    $('#kPats').innerHTML = ps.length ? ps.map(card).join('') : '<div class="empty">まだパターンがありません。「まとめてつくる」を押すと、ここに並びます。</div>';
     $('#kPats').querySelectorAll('.pat').forEach(el=>bind(el, ps.find(x=>x.id===el.dataset.p)));
     showUndo(); showUnit();
   }
@@ -137,6 +163,7 @@
       $('#kPats').querySelectorAll('.pat').forEach(x=>x.classList.toggle('copied', x.dataset.p===p.id));
     });
     const move = d => ()=>{ keep('並べ替え'); const i = ps.indexOf(p); [ps[i+d],ps[i]] = [ps[i],ps[i+d]]; saveDB(); open(p.id, false); };
+    on('more', ()=>go('add'));
     on('up', move(-1)); on('down', move(1));
     on('dup', ()=>{ keep('複製'); const q = addPat({...p.c}, p.text, p.area); ps.splice(ps.indexOf(p)+1, 0, ps.pop()); saveDB(); open(q.id); toast(`「${markOf(q)}」に複製しました`); });
     on('del', ()=>{ const m = markOf(p); keep('削除'); ps.splice(ps.indexOf(p),1); activeId = null; saveDB(); render(); renderItems(); toast(`「${m}」を削除しました。「元に戻す」で戻せます`); });
@@ -151,7 +178,7 @@
   function check(el,p){
     const n = len(p.text.trim()), c = el.querySelector('.cnt'), ul = el.querySelector('.issues'), list = checkText(p.text,'free');
     c.textContent = n+'字'; c.classList.toggle('long', n>60);
-    if(!ul){ const w = list.filter(x=>x.lv!=='info' || x.fix).length; el.querySelector('.pat-w').textContent = w ? `赤ペン ${w}` : ''; return; }
+    if(!ul){ const w = redPen(p); el.querySelector('.pat-w').textContent = w ? `赤ペン ${w}` : ''; return; }
     const now = endingChoices(p.text, KS.some(k=>p.c[k]==='C')), eb = el.querySelector('.ends');
     eb.innerHTML = now.length>1 || (now.length && now[0].text!==p.text.trimEnd()) ? '<b>文末</b>'+now.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${x.text===p.text.trimEnd()}">${esc(x.label)}</button>`).join('') : '';
     eb.querySelectorAll('button').forEach(b=>b.onclick=()=>{ keep('文末の変更'); p.text = now[+b.dataset.i].text; saveDB(); render(); $(`#kPats .pat.on .ends [data-i="${b.dataset.i}"]`)?.focus({preventScroll:true}); });
@@ -257,11 +284,11 @@
     const mark = (q,c) => { if(KS.includes(c.k) && !q.c[c.k]) q.c[c.k] = PICK.grade; };
     $('#kItems').querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{
       const c = its[+b.dataset.new]; keep('パターンの追加'); const q = addPat({}, autoFix(prefix()+c.text).text); mark(q,c); saveDB(); render();
-      reveal(`#kPats [data-p="${q.id}"]`); toast(`パターン「${markOf(q)}」をつくりました`);
+      toast(`パターン「${markOf(q)}」をつくりました`);
     });
     $('#kItems').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
       const c = its[+b.dataset.add]; keep('文の追加'); p.text = autoFix((p.text.trim() || prefix()) + c.text).text; mark(p,c); saveDB(); render();
-      reveal('#kPats .pat.on'); toast(`パターン「${markOf(p)}」に足しました`);
+      toast(`パターン「${markOf(p)}」に足しました`);
     });
   }
 
@@ -345,13 +372,13 @@
     if(!grades.includes(S().grade)){ const g = $('#grade'), was = bulk; g.value = grades[0]; g.dispatchEvent(new Event('change')); bulk = was; }   // つくった学年の一覧を見せる
     keep('まとめてつくる', grades.filter(g=>g!==S().grade).map(g=>`${g}|${term}|${subj()}`));
     for(const {g,list} of plan) for(const x of list) addPat(x.c, x.text, x.area, setOf(g));
-    activeId = null; look = {'知':'','思':'','態':''}; bulkClose(); saveDB(); render(); renderItems(); window.scrollTo({top:0}); $('#kList').scrollIntoView({block:'nearest'});
+    activeId = null; look = {'知':'','思':'','態':''}; bulkClose(); saveDB(); go('list');
     toast(plan.map(x=>`${x.g}年に${x.list.length}個`).join('、')+'つくりました');
   }
   $('#kBulk').onclick = e => {
     const b = e.target.closest('[data-b]'); if(!b || !bulk) return;
     const key = b.dataset.b, i = key.indexOf(':'), a = i<0 ? key : key.slice(0,i), v = key.slice(i+1);
-    if(a==='close'){ bulkClose(); return $('#kBulkOpen').focus(); }
+    if(a==='close'){ bulkClose(); return go(view); }
     if(a==='back'){ bulk.step--; return bulkDraw(true); }
     if(a==='next'){ bulk.step++; return bulkDraw(true); }
     if(a==='make') return bulkMake();
@@ -368,26 +395,30 @@
     if(a==='item'){ if(!bulk.off.delete(v)) bulk.off.add(v); }
     bulkDraw(); [...$('#kBulk').querySelectorAll('[data-b]')].find(x=>x.dataset.b===key)?.focus({preventScroll:true});
   };
-  $('#kBulkOpen').onclick = bulkOpen;
+  document.querySelectorAll('#kWork [data-bulk]').forEach(b=>b.onclick=bulkOpen);
 
   function onContext(){
     if(bulk) bulkClose();
-    const list = subjectsFor(S().grade), want = curSubj || store().subj;
-    curSubj = list.includes(want) ? want : list[0];
-    $('#kSubj').innerHTML = list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===curSubj}">${s}</button>`).join('');
-    $('#kSubj').querySelectorAll('button').forEach(b=>b.onclick=()=>{ curSubj = store().subj = b.dataset.s; saveDB(); onContext(); $(`#kSubj [data-s="${curSubj}"]`).focus(); });
+    const list = subjectsFor(S().grade), want = curSubj || store().subj, had = list.includes(want);
+    curSubj = had ? want : list[0];
+    // 前に選んだ教科があれば評価から始める。その学年にない教科なら選び直す
+    if(!had) view = 'subj'; else if(view==='use') view = 'look'; else if(view==='subj' && !started && store().subj) view = 'look';
+    started = true;
     $('#kUnit').value = store().units[keyOf()] || '';
     renderHead();
     activeId = copiedId = null; look = {'知':'','思':'','態':''}; undo = []; PICK.unit = PICK.view = null; render(); renderItems();
   }
-  $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); $('#kHeadNow').innerHTML = `新しいパターンの書き出し：<b>${esc(prefix())}</b>`; showUnit(); renderItems(); };
+  $('#kUnit').oninput = ()=>{ store().units[keyOf()] = $('#kUnit').value; saveDB(); $('#kHeadNow').textContent = `書き出し：${prefix()}　文のもとも変えられます`; showUnit(); renderItems(); };
   $('#kUnitAll').onclick = ()=>{ const ps = stale(); keep('単元名の反映'); ps.forEach(p=>{ p.text = rePrefix(p.text, p.area); }); saveDB(); render(); toast(`${ps.length}個のパターンの書き出しを替えました`); };
   $('#kUndo').onclick = ()=>{ const u = undo.pop(); if(!u) return; pats().splice(0, Infinity, ...JSON.parse(u.list)); for(const [k,j] of u.others) store().sets[k] = JSON.parse(j); activeId = u.activeId; typing = null; saveDB(); render(); renderItems(); toast(`「${u.label}」を元に戻しました`); };
   $('#grade').addEventListener('change', onContext); $('#term').addEventListener('change', onContext);
   $('#kSrc').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(PICK.src===b.dataset.s) return; PICK.src = b.dataset.s; PICK.unit = PICK.view = null; renderItems(); });
   $('#kSubj').addEventListener('recheck', render);   // 設定で Excel のチェックを切り替えたとき
   document.addEventListener('tabshown', e=>{ if(e.detail==='kyouka') render(); });   // 隠れている間は欄の高さを測れないので、開いたときに描き直す
-  $('#kJump').onclick = ()=>$('#kList').scrollIntoView({block:'start'});
+  $('#kLookGo').onclick = ()=>go('use');
+  $('#kListOpen').onclick = ()=>{ activeId = null; go('list'); };
+  $('#kAddOpen').onclick = ()=>go('add');
+  $('#kNext').onclick = ()=>{ look = {'知':'','思':'','態':''}; copiedId = null; go('look'); };
   $('#kStart').onclick = starter;
   $('#kAdd').onclick = ()=>{ keep('空のパターンの追加'); const p = addPat({}, ''); saveDB(); open(p.id); };
   // 評価のめやす（例：知A）と文を2列でコピー。Excel にもそのまま貼れる
